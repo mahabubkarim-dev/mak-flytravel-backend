@@ -12,9 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -53,15 +51,16 @@ public class BookingController {
 
     @GetMapping("/bookings")
     public Map<String, Object> listBookings() {
-        List<BookingEntity> entities = bookingRepository.findAllByOrderByIdDesc();
-        List> rows = new ArrayList<>(entities.size());
-        for (BookingEntity entity : entities) {
-            rows.add(entity.toResponseMap());
+        BookingEntity[] entities = bookingRepository.findAllByOrderByIdDesc().toArray(new BookingEntity[0]);
+        Map<String, Object>[] items = new LinkedHashMap[entities.length];
+
+        for (int i = 0; i < entities.length; i++) {
+            items[i] = entities[i].toResponseMap();
         }
 
         Map<String, Object> response = new LinkedHashMap<>();
-        response.put("count", rows.size());
-        response.put("bookings", rows);
+        response.put("count", items.length);
+        response.put("bookings", items);
         return response;
     }
 
