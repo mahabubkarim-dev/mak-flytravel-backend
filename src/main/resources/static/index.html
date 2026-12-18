@@ -8,7 +8,6 @@
     :root {
       --primary: #0f294a;
       --blue-accent: #1d63ed;
-      --coral: #ff4d6d;
       --coral-grad: linear-gradient(90deg, #ff7b54 0%, #ff3e6c 100%);
       --bg-page: #f5f7fa;
       --white: #ffffff;
@@ -28,17 +27,9 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-page); color: var(--text-main); line-height: 1.5; }
 
-    body {
-      background: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-    }
-
-    /* Top Navbar */
     .navbar {
       background: var(--white);
       border-bottom: 1px solid var(--border);
@@ -81,8 +72,7 @@
       transition: 0.2s;
     }
 
-    .nav-menu a:hover,
-    .nav-menu a.active {
+    .nav-menu a:hover, .nav-menu a.active {
       color: var(--blue-accent);
       border-bottom-color: var(--blue-accent);
     }
@@ -93,6 +83,24 @@
       gap: 10px;
       white-space: nowrap;
     }
+
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f2f4f7;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .dot.up { background: #16a34a; }
+    .dot.down { background: #dc2626; }
 
     .currency-pill {
       background: #f2f4f7;
@@ -115,7 +123,6 @@
       cursor: pointer;
     }
 
-    /* Hero + Search Widget */
     .hero {
       background: linear-gradient(110deg, rgba(11, 37, 69, 0.72), rgba(29, 99, 237, 0.45)),
         url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
@@ -123,22 +130,9 @@
       color: var(--white);
     }
 
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      font-size: 2.35rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      font-size: 1rem;
-      opacity: 0.95;
-      margin-bottom: 22px;
-    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero h1 { font-size: 2.35rem; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 1rem; opacity: 0.95; margin-bottom: 22px; }
 
     .search-card {
       background: var(--white);
@@ -187,18 +181,8 @@
       font-weight: 600;
     }
 
-    .radio-group {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .radio-group label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
+    .radio-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .radio-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 
     .search-grid {
       display: grid;
@@ -214,15 +198,10 @@
       background: #fcfcfd;
     }
 
-    .field-box small {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--text-sub);
-      font-weight: 700;
-    }
+    .field-box.disabled { opacity: 0.55; background: #f1f5f9; }
+    .field-box small { display: block; font-size: 0.72rem; color: var(--text-sub); font-weight: 700; }
 
-    .field-box input,
-    .field-box select {
+    .field-box input, .field-box select {
       width: 100%;
       border: none;
       background: transparent;
@@ -256,35 +235,32 @@
       display: none;
     }
 
-    /* Sections */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 42px 5% 0;
-    }
-
-    .sec-head {
-      margin-bottom: 18px;
-    }
-
-    .sec-head h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .sec-head p {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-    }
-
-    /* Promo Banners */
-    .promo-grid {
+    .results-list {
+      margin-top: 12px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 10px;
     }
 
+    .result-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: #fcfcfd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .result-fare { font-weight: 800; color: var(--blue-accent); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 42px 5% 0; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-head h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .sec-head p { font-size: 0.92rem; color: var(--text-sub); }
+
+    .promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .promo-card {
       background: var(--white);
       border-radius: var(--radius-md);
@@ -292,15 +268,8 @@
       box-shadow: var(--shadow-sm);
       border-left: 5px solid var(--blue-accent);
     }
-
-    .promo-card:nth-child(2) {
-      border-left-color: #0ea5e9;
-    }
-
-    .promo-card:nth-child(3) {
-      border-left-color: var(--coral);
-    }
-
+    .promo-card:nth-child(2) { border-left-color: #0ea5e9; }
+    .promo-card:nth-child(3) { border-left-color: #ff4d6d; }
     .promo-tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -312,30 +281,11 @@
       color: var(--blue-accent);
       margin-bottom: 8px;
     }
+    .promo-card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 4px; }
+    .promo-card p { font-size: 0.85rem; color: var(--text-sub); }
 
-    .promo-card h3 {
-      font-size: 1.05rem;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .promo-card p {
-      font-size: 0.85rem;
-      color: var(--text-sub);
-    }
-
-    /* Card Grids */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .grid-5 {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 
     .card {
       background: var(--white);
@@ -344,48 +294,14 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s;
     }
+    .card:hover { transform: translateY(-3px); }
+    .card img { width: 100%; height: 135px; object-fit: cover; display: block; }
+    .card-body { padding: 12px 14px; }
+    .card-title { font-size: 0.96rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .card-sub { font-size: 0.8rem; color: var(--text-sub); }
+    .rating { margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: #d97706; }
 
-    .card:hover {
-      transform: translateY(-3px);
-    }
-
-    .card img {
-      width: 100%;
-      height: 135px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-body {
-      padding: 12px 14px;
-    }
-
-    .card-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .card-sub {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-    }
-
-    .rating {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #d97706;
-    }
-
-    /* Airlines Strip */
-    .airlines-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
+    .airlines-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .airline-box {
       background: var(--white);
       border: 1px solid var(--border);
@@ -397,7 +313,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Partner Banner */
     .partner-banner {
       background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
       border: 1px solid #bae6fd;
@@ -409,17 +324,8 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-
-    .partner-banner h3 {
-      font-size: 1.25rem;
-      color: var(--primary);
-    }
-
-    .partner-banner p {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-    }
-
+    .partner-banner h3 { font-size: 1.25rem; color: var(--primary); }
+    .partner-banner p { font-size: 0.9rem; color: var(--text-sub); }
     .btn-partner {
       background: #f97316;
       color: var(--white);
@@ -430,13 +336,7 @@
       cursor: pointer;
     }
 
-    /* Routes Section */
-    .route-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .route-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
     .route-btn {
       padding: 8px 18px;
       border-radius: 8px;
@@ -446,18 +346,9 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .route-btn.active { background: var(--blue-accent); color: var(--white); }
 
-    .route-btn.active {
-      background: var(--blue-accent);
-      color: var(--white);
-    }
-
-    .routes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
+    .routes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .route-item {
       background: var(--white);
       border: 1px solid var(--border);
@@ -468,12 +359,8 @@
       align-items: center;
       font-size: 0.88rem;
     }
+    .route-item strong { color: var(--primary); }
 
-    .route-item strong {
-      color: var(--primary);
-    }
-
-    /* App Promo */
     .app-box {
       background: var(--white);
       border-radius: var(--radius-lg);
@@ -481,27 +368,9 @@
       box-shadow: var(--shadow-sm);
       text-align: center;
     }
-
-    .app-box h3 {
-      font-size: 1.45rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .app-box p {
-      color: var(--text-sub);
-      font-size: 0.92rem;
-      max-width: 620px;
-      margin: 0 auto 18px;
-    }
-
-    .store-badges {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    .app-box h3 { font-size: 1.45rem; color: var(--primary); margin-bottom: 6px; }
+    .app-box p { color: var(--text-sub); font-size: 0.92rem; max-width: 620px; margin: 0 auto 18px; }
+    .store-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .store-btn {
       background: var(--primary);
       color: var(--white);
@@ -512,14 +381,12 @@
       text-decoration: none;
     }
 
-    /* Footer */
     footer {
       margin-top: 48px;
       background: var(--white);
       border-top: 1px solid var(--border);
       padding: 28px 5%;
     }
-
     .footer-top {
       max-width: 1180px;
       margin: 0 auto;
@@ -530,21 +397,9 @@
       border-bottom: 1px solid var(--border);
       font-size: 0.88rem;
     }
-
-    .footer-top h4 {
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .footer-top ul {
-      list-style: none;
-      color: var(--text-sub);
-    }
-
-    .footer-top li {
-      margin-bottom: 5px;
-    }
-
+    .footer-top h4 { color: var(--primary); margin-bottom: 8px; }
+    .footer-top ul { list-style: none; color: var(--text-sub); }
+    .footer-top li { margin-bottom: 5px; }
     .footer-bottom {
       max-width: 1180px;
       margin: 16px auto 0;
@@ -556,49 +411,22 @@
       color: var(--text-sub);
     }
 
-    /* Responsive */
     @media (max-width: 1024px) {
-      .search-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .btn-search-main {
-        grid-column: span 2;
-      }
-      .grid-4,
-      .grid-5,
-      .airlines-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .promo-grid,
-      .routes-grid,
-      .footer-top {
-        grid-template-columns: 1fr;
-      }
+      .search-grid { grid-template-columns: repeat(2, 1fr); }
+      .btn-search-main { grid-column: span 2; }
+      .grid-4, .grid-5, .airlines-grid { grid-template-columns: repeat(2, 1fr); }
+      .promo-grid, .routes-grid, .footer-top { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .nav-menu,
-      .currency-pill {
-        display: none;
-      }
-      .hero h1 {
-        font-size: 1.7rem;
-      }
-      .search-grid,
-      .grid-4,
-      .grid-5,
-      .airlines-grid {
-        grid-template-columns: 1fr;
-      }
-      .btn-search-main {
-        grid-column: span 1;
-      }
+      .nav-menu, .currency-pill { display: none; }
+      .hero h1 { font-size: 1.7rem; }
+      .search-grid, .grid-4, .grid-5, .airlines-grid { grid-template-columns: 1fr; }
+      .btn-search-main { grid-column: span 1; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navbar -->
   <nav class="navbar">
     <a href="#" class="brand">✈️ MakFlyTravel</a>
     <ul class="nav-menu">
@@ -609,12 +437,15 @@
       <li><a href="#routes-section">Transport</a></li>
     </ul>
     <div class="nav-actions">
+      <button type="button" class="health-pill" id="healthBtn" title="Check backend /api/health">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">API...</span>
+      </button>
       <span class="currency-pill">BDT ৳</span>
-      <button class="btn-login" onclick="alert('Login / Sign Up coming soon!')">Login</button>
+      <button type="button" class="btn-login" onclick="alert('Login / Sign Up coming soon!')">Login</button>
     </div>
   </nav>
 
-  <!-- Hero & Search Box -->
   <header class="hero" id="search-section">
     <div class="hero-inner">
       <h1>Welcome to MakFlyTravel!</h1>
@@ -630,7 +461,7 @@
           <button type="button" class="tab-btn" data-tab="Transport">🚗 Airport Transport</button>
         </div>
 
-        <form id="mainSearchForm">
+        <form id="mainSearchForm" autocomplete="off">
           <div class="trip-options">
             <div class="radio-group">
               <label><input type="radio" name="tripType" value="One Way" /> One Way</label>
@@ -657,16 +488,16 @@
               <small>DEPARTURE</small>
               <input type="date" id="departDate" required />
             </div>
-            <div class="field-box">
+            <div class="field-box" id="returnBox">
               <small>RETURN</small>
-              <input type="date" id="returnDate" required />
+              <input type="date" id="returnDate" />
             </div>
             <div class="field-box">
               <small>TRAVELERS & CLASS</small>
               <select id="travelerClass">
-                <option>1 Traveller • Economy</option>
-                <option>2 Travellers • Economy</option>
-                <option>1 Traveller • Business</option>
+                <option value="1">1 Traveller • Economy</option>
+                <option value="2">2 Travellers • Economy</option>
+                <option value="1-biz">1 Traveller • Business</option>
               </select>
             </div>
             <button type="submit" class="btn-search-main">🔍 Search</button>
@@ -674,11 +505,11 @@
         </form>
 
         <div class="search-result-banner" id="searchBanner"></div>
+        <div class="results-list" id="resultsList"></div>
       </div>
     </div>
   </header>
 
-  <!-- Exclusive Offers -->
   <section class="container" id="offers-section">
     <div class="sec-head">
       <h2>Exclusive Offers</h2>
@@ -703,7 +534,6 @@
     </div>
   </section>
 
-  <!-- Best Hotels -->
   <section class="container" id="hotels-section">
     <div class="sec-head">
       <h2>Best Hotels for Your Next Trip</h2>
@@ -745,7 +575,6 @@
     </div>
   </section>
 
-  <!-- Search Top Airlines -->
   <section class="container">
     <div class="sec-head">
       <h2>Search Top Airlines</h2>
@@ -759,7 +588,6 @@
     </div>
   </section>
 
-  <!-- Most Popular Destinations -->
   <section class="container">
     <div class="sec-head">
       <h2>Most Popular Destinations</h2>
@@ -804,7 +632,6 @@
     </div>
   </section>
 
-  <!-- Explore Bangladesh -->
   <section class="container">
     <div class="sec-head">
       <h2>Explore Bangladesh</h2>
@@ -842,7 +669,6 @@
     </div>
   </section>
 
-  <!-- Our Tour Packages -->
   <section class="container" id="packages-section">
     <div class="sec-head">
       <h2>Our Tour Packages for You</h2>
@@ -880,7 +706,6 @@
     </div>
   </section>
 
-  <!-- Partner Banner -->
   <section class="container">
     <div class="partner-banner">
       <div>
@@ -891,7 +716,6 @@
     </div>
   </section>
 
-  <!-- Top Domestic & International Routes -->
   <section class="container" id="routes-section">
     <div class="sec-head">
       <h2>Top Domestic & International Routes</h2>
@@ -904,7 +728,6 @@
     <div class="routes-grid" id="routesList"></div>
   </section>
 
-  <!-- Travel App Promo -->
   <section class="container">
     <div class="app-box">
       <h3>Your All-in-One Travel Experience</h3>
@@ -916,7 +739,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-top">
       <div>
@@ -951,13 +773,63 @@
   </footer>
 
   <script>
-    // ডিফল্ট তারিখ সেট করা
-    const today = new Date();
-    const nextTwoDays = new Date(today.getTime() + 2 * 86400000);
-    document.getElementById('departDate').valueAsDate = today;
-    document.getElementById('returnDate').valueAsDate = nextTwoDays;
+    const API_BASE = window.location.origin.startsWith('http')
+      ? window.location.origin
+      : 'https://makflytravelbackend3-3no1gi1b.back4.app';
 
-    // সার্ভিস ট্যাব সিলেকশন
+    const departInput = document.getElementById('departDate');
+    const returnInput = document.getElementById('returnDate');
+    const returnBox = document.getElementById('returnBox');
+    const healthDot = document.getElementById('healthDot');
+    const healthText = document.getElementById('healthText');
+    const resultsList = document.getElementById('resultsList');
+
+    const toIsoDate = (d) => d.toISOString().split('T')[0];
+    const todayIso = toIsoDate(new Date());
+    const plusTwoIso = toIsoDate(new Date(Date.now() + 2 * 86400000));
+
+    departInput.min = todayIso;
+    returnInput.min = todayIso;
+    departInput.value = todayIso;
+    returnInput.value = plusTwoIso;
+
+    departInput.addEventListener('change', () => {
+      returnInput.min = departInput.value || todayIso;
+      if (returnInput.value && returnInput.value < departInput.value) {
+        returnInput.value = departInput.value;
+      }
+    });
+
+    document.querySelectorAll('input[name="tripType"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const isOneWay = radio.value === 'One Way';
+        returnInput.disabled = isOneWay;
+        returnInput.required = !isOneWay;
+        returnBox.classList.toggle('disabled', isOneWay);
+      });
+    });
+
+    async function checkHealth() {
+      healthDot.className = 'dot';
+      healthText.textContent = 'API...';
+      try {
+        const res = await fetch(`${API_BASE}/api/health`, { cache: 'no-store' });
+        const data = await res.json();
+        if (res.ok && data.status === 'UP') {
+          healthDot.className = 'dot up';
+          healthText.textContent = 'API UP';
+        } else {
+          healthDot.className = 'dot down';
+          healthText.textContent = 'API Issue';
+        }
+      } catch {
+        healthDot.className = 'dot down';
+        healthText.textContent = 'API Offline';
+      }
+    }
+
+    document.getElementById('healthBtn').addEventListener('click', checkHealth);
+
     let activeService = 'Flight';
     document.querySelectorAll('#serviceTabs .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -967,52 +839,91 @@
       });
     });
 
-    // সার্চ ফর্ম হ্যান্ডলার
-    document.getElementById('mainSearchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const from = document.getElementById('fromInput').value;
-      const to = document.getElementById('toInput').value;
-      const dep = document.getElementById('departDate').value;
-      const ret = document.getElementById('returnDate').value;
-      const pax = document.getElementById('travelerClass').value;
-      const trip = document.querySelector('input[name="tripType"]:checked').value;
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
 
+    function renderResults(items, fallbackMeta) {
       const banner = document.getElementById('searchBanner');
       banner.style.display = 'block';
-      banner.innerHTML = `<strong>${activeService} Search (${trip}):</strong> ${from} → ${to} | Depart: ${dep} | Return: ${ret} | ${pax}`;
+      banner.textContent = fallbackMeta;
+
+      resultsList.innerHTML = items.map((item) => `
+        <div class="result-row">
+          <div>
+            <strong>${escapeHtml(item.title || 'Trip Option')}</strong>
+            <div class="card-sub">${escapeHtml(item.carrier || 'MakFlyTravel Partner')}</div>
+          </div>
+          <div class="result-fare">${escapeHtml(item.fare ?? 'N/A')} ${escapeHtml(item.currency || 'BDT')}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('mainSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const from = document.getElementById('fromInput').value.trim();
+      const to = document.getElementById('toInput').value.trim();
+      const dep = departInput.value;
+      const trip = document.querySelector('input[name="tripType"]:checked').value;
+      const ret = trip === 'One Way' ? '' : returnInput.value;
+      const fareType = document.querySelector('input[name="fareType"]:checked').value;
+      const paxRaw = document.getElementById('travelerClass').value;
+      const pax = paxRaw.startsWith('2') ? 2 : 1;
+
+      const params = new URLSearchParams({
+        service: activeService,
+        tripType: trip,
+        fareType,
+        origin: from,
+        destination: to,
+        date: dep,
+        returnDate: ret,
+        passengers: String(pax)
+      });
+
+      try {
+        const res = await fetch(`${API_BASE}/api/search?${params.toString()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.results || data.trips || []);
+        renderResults(
+          list,
+          `${activeService} Search (${trip}) • ${from} → ${to} • ${dep}${ret ? ` → ${ret}` : ''} • Live results: ${list.length}`
+        );
+      } catch {
+        const multiplier = paxRaw === '1-biz' ? 2.4 : pax;
+        const sample = [
+          { title: `${from} → ${to} (${activeService} Saver)`, carrier: 'Biman / Partner', fare: Math.round(4800 * multiplier), currency: 'BDT' },
+          { title: `${from} → ${to} (${activeService} Flex)`, carrier: 'US-Bangla / Partner', fare: Math.round(6200 * multiplier), currency: 'BDT' }
+        ];
+        renderResults(
+          sample,
+          `${activeService} Search (${trip}) • ${from} → ${to} • ${dep}${ret ? ` → ${ret}` : ''} • Preview (/api/search pending)`
+        );
+      }
     });
 
-    // Domestic & International Routes
     const domesticRoutes = [
-      ['Dhaka', "Cox's Bazar"],
-      ['Dhaka', 'Jashore'],
-      ['Dhaka', 'Chattogram'],
-      ['Dhaka', 'Sylhet'],
-      ['Dhaka', 'Barisal'],
-      ['Dhaka', 'Saidpur']
+      ['Dhaka', "Cox's Bazar"], ['Dhaka', 'Jashore'], ['Dhaka', 'Chattogram'],
+      ['Dhaka', 'Sylhet'], ['Dhaka', 'Barisal'], ['Dhaka', 'Saidpur']
     ];
 
     const internationalRoutes = [
-      ['Dhaka', 'Dubai'],
-      ['Dhaka', 'Bangkok'],
-      ['Dhaka', 'Singapore'],
-      ['Dhaka', 'Kuala Lumpur'],
-      ['Dhaka', 'Riyadh'],
-      ['Dhaka', 'Tokyo']
+      ['Dhaka', 'Dubai'], ['Dhaka', 'Bangkok'], ['Dhaka', 'Singapore'],
+      ['Dhaka', 'Kuala Lumpur'], ['Dhaka', 'Riyadh'], ['Dhaka', 'Tokyo']
     ];
 
     const routesList = document.getElementById('routesList');
     function renderRoutes(list) {
-      routesList.innerHTML = list
-        .map(
-          ([origin, dest]) => `
-          <div class="route-item">
-            <div><strong>${origin}</strong> <small style="display:block;color:#667085;">Origin</small></div>
-            <span>✈️ →</span>
-            <div style="text-align:right;"><strong>${dest}</strong> <small style="display:block;color:#667085;">Destination</small></div>
-          </div>`
-        )
-        .join('');
+      routesList.innerHTML = list.map(([origin, dest]) => `
+        <div class="route-item">
+          <div><strong>${origin}</strong> <small style="display:block;color:#667085;">Origin</small></div>
+          <span>✈️ →</span>
+          <div style="text-align:right;"><strong>${dest}</strong> <small style="display:block;color:#667085;">Destination</small></div>
+        </div>
+      `).join('');
     }
 
     renderRoutes(domesticRoutes);
@@ -1028,6 +939,8 @@
       document.getElementById('btnDomestic').classList.remove('active');
       renderRoutes(internationalRoutes);
     });
+
+    checkHealth();
   </script>
 </body>
 </html>
