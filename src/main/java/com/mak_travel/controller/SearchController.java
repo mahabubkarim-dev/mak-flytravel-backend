@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,31 +27,31 @@ public class SearchController {
             @RequestParam(defaultValue = "1") int passengers
     ) {
         int mult = Math.max(1, passengers);
-        List> results = List.of(
-                Map.of(
-                        "title", origin + " → " + destination + " (" + service + " Saver)",
-                        "carrier", "Biman Bangladesh Airlines",
-                        "fare", 4800 * mult,
-                        "currency", "BDT",
-                        "tripType", tripType,
-                        "fareType", fareType
-                ),
-                Map.of(
-                        "title", origin + " → " + destination + " (" + service + " Flex)",
-                        "carrier", "US-Bangla Airlines",
-                        "fare", 6200 * mult,
-                        "currency", "BDT",
-                        "tripType", tripType,
-                        "fareType", fareType
-                )
-        );
 
-        return Map.of(
-                "service", service,
-                "date", date,
-                "returnDate", returnDate,
-                "count", results.size(),
-                "results", results
-        );
+        Map<String, Object> saver = new LinkedHashMap<>();
+        saver.put("title", origin + " -> " + destination + " (" + service + " Saver)");
+        saver.put("carrier", "Biman Bangladesh Airlines");
+        saver.put("fare", 4800 * mult);
+        saver.put("currency", "BDT");
+        saver.put("tripType", tripType);
+        saver.put("fareType", fareType);
+
+        Map<String, Object> flex = new LinkedHashMap<>();
+        flex.put("title", origin + " -> " + destination + " (" + service + " Flex)");
+        flex.put("carrier", "US-Bangla Airlines");
+        flex.put("fare", 6200 * mult);
+        flex.put("currency", "BDT");
+        flex.put("tripType", tripType);
+        flex.put("fareType", fareType);
+
+        List> items = List.of(saver, flex);
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("service", service);
+        response.put("date", date);
+        response.put("returnDate", returnDate);
+        response.put("count", items.size());
+        response.put("results", items);
+        return response;
     }
 }
