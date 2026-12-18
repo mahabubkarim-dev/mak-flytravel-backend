@@ -1,5 +1,7 @@
 package com.mak_travel.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,32 +22,37 @@ public class BookingController {
     private final ConcurrentLinkedQueue> bookings = new ConcurrentLinkedQueue<>();
 
     @PostMapping("/bookings")
-    public Map<String, Object> createBooking(@RequestBody Map<String, Object> payload) {
+    public ResponseEntity> createBooking(@RequestBody Map<String, Object> payload) {
+        Map<String, Object> safePayload = payload != null ? payload : new LinkedHashMap<>();
+
         String bookingRef = "MFT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
         Map<String, Object> record = new LinkedHashMap<>();
         record.put("bookingRef", bookingRef);
         record.put("status", "CONFIRMED");
-        record.put("title", String.valueOf(payload.getOrDefault("title", "Trip Booking")));
-        record.put("carrier", String.valueOf(payload.getOrDefault("carrier", "MakFlyTravel Partner")));
-        record.put("fare", payload.getOrDefault("fare", 0));
-        record.put("currency", String.valueOf(payload.getOrDefault("currency", "BDT")));
-        record.put("passengerName", String.valueOf(payload.getOrDefault("passengerName", "")));
-        record.put("passengerEmail", String.valueOf(payload.getOrDefault("passengerEmail", "")));
-        record.put("passengerPhone", String.valueOf(payload.getOrDefault("passengerPhone", "")));
-        record.put("date", String.valueOf(payload.getOrDefault("date", "")));
-        record.put("returnDate", String.valueOf(payload.getOrDefault("returnDate", "")));
-        record.put("passengers", payload.getOrDefault("passengers", 1));
+        record.put("title", String.valueOf(safePayload.getOrDefault("title", "Trip Booking")));
+        record.put("carrier", String.valueOf(safePayload.getOrDefault("carrier", "MakFlyTravel Partner")));
+        record.put("fare", safePayload.getOrDefault("fare", 0));
+        record.put("currency", String.valueOf(safePayload.getOrDefault("currency", "BDT")));
+        record.put("passengerName", String.valueOf(safePayload.getOrDefault("passengerName", "")));
+        record.put("passengerEmail", String.valueOf(safePayload.getOrDefault("passengerEmail", "")));
+        record.put("passengerPhone", String.valueOf(safePayload.getOrDefault("passengerPhone", "")));
+        record.put("date", String.valueOf(safePayload.getOrDefault("date", "")));
+        record.put("returnDate", String.valueOf(safePayload.getOrDefault("returnDate", "")));
+        record.put("passengers", safePayload.getOrDefault("passengers", 1));
 
         bookings.add(record);
-        return record;
+        return ResponseEntity.status(HttpStatus.CREATED).body(record);
     }
 
     @GetMapping("/bookings")
     public Map<String, Object> listBookings() {
+        @SuppressWarnings("unchecked")
+        Map<String, Object>[] items = bookings.toArray(new LinkedHashMap[0]);
+
         Map<String, Object> response = new LinkedHashMap<>();
-        response.put("count", bookings.size());
-        response.put("bookings", bookings.toArray());
+        response.put("count", items.length);
+        response.put("bookings", items);
         return response;
     }
 }
