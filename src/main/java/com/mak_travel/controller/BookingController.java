@@ -9,17 +9,19 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
 @RestController
 @RequestMapping("/api")
 @CrossOrigin(origins = "*")
 public class BookingController {
 
-    private final ConcurrentLinkedQueue> bookings = new ConcurrentLinkedQueue<>();
+    private final List> bookings = Collections.synchronizedList(new ArrayList<>());
 
     @PostMapping("/bookings")
     public ResponseEntity> createBooking(@RequestBody Map<String, Object> payload) {
@@ -47,12 +49,14 @@ public class BookingController {
 
     @GetMapping("/bookings")
     public Map<String, Object> listBookings() {
-        @SuppressWarnings("unchecked")
-        Map<String, Object>[] items = bookings.toArray(new LinkedHashMap[0]);
+        List> snapshot;
+        synchronized (bookings) {
+            snapshot = new ArrayList<>(bookings);
+        }
 
         Map<String, Object> response = new LinkedHashMap<>();
-        response.put("count", items.length);
-        response.put("bookings", items);
+        response.put("count", snapshot.size());
+        response.put("bookings", snapshot);
         return response;
     }
 }
