@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -44,7 +44,9 @@ public class SearchController {
         flex.put("tripType", tripType);
         flex.put("fareType", fareType);
 
-        List> items = List.of(saver, flex);
+        ArrayList> items = new ArrayList<>();
+        items.add(saver);
+        items.add(flex);
 
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("service", service);
