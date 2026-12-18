@@ -3,17 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MakFlyTravel — Explore the World</title>
+  <title>MakFlyTravel — Flights, Hotels, Holidays & Visas</title>
   <style>
     :root {
-      --primary: #0b2545;
-      --accent-gradient: linear-gradient(90deg, #ff7e5f 0%, #ff3e6c 100%);
-      --bg-light: #f4f7fb;
-      --text-dark: #1d2939;
-      --text-muted: #667085;
+      --primary: #0f294a;
+      --blue-accent: #1d63ed;
+      --coral: #ff4d6d;
+      --coral-grad: linear-gradient(90deg, #ff7b54 0%, #ff3e6c 100%);
+      --bg-page: #f5f7fa;
       --white: #ffffff;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(11, 37, 69, 0.12);
+      --text-main: #182230;
+      --text-sub: #667085;
+      --border: #e4e7ec;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 14px rgba(15, 41, 74, 0.06);
+      --shadow-lg: 0 14px 34px rgba(15, 41, 74, 0.14);
     }
 
     * {
@@ -23,390 +28,570 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
+      background: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.5;
     }
 
-    /* Navbar */
+    /* Top Navbar */
     .navbar {
       background: var(--white);
-      padding: 14px 5%;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      gap: 16px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.5rem;
+      text-decoration: none;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--primary);
-      text-decoration: none;
+      white-space: nowrap;
     }
 
-    .logo-icon {
-      font-size: 1.6rem;
-    }
-
-    .nav-links {
+    .nav-menu {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 20px;
       list-style: none;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-menu a {
       text-decoration: none;
-      color: var(--text-dark);
+      color: var(--text-main);
       font-weight: 600;
-      font-size: 0.95rem;
-      padding-bottom: 4px;
+      font-size: 0.92rem;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
       transition: 0.2s;
     }
 
-    .nav-links a.active,
-    .nav-links a:hover {
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--blue-accent);
+      border-bottom-color: var(--blue-accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .currency-pill {
+      background: #f2f4f7;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--primary);
-      border-bottom: 2px solid #ff3e6c;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .support-text {
-      font-size: 0.85rem;
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    .btn-signin {
-      padding: 7px 18px;
-      border-radius: 20px;
-      border: 1.5px solid #d4a056;
-      background: transparent;
-      color: #b57c2e;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-signin:hover {
-      background: #fff7eb;
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      background: linear-gradient(rgba(11, 37, 69, 0.45), rgba(11, 37, 69, 0.6)),
-        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      min-height: 410px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 5% 60px;
+    .btn-login {
+      background: var(--blue-accent);
       color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Hero + Search Widget */
+    .hero {
+      background: linear-gradient(110deg, rgba(11, 37, 69, 0.72), rgba(29, 99, 237, 0.45)),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 44px 5% 68px;
+      color: var(--white);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
     }
 
     .hero h1 {
-      font-size: 2.6rem;
+      font-size: 2.35rem;
       font-weight: 800;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 6px;
     }
 
     .hero p {
-      font-size: 1.05rem;
-      opacity: 0.95;
-      margin-bottom: 30px;
-      max-width: 720px;
-    }
-
-    /* Search Bar */
-    .search-box {
-      background: var(--white);
-      color: var(--text-dark);
-      width: 100%;
-      max-width: 1020px;
-      border-radius: 16px;
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.2fr 1.2fr 1.2fr 1.2fr auto;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .search-field {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      padding: 6px 12px;
-      border-right: 1px solid #eaecf0;
-    }
-
-    .search-field:nth-child(4) {
-      border-right: none;
-    }
-
-    .search-field label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .search-field input,
-    .search-field select {
-      border: none;
-      outline: none;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: transparent;
-      width: 100%;
-    }
-
-    .btn-search {
-      background: var(--accent-gradient);
-      color: var(--white);
-      border: none;
-      border-radius: 12px;
-      padding: 14px 26px;
       font-size: 1rem;
+      opacity: 0.95;
+      margin-bottom: 22px;
+    }
+
+    .search-card {
+      background: var(--white);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.15s ease, opacity 0.2s;
+      transition: 0.2s;
     }
 
-    .btn-search:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
+    .tab-btn.active {
+      background: #eef4ff;
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
     }
 
-    /* Sections */
-    .section {
-      max-width: 1240px;
-      margin: 40px auto;
-      padding: 0 5%;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .section-header h2 {
-      font-size: 1.7rem;
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .section-header p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* Special Offers Grid */
-    .offers-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .offer-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s;
-    }
-
-    .offer-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .offer-img-wrap {
-      position: relative;
-      height: 145px;
-    }
-
-    .offer-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(11, 37, 69, 0.85);
-      color: var(--white);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-    }
-
-    .badge.orange {
-      background: #ea580c;
-    }
-
-    .badge.red {
-      background: #dc2626;
-    }
-
-    .offer-body {
-      padding: 14px;
-      text-align: center;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .offer-body h3 {
-      font-size: 1rem;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .offer-body p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .offer-link {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #ff3e6c;
-      text-decoration: none;
-    }
-
-    /* Popular Destinations Grid */
-    .dest-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-    }
-
-    .dest-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-      text-align: center;
-      transition: transform 0.2s;
-    }
-
-    .dest-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .dest-card img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-    }
-
-    .dest-info {
-      padding: 12px;
-    }
-
-    .dest-info h4 {
-      font-size: 1rem;
-      color: var(--primary);
-      margin-bottom: 2px;
-    }
-
-    .dest-info p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--white);
-      border-top: 1px solid #eaecf0;
-      padding: 20px 5%;
-      margin-top: 50px;
+    .trip-options {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1.2fr auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .field-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      background: #fcfcfd;
+    }
+
+    .field-box small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .field-box input,
+    .field-box select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .btn-search-main {
+      background: var(--coral-grad);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0 24px;
+      min-height: 54px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .search-result-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #eef4ff;
+      color: var(--primary);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 42px 5% 0;
+    }
+
+    .sec-head {
+      margin-bottom: 18px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sec-head p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    /* Promo Banners */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .promo-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--blue-accent);
+    }
+
+    .promo-card:nth-child(2) {
+      border-left-color: #0ea5e9;
+    }
+
+    .promo-card:nth-child(3) {
+      border-left-color: var(--coral);
+    }
+
+    .promo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--blue-accent);
+      margin-bottom: 8px;
+    }
+
+    .promo-card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .promo-card p {
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: var(--text-sub);
     }
 
-    .footer-links a {
-      color: var(--text-dark);
+    /* Card Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 12px 14px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .rating {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d97706;
+    }
+
+    /* Airlines Strip */
+    .airlines-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .airline-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Partner Banner */
+    .partner-banner {
+      background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .partner-banner h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .partner-banner p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .btn-partner {
+      background: #f97316;
+      color: var(--white);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Routes Section */
+    .route-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .route-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--blue-accent);
+      background: var(--white);
+      color: var(--blue-accent);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .route-btn.active {
+      background: var(--blue-accent);
+      color: var(--white);
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .route-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .route-item strong {
+      color: var(--primary);
+    }
+
+    /* App Promo */
+    .app-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .app-box h3 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .app-box p {
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      max-width: 620px;
+      margin: 0 auto 18px;
+    }
+
+    .store-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .store-btn {
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
       text-decoration: none;
-      margin-left: 16px;
-      font-weight: 500;
     }
 
-    /* Responsive Breakpoints */
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 28px 5%;
+    }
+
+    .footer-top {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .footer-top h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .footer-top ul {
+      list-style: none;
+      color: var(--text-sub);
+    }
+
+    .footer-top li {
+      margin-bottom: 5px;
+    }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-sub);
+    }
+
+    /* Responsive */
     @media (max-width: 1024px) {
-      .search-box {
-        grid-template-columns: 1fr 1fr;
-      }
-      .search-field {
-        border-right: none;
-        border-bottom: 1px solid #eaecf0;
-      }
-      .btn-search {
-        grid-column: span 2;
-      }
-      .offers-grid {
+      .search-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .dest-grid {
-        grid-template-columns: repeat(3, 1fr);
+      .btn-search-main {
+        grid-column: span 2;
+      }
+      .grid-4,
+      .grid-5,
+      .airlines-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .promo-grid,
+      .routes-grid,
+      .footer-top {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 680px) {
-      .nav-links,
-      .support-text {
+    @media (max-width: 640px) {
+      .nav-menu,
+      .currency-pill {
         display: none;
       }
       .hero h1 {
-        font-size: 1.9rem;
+        font-size: 1.7rem;
       }
-      .search-box {
+      .search-grid,
+      .grid-4,
+      .grid-5,
+      .airlines-grid {
         grid-template-columns: 1fr;
       }
-      .btn-search {
+      .btn-search-main {
         grid-column: span 1;
-      }
-      .offers-grid,
-      .dest-grid {
-        grid-template-columns: 1fr;
-      }
-      footer {
-        flex-direction: column;
-        text-align: center;
-      }
-      .footer-links a {
-        margin: 0 8px;
       }
     }
   </style>
@@ -415,187 +600,433 @@
 
   <!-- Navbar -->
   <nav class="navbar">
-    <a href="#" class="logo">
-      <span class="logo-icon">✈️</span> MakFlyTravel
-    </a>
-    <ul class="nav-links">
-      <li><a href="#" class="active">Flights</a></li>
-      <li><a href="#offers">Hotels</a></li>
-      <li><a href="#offers">Visa</a></li>
-      <li><a href="#offers">Umrah</a></li>
-      <li><a href="#destinations">Tour Packages</a></li>
+    <a href="#" class="brand">✈️ MakFlyTravel</a>
+    <ul class="nav-menu">
+      <li><a href="#search-section" class="active">Flight</a></li>
+      <li><a href="#hotels-section">Hotel</a></li>
+      <li><a href="#packages-section">Holiday</a></li>
+      <li><a href="#offers-section">Visa</a></li>
+      <li><a href="#routes-section">Transport</a></li>
     </ul>
-    <div class="nav-right">
-      <span class="support-text">📞 Support +880</span>
-      <button class="btn-signin" onclick="alert('Sign In modal coming soon!')">Sign In</button>
+    <div class="nav-actions">
+      <span class="currency-pill">BDT ৳</span>
+      <button class="btn-login" onclick="alert('Login / Sign Up coming soon!')">Login</button>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <h1>Explore the World with MakFlyTravel</h1>
-    <p>Your gateway to India • USA • Japan • and beyond — Flights, Hotels, Visa, Umrah & Tour Packages in one place</p>
+  <!-- Hero & Search Box -->
+  <header class="hero" id="search-section">
+    <div class="hero-inner">
+      <h1>Welcome to MakFlyTravel!</h1>
+      <p>Find Flights, Hotels, Holidays, Visas & Tour Packages in one place</p>
 
-    <form class="search-box" id="flightSearchForm">
-      <div class="search-field">
-        <label for="fromCity">From</label>
-        <input type="text" id="fromCity" value="Dhaka" placeholder="City or Airport" required />
+      <div class="search-card">
+        <div class="service-tabs" id="serviceTabs">
+          <button type="button" class="tab-btn active" data-tab="Flight">✈️ Flight</button>
+          <button type="button" class="tab-btn" data-tab="Hotel">🏨 Hotel</button>
+          <button type="button" class="tab-btn" data-tab="Holiday">🌴 Holiday</button>
+          <button type="button" class="tab-btn" data-tab="Umrah">🕋 Umrah</button>
+          <button type="button" class="tab-btn" data-tab="Visa">🛂 Visa</button>
+          <button type="button" class="tab-btn" data-tab="Transport">🚗 Airport Transport</button>
+        </div>
+
+        <form id="mainSearchForm">
+          <div class="trip-options">
+            <div class="radio-group">
+              <label><input type="radio" name="tripType" value="One Way" /> One Way</label>
+              <label><input type="radio" name="tripType" value="Round Trip" checked /> Round Trip</label>
+              <label><input type="radio" name="tripType" value="Multi City" /> Multi City</label>
+            </div>
+            <div class="radio-group">
+              <label><input type="radio" name="fareType" value="Regular Fare" checked /> Regular Fare</label>
+              <label><input type="radio" name="fareType" value="Student Fare" /> Student Fare</label>
+              <label><input type="radio" name="fareType" value="Umrah Fare" /> Umrah Fare</label>
+            </div>
+          </div>
+
+          <div class="search-grid">
+            <div class="field-box">
+              <small>FROM</small>
+              <input type="text" id="fromInput" value="DAC — Dhaka" required />
+            </div>
+            <div class="field-box">
+              <small>TO</small>
+              <input type="text" id="toInput" value="CXB — Cox's Bazar" required />
+            </div>
+            <div class="field-box">
+              <small>DEPARTURE</small>
+              <input type="date" id="departDate" required />
+            </div>
+            <div class="field-box">
+              <small>RETURN</small>
+              <input type="date" id="returnDate" required />
+            </div>
+            <div class="field-box">
+              <small>TRAVELERS & CLASS</small>
+              <select id="travelerClass">
+                <option>1 Traveller • Economy</option>
+                <option>2 Travellers • Economy</option>
+                <option>1 Traveller • Business</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-search-main">🔍 Search</button>
+          </div>
+        </form>
+
+        <div class="search-result-banner" id="searchBanner"></div>
       </div>
-      <div class="search-field">
-        <label for="toCity">To</label>
-        <input type="text" id="toCity" value="Dubai" placeholder="Destination" required />
-      </div>
-      <div class="search-field">
-        <label for="travelDate">Date</label>
-        <input type="date" id="travelDate" required />
-      </div>
-      <div class="search-field">
-        <label for="travelers">Travelers</label>
-        <select id="travelers">
-          <option>1 Traveler, Economy</option>
-          <option selected>2 Travelers, Economy</option>
-          <option>3 Travelers, Economy</option>
-          <option>2 Travelers, Business</option>
-        </select>
-      </div>
-      <button type="submit" class="btn-search">🔍 Search Flights</button>
-    </form>
+    </div>
   </header>
 
-  <!-- Special Offers -->
-  <section class="section" id="offers">
-    <div class="section-header">
-      <h2>Special Offers for You</h2>
-      <p>Handpicked deals inspired by India, USA & Japan travel trends</p>
+  <!-- Exclusive Offers -->
+  <section class="container" id="offers-section">
+    <div class="sec-head">
+      <h2>Exclusive Offers</h2>
+      <p>Special discounts on domestic and international flights, hotels & holiday packages</p>
     </div>
-    <div class="offers-grid">
-      <div class="offer-card">
-        <div class="offer-img-wrap">
-          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai Getaway" />
-          <span class="badge orange">20% OFF</span>
-        </div>
-        <div class="offer-body">
-          <div>
-            <h3>20% OFF Thailand Getaway</h3>
-            <p>Bangkok • Phuket • Island Hopping</p>
-          </div>
-          <a href="#" class="offer-link">View Deal →</a>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <span class="promo-tag">Flight Deal</span>
+        <h3>Exclusive Flight Discounts</h3>
+        <p>Get special rates on domestic and international air tickets.</p>
+      </div>
+      <div class="promo-card">
+        <span class="promo-tag">Stays</span>
+        <h3>Domestic Hotels & Resorts</h3>
+        <p>Book top hotels and resorts in Cox's Bazar, Sylhet & Dhaka.</p>
+      </div>
+      <div class="promo-card">
+        <span class="promo-tag">Packages</span>
+        <h3>Holiday & Family Getaways</h3>
+        <p>Flexible packages with flight, hotel and transfer options.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Hotels -->
+  <section class="container" id="hotels-section">
+    <div class="sec-head">
+      <h2>Best Hotels for Your Next Trip</h2>
+      <p>Handpicked hotels, villas and resorts for comfortable stays</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Ocean Paradise Hotel" />
+        <div class="card-body">
+          <div class="card-title">Ocean Paradise Hotel & Resort</div>
+          <div class="card-sub">Cox's Bazar</div>
+          <div class="rating">★ 4.5 (345 reviews)</div>
         </div>
       </div>
-
-      <div class="offer-card">
-        <div class="offer-img-wrap">
-          <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=600&q=80" alt="Thailand Package" />
-          <span class="badge orange">Hot Deal</span>
-        </div>
-        <div class="offer-body">
-          <div>
-            <h3>Thailand • 180+ Packages</h3>
-            <p>Starts from ৳42,500 • Includes Hotel</p>
-          </div>
-          <a href="#" class="offer-link">View Deal →</a>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80" alt="Dream Square Resort" />
+        <div class="card-body">
+          <div class="card-title">Dream Square Resort</div>
+          <div class="card-sub">Gazipur</div>
+          <div class="rating">★ 4.4 (324 reviews)</div>
         </div>
       </div>
-
-      <div class="offer-card">
-        <div class="offer-img-wrap">
-          <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=600&q=80" alt="New York Package" />
-          <span class="badge">USA Package</span>
-        </div>
-        <div class="offer-body">
-          <div>
-            <h3>New York City Package</h3>
-            <p>5 Days • Hotels • City Tour</p>
-          </div>
-          <a href="#" class="offer-link">Starts from $1,299 →</a>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Sea Pearl Beach Resort" />
+        <div class="card-body">
+          <div class="card-title">Sea Pearl Beach Resort & Spa</div>
+          <div class="card-sub">Inani, Cox's Bazar</div>
+          <div class="rating">★ 4.8 (431 reviews)</div>
         </div>
       </div>
-
-      <div class="offer-card">
-        <div class="offer-img-wrap">
-          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80" alt="Kyoto Ryokan" />
-          <span class="badge red">Japan Style</span>
-        </div>
-        <div class="offer-body">
-          <div>
-            <h3>Kyoto Ryokan Hot Spring</h3>
-            <p>Relax • Onsen • Garden Stay</p>
-          </div>
-          <a href="#" class="offer-link">Discover Now →</a>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Bhawal Resort" />
+        <div class="card-body">
+          <div class="card-title">Bhawal Resort & Spa</div>
+          <div class="card-sub">Gazipur</div>
+          <div class="rating">★ 4.3 (264 reviews)</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Popular Destinations -->
-  <section class="section" id="destinations">
-    <div class="section-header">
-      <h2>Popular Destinations</h2>
-      <p>Most loved by travelers from Dhaka this season</p>
+  <!-- Search Top Airlines -->
+  <section class="container">
+    <div class="sec-head">
+      <h2>Search Top Airlines</h2>
+      <p>Connect to top domestic and international airlines quickly</p>
     </div>
-    <div class="dest-grid">
-      <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=500&q=80" alt="Dubai" />
-        <div class="dest-info">
-          <h4>Dubai</h4>
-          <p>UAE • 210+ Packages</p>
+    <div class="airlines-grid">
+      <div class="airline-box">🛫 Biman Bangladesh</div>
+      <div class="airline-box">🛫 US-Bangla Airlines</div>
+      <div class="airline-box">🛫 NOVOAIR</div>
+      <div class="airline-box">🛫 Air Astra</div>
+    </div>
+  </section>
+
+  <!-- Most Popular Destinations -->
+  <section class="container">
+    <div class="sec-head">
+      <h2>Most Popular Destinations</h2>
+      <p>Explore top international cities and holiday spots</p>
+    </div>
+    <div class="grid-5">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c57936f?auto=format&fit=crop&w=500&q=80" alt="Bangkok" />
+        <div class="card-body">
+          <div class="card-title">Bangkok</div>
+          <div class="card-sub">4,351 Hotels Available</div>
         </div>
       </div>
-      <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&w=500&q=80" alt="Thailand" />
-        <div class="dest-info">
-          <h4>Thailand</h4>
-          <p>Beaches • 180+ Packages</p>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=500&q=80" alt="Singapore" />
+        <div class="card-body">
+          <div class="card-title">Singapore</div>
+          <div class="card-sub">813 Hotels Available</div>
         </div>
       </div>
-      <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=500&q=80" alt="Malaysia" />
-        <div class="dest-info">
-          <h4>Malaysia</h4>
-          <p>City & Nature • 150+ Packages</p>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=500&q=80" alt="Kuala Lumpur" />
+        <div class="card-body">
+          <div class="card-title">Kuala Lumpur</div>
+          <div class="card-sub">1,464 Hotels Available</div>
         </div>
       </div>
-      <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=500&q=80" alt="New York" />
-        <div class="dest-info">
-          <h4>USA • New York</h4>
-          <p>City Tour • 120+ Packages</p>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=500&q=80" alt="Dubai" />
+        <div class="card-body">
+          <div class="card-title">Dubai</div>
+          <div class="card-sub">2,180 Hotels Available</div>
         </div>
       </div>
-      <div class="dest-card">
+      <div class="card">
         <img src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=500&q=80" alt="Tokyo" />
-        <div class="dest-info">
-          <h4>Japan • Tokyo</h4>
-          <p>Culture • 160+ Packages</p>
+        <div class="card-body">
+          <div class="card-title">Tokyo</div>
+          <div class="card-sub">1,920 Hotels Available</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Bangladesh -->
+  <section class="container">
+    <div class="sec-head">
+      <h2>Explore Bangladesh</h2>
+      <p>Discover Cox's Bazar, Sylhet, Chattogram, Dhaka, Bandarban & Sajek Valley</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=500&q=80" alt="Dhaka" />
+        <div class="card-body">
+          <div class="card-title">Dhaka</div>
+          <div class="card-sub">43 Hotels Available</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Chittagong" />
+        <div class="card-body">
+          <div class="card-title">Chittagong</div>
+          <div class="card-sub">36 Hotels Available</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" alt="Sylhet" />
+        <div class="card-body">
+          <div class="card-title">Sylhet</div>
+          <div class="card-sub">44 Hotels Available</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=500&q=80" alt="Cox's Bazar" />
+        <div class="card-body">
+          <div class="card-title">Cox's Bazar</div>
+          <div class="card-sub">97 Hotels Available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Tour Packages -->
+  <section class="container" id="packages-section">
+    <div class="sec-head">
+      <h2>Our Tour Packages for You</h2>
+      <p>Curated holiday packages for international trips</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=500&q=80" alt="Riyadh" />
+        <div class="card-body">
+          <div class="card-title">Riyadh</div>
+          <div class="rating">★ 5.0 (77 reviews)</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=500&q=80" alt="Toronto" />
+        <div class="card-body">
+          <div class="card-title">Toronto</div>
+          <div class="rating">★ 5.0 (16 reviews)</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=500&q=80" alt="Bangkok" />
+        <div class="card-body">
+          <div class="card-title">Bangkok</div>
+          <div class="rating">★ 5.0 (57 reviews)</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=500&q=80" alt="Maafushi Islands" />
+        <div class="card-body">
+          <div class="card-title">Maafushi Islands</div>
+          <div class="rating">★ 5.0 (29 reviews)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Banner -->
+  <section class="container">
+    <div class="partner-banner">
+      <div>
+        <h3>Grow Your Business with MakFlyTravel</h3>
+        <p>Partner with us to list travel services, packages and reach more travelers.</p>
+      </div>
+      <button type="button" class="btn-partner" onclick="alert('Partner registration coming soon!')">Become a Partner</button>
+    </div>
+  </section>
+
+  <!-- Top Domestic & International Routes -->
+  <section class="container" id="routes-section">
+    <div class="sec-head">
+      <h2>Top Domestic & International Routes</h2>
+      <p>Quickly browse popular routes from Dhaka</p>
+    </div>
+    <div class="route-tabs">
+      <button type="button" class="route-btn active" id="btnDomestic">Domestic</button>
+      <button type="button" class="route-btn" id="btnInternational">International</button>
+    </div>
+    <div class="routes-grid" id="routesList"></div>
+  </section>
+
+  <!-- Travel App Promo -->
+  <section class="container">
+    <div class="app-box">
+      <h3>Your All-in-One Travel Experience</h3>
+      <p>Search flights, hotels, holidays and travel routes smoothly on desktop and mobile devices.</p>
+      <div class="store-badges">
+        <a href="#search-section" class="store-btn"> App Store</a>
+        <a href="#search-section" class="store-btn">▶ Google Play</a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <div>© 2026 MakFlyTravel • Trusted by 50,000+ travelers • IATA Certified • 24/7 Support</div>
-    <div class="footer-links">
-      <a href="#">About</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-      <a href="#">Contact</a>
+    <div class="footer-top">
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li>About MakFlyTravel</li>
+          <li>Special Offers</li>
+          <li>Partner Program</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>Flights & Airlines</li>
+          <li>Hotels & Resorts</li>
+          <li>Tour Packages & Visas</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li>24/7 Customer Support</li>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 MakFlyTravel • All rights reserved</div>
+      <div>BDT (৳) • Responsive Web Platform</div>
     </div>
   </footer>
 
   <script>
-    // আজকের তারিখ ডিফল্ট হিসেবে সেট করা
-    document.getElementById('travelDate').valueAsDate = new Date();
+    // ডিফল্ট তারিখ সেট করা
+    const today = new Date();
+    const nextTwoDays = new Date(today.getTime() + 2 * 86400000);
+    document.getElementById('departDate').valueAsDate = today;
+    document.getElementById('returnDate').valueAsDate = nextTwoDays;
 
-    // সার্চ ফর্ম সাবমিট (এখানে পরে আপনার Spring Boot API URL যুক্ত করবেন)
-    document.getElementById('flightSearchForm').addEventListener('submit', function (e) {
+    // সার্ভিস ট্যাব সিলেকশন
+    let activeService = 'Flight';
+    document.querySelectorAll('#serviceTabs .tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#serviceTabs .tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeService = btn.dataset.tab;
+      });
+    });
+
+    // সার্চ ফর্ম হ্যান্ডলার
+    document.getElementById('mainSearchForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const from = document.getElementById('fromCity').value;
-      const to = document.getElementById('toCity').value;
-      const date = document.getElementById('travelDate').value;
-      const travelers = document.getElementById('travelers').value;
+      const from = document.getElementById('fromInput').value;
+      const to = document.getElementById('toInput').value;
+      const dep = document.getElementById('departDate').value;
+      const ret = document.getElementById('returnDate').value;
+      const pax = document.getElementById('travelerClass').value;
+      const trip = document.querySelector('input[name="tripType"]:checked').value;
 
-      alert(`Searching flights:\nFrom: ${from}\nTo: ${to}\nDate: ${date}\nPassengers: ${travelers}`);
+      const banner = document.getElementById('searchBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `<strong>${activeService} Search (${trip}):</strong> ${from} → ${to} | Depart: ${dep} | Return: ${ret} | ${pax}`;
+    });
+
+    // Domestic & International Routes
+    const domesticRoutes = [
+      ['Dhaka', "Cox's Bazar"],
+      ['Dhaka', 'Jashore'],
+      ['Dhaka', 'Chattogram'],
+      ['Dhaka', 'Sylhet'],
+      ['Dhaka', 'Barisal'],
+      ['Dhaka', 'Saidpur']
+    ];
+
+    const internationalRoutes = [
+      ['Dhaka', 'Dubai'],
+      ['Dhaka', 'Bangkok'],
+      ['Dhaka', 'Singapore'],
+      ['Dhaka', 'Kuala Lumpur'],
+      ['Dhaka', 'Riyadh'],
+      ['Dhaka', 'Tokyo']
+    ];
+
+    const routesList = document.getElementById('routesList');
+    function renderRoutes(list) {
+      routesList.innerHTML = list
+        .map(
+          ([origin, dest]) => `
+          <div class="route-item">
+            <div><strong>${origin}</strong> <small style="display:block;color:#667085;">Origin</small></div>
+            <span>✈️ →</span>
+            <div style="text-align:right;"><strong>${dest}</strong> <small style="display:block;color:#667085;">Destination</small></div>
+          </div>`
+        )
+        .join('');
+    }
+
+    renderRoutes(domesticRoutes);
+
+    document.getElementById('btnDomestic').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('btnInternational').classList.remove('active');
+      renderRoutes(domesticRoutes);
+    });
+
+    document.getElementById('btnInternational').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('btnDomestic').classList.remove('active');
+      renderRoutes(internationalRoutes);
     });
   </script>
 </body>
