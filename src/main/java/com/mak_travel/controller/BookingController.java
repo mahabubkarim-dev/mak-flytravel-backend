@@ -1,7 +1,5 @@
 package com.mak_travel.controller;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,26 +10,20 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @RestController
 @RequestMapping("/api")
 @CrossOrigin(origins = "*")
 public class BookingController {
 
-    private final AtomicInteger seq = new AtomicInteger(0);
-    private final ConcurrentHashMap<Integer, Map<String, Object>> store = new ConcurrentHashMap<>();
+    private final Map<String, Map<String, Object>> bookings = new LinkedHashMap<>();
 
     @PostMapping("/bookings")
-    public ResponseEntity> createBooking(@RequestBody Map<String, Object> payload) {
+    public Map<String, Object> createBooking(@RequestBody Map<String, Object> payload) {
         Map<String, Object> safePayload = payload != null ? payload : new LinkedHashMap<>();
-
-        int id = seq.incrementAndGet();
         String bookingRef = "MFT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
         Map<String, Object> record = new LinkedHashMap<>();
-        record.put("id", id);
         record.put("bookingRef", bookingRef);
         record.put("status", "CONFIRMED");
         record.put("title", String.valueOf(safePayload.getOrDefault("title", "Trip Booking")));
@@ -45,15 +37,22 @@ public class BookingController {
         record.put("returnDate", String.valueOf(safePayload.getOrDefault("returnDate", "")));
         record.put("passengers", safePayload.getOrDefault("passengers", 1));
 
-        store.put(id, record);
-        return ResponseEntity.status(HttpStatus.CREATED).body(record);
+        synchronized (bookings) {
+            bookings.put(bookingRef, record);
+        }
+        return record;
     }
 
     @GetMapping("/bookings")
     public Map<String, Object> listBookings() {
+        Map<String, Object> snapshot;
+        synchronized (bookings) {
+            snapshot = new LinkedHashMap<>(bookings);
+        }
+
         Map<String, Object> response = new LinkedHashMap<>();
-        response.put("count", store.size());
-        response.put("bookings", store.values());
+        response.put("count", snapshot.size());
+        response.put("bookings", snapshot.values().toArray());
         return response;
     }
 }
