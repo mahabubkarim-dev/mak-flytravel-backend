@@ -255,6 +255,76 @@
 
     .result-fare { font-weight: 800; color: var(--blue-accent); }
 
+    .btn-book-now {
+      background: var(--blue-accent);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-book-now:hover { opacity: 0.92; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 74, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-card h3 { color: var(--primary); margin-bottom: 6px; }
+    .modal-summary {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .modal-field { margin-bottom: 10px; }
+    .modal-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .modal-field input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+    .btn-cancel {
+      background: #f2f4f7;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .booking-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
     .container { max-width: 1180px; margin: 0 auto; padding: 42px 5% 0; }
     .sec-head { margin-bottom: 18px; }
     .sec-head h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
@@ -778,10 +848,36 @@
     </div>
   </footer>
 
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <h3>Confirm Your Booking</h3>
+      <div class="modal-summary" id="bookingSummary"></div>
+      <form id="bookingForm">
+        <div class="modal-field">
+          <label>Passenger Full Name</label>
+          <input type="text" id="paxName" value="MD Mahabub Karim" required />
+        </div>
+        <div class="modal-field">
+          <label>Email</label>
+          <input type="email" id="paxEmail" placeholder="name@example.com" required />
+        </div>
+        <div class="modal-field">
+          <label>Phone Number</label>
+          <input type="tel" id="paxPhone" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+          <button type="submit" class="btn-book-now">Confirm Booking</button>
+        </div>
+      </form>
+      <div class="booking-msg" id="bookingMsg"></div>
+    </div>
+  </div>
+
   <script>
     const API_BASE = window.location.origin.startsWith('http')
       ? window.location.origin
-      : 'https://makflytravelbackend3-w186duto.back4.app';
+      : 'https://makflytravelbackend3-2o59m03b.back4.app';
 
     const departInput = document.getElementById('departDate');
     const returnInput = document.getElementById('returnDate');
@@ -851,21 +947,87 @@
       }[ch]));
     }
 
+    let lastResults = [];
+    let selectedTrip = null;
+
     function renderResults(items, fallbackMeta) {
+      lastResults = items;
       const banner = document.getElementById('searchBanner');
       banner.style.display = 'block';
       banner.textContent = fallbackMeta;
 
-      resultsList.innerHTML = items.map((item) => `
+      resultsList.innerHTML = items.map((item, idx) => `
         <div class="result-row">
           <div>
             <strong>${escapeHtml(item.title || 'Trip Option')}</strong>
             <div class="card-sub">${escapeHtml(item.carrier || 'MakFlyTravel Partner')}</div>
           </div>
-          <div class="result-fare">${escapeHtml(item.fare ?? 'N/A')} ${escapeHtml(item.currency || 'BDT')}</div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="result-fare">${escapeHtml(item.fare ?? 'N/A')} ${escapeHtml(item.currency || 'BDT')}</div>
+            <button type="button" class="btn-book-now" onclick="openBookingModal(${idx})">Book Now</button>
+          </div>
         </div>
       `).join('');
     }
+
+    window.openBookingModal = function (idx) {
+      selectedTrip = lastResults[idx];
+      if (!selectedTrip) return;
+      document.getElementById('bookingSummary').innerHTML = `
+        <strong>${escapeHtml(selectedTrip.title)}</strong><br />
+        ${escapeHtml(selectedTrip.carrier)} • <strong>${escapeHtml(selectedTrip.fare)} ${escapeHtml(selectedTrip.currency || 'BDT')}</strong>
+      `;
+      const msg = document.getElementById('bookingMsg');
+      msg.style.display = 'none';
+      msg.textContent = '';
+      document.getElementById('bookingModal').classList.add('open');
+    };
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('bookingModal').classList.remove('open');
+    });
+
+    document.getElementById('bookingModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookingModal') {
+        document.getElementById('bookingModal').classList.remove('open');
+      }
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedTrip) return;
+
+      const paxRaw = document.getElementById('travelerClass').value;
+      const payload = {
+        title: selectedTrip.title,
+        carrier: selectedTrip.carrier,
+        fare: selectedTrip.fare,
+        currency: selectedTrip.currency || 'BDT',
+        passengerName: document.getElementById('paxName').value.trim(),
+        passengerEmail: document.getElementById('paxEmail').value.trim(),
+        passengerPhone: document.getElementById('paxPhone').value.trim(),
+        date: departInput.value,
+        returnDate: returnInput.disabled ? '' : returnInput.value,
+        passengers: paxRaw.startsWith('2') ? 2 : 1
+      };
+
+      const msg = document.getElementById('bookingMsg');
+      msg.style.display = 'block';
+      msg.textContent = 'Submitting booking...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/bookings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        msg.textContent = `Booking Confirmed! Ref: ${data.bookingRef} (${data.title})`;
+      } catch {
+        msg.textContent = 'Booking request could not reach /api/bookings. Please deploy BookingController and redeploy.';
+      }
+    });
 
     document.getElementById('mainSearchForm').addEventListener('submit', async (e) => {
       e.preventDefault();
