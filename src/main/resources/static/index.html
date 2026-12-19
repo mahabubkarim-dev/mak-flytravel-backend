@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MakFlyTravel — Flights, Hotels, Holidays, Visa &amp; Transport</title>
+  <title>Get MakFlyTravel App | Exclusive Deals &amp; Travel Updates</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f5f7fb;
       --surface: #ffffff;
-      --primary: #1668e3;
-      --primary-dark: #0f4fb0;
+      --primary: #0f52ba;
+      --primary-dark: #0a3a84;
       --accent: #ff4d6d;
-      --text: #111827;
-      --muted: #5b6475;
-      --border: #dde3ee;
+      --text: #0f172a;
+      --muted: #5a667a;
+      --border: #dfe6f0;
       --ok-bg: #e7f8ef;
       --ok-text: #0f7642;
       --err-bg: #fdecec;
       --err-text: #b42318;
-      --radius: 14px;
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,24 +27,37 @@
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
+
+    /* Offline banner (Firsttrip-style connection guard) */
+    .net-banner {
+      display: none;
+      background: #111827;
+      color: #fff;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .net-banner.show { display: block; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand {
@@ -56,25 +69,26 @@
       align-items: center;
       gap: 8px;
     }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
     .nav-btn {
       border: none;
       background: transparent;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 999px;
       font-weight: 600;
+      font-size: 0.92rem;
       color: var(--muted);
       cursor: pointer;
     }
     .nav-btn.active, .nav-btn:hover { background: #eaf1fe; color: var(--primary); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       background: var(--err-bg);
       color: var(--err-text);
@@ -91,55 +105,75 @@
     }
     .login-btn { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .hero {
-      position: relative;
+    /* Firsttrip /apps App Showcase Hero */
+    .app-hero {
+      background: linear-gradient(135deg, #071e42 0%, #0f52ba 55%, #1d78f2 100%);
       color: #fff;
-      padding: 48px 20px 92px;
-      overflow: hidden;
-      background: #0b2c5d;
+      padding: 52px 20px 64px;
     }
-    .hero-slides {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      transition: transform 0.65s ease;
-    }
-    .hero-slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-    }
-    .hero-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.55);
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1180px;
+    .app-hero-grid {
+      max-width: 1200px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
     }
-    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; }
-    .hero p { opacity: 0.94; margin-top: 6px; }
-
-    .search-card {
+    .app-hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; line-height: 1.15; }
+    .app-hero p { margin-top: 12px; font-size: 1.05rem; opacity: 0.94; max-width: 560px; }
+    .store-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b1324;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 11px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .store-btn small { display: block; font-size: 0.72rem; opacity: 0.8; font-weight: 500; }
+    .phone-frame {
+      background: #0b1324;
+      border: 6px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
       position: relative;
-      z-index: 3;
-      max-width: 1180px;
-      margin: -56px auto 28px;
+      height: 310px;
+    }
+    .phone-slides { display: flex; height: 100%; transition: transform 0.6s ease; }
+    .phone-slide { min-width: 100%; height: 100%; position: relative; }
+    .phone-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 14px 16px;
+      background: linear-gradient(to top, rgba(7, 15, 30, 0.9), transparent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Search Widget */
+    .search-card {
+      max-width: 1200px;
+      margin: -34px auto 28px;
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 22px;
       border: 1px solid var(--border);
+      position: relative;
+      z-index: 4;
     }
     .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-weight: 700;
       cursor: pointer;
@@ -153,7 +187,7 @@
     }
     .field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 5px;
@@ -178,12 +212,12 @@
     }
     .search-btn:disabled { opacity: 0.65; cursor: wait; }
 
-    .container { max-width: 1180px; margin: 0 auto 44px; padding: 0 20px; }
+    .container { max-width: 1200px; margin: 0 auto 42px; padding: 0 20px; }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin: 28px 0 14px;
+      margin: 24px 0 14px;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -204,7 +238,7 @@
       gap: 12px;
     }
     .card-tag { font-size: 0.76rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .price { font-size: 1.15rem; font-weight: 800; }
     .book-btn {
       border: none;
       background: var(--primary);
@@ -216,125 +250,106 @@
     }
     .book-btn:hover { background: var(--primary-dark); }
 
-    /* Carousel / Slider sections */
-    .carousel-box { position: relative; }
-    .carousel-controls { display: flex; gap: 8px; align-items: center; }
+    /* Sliders */
+    .carousel-controls { display: flex; gap: 8px; }
     .ctrl-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-weight: 800;
-      cursor: pointer;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface);
+      font-weight: 800; cursor: pointer;
     }
-    .ctrl-btn:hover { background: #eaf1fe; color: var(--primary); border-color: var(--primary); }
     .carousel-viewport { overflow: hidden; border-radius: var(--radius); }
-    .carousel-track {
-      display: flex;
-      gap: 16px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .carousel-track { display: flex; gap: 16px; transition: transform 0.55s ease; }
     .slide-card {
       flex: 0 0 calc(25% - 12px);
       min-width: 240px;
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
       cursor: pointer;
     }
-    .slide-card.banner-card {
-      flex: 0 0 calc(33.333% - 11px);
-      min-width: 300px;
-      height: 170px;
-    }
-    .slide-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-    .slide-card.banner-card img { height: 100%; }
+    .slide-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
     .slide-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 18, 36, 0.85), rgba(9, 18, 36, 0.08) 55%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 14px;
-      color: #fff;
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(9, 18, 36, 0.86), transparent 58%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 14px; color: #fff;
     }
-    .slide-title { font-size: 1.05rem; font-weight: 800; }
+    .slide-title { font-weight: 800; font-size: 1.05rem; }
     .slide-meta { font-size: 0.84rem; opacity: 0.92; }
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 12px;
-    }
+    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
     .dot-btn {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background: #cbd5e1;
-      cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
+      width: 9px; height: 9px; border-radius: 999px; border: none;
+      background: #cbd5e1; cursor: pointer; transition: width 0.25s ease;
     }
     .dot-btn.active { width: 22px; background: var(--primary); }
 
-    .airlines-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    .airline-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+    /* Firsttrip CTA strip */
+    .cta-banner {
+      background: linear-gradient(120deg, #0b2c5d, #1668e3);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 36px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      cursor: pointer;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    .airline-item:hover { border-color: var(--primary); color: var(--primary); }
-
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: #111827;
-      color: #fff;
-      padding: 12px 16px;
+    .cta-btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 12px 22px;
       border-radius: 10px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
-      z-index: 100;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Firsttrip-style footer */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 24px 20px;
-      text-align: center;
+      padding: 44px 20px 24px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .footer-col h3 { color: var(--text); font-size: 1rem; margin-bottom: 10px; }
+    .footer-col ul { list-style: none; display: grid; gap: 6px; }
+    .footer-col a { color: var(--muted); text-decoration: none; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
     }
 
+    .toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: #111827; color: #fff; padding: 12px 16px;
+      border-radius: 10px; font-weight: 600; box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(10px); transition: all 0.2s ease;
+      pointer-events: none; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 900px) {
+      .app-hero-grid { grid-template-columns: 1fr; }
       .slide-card { flex: 0 0 calc(50% - 8px); }
-      .slide-card.banner-card { flex: 0 0 85%; }
     }
     @media (max-width: 560px) {
       .slide-card { flex: 0 0 85%; }
@@ -342,6 +357,8 @@
   </style>
 </head>
 <body>
+  <div id="netBanner" class="net-banner">Internet disconnected — Check your connection. This screen will close when you're back online.</div>
+
   <header>
     <div class="nav-wrap">
       <a class="brand" href="/">✈ MakFlyTravel</a>
@@ -351,6 +368,8 @@
         <button class="nav-btn" type="button" data-tab="holiday">Holiday</button>
         <button class="nav-btn" type="button" data-tab="visa">Visa</button>
         <button class="nav-btn" type="button" data-tab="transport">Transport</button>
+        <button class="nav-btn" type="button" data-tab="umrah">Umrah</button>
+        <button class="nav-btn" type="button" data-tab="promotions">Promotions</button>
       </nav>
       <div class="nav-right">
         <span id="apiStatus" class="status-badge" title="Checking /api/health">
@@ -366,22 +385,33 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div id="heroSlides" class="hero-slides"></div>
-    <div class="hero-inner">
-      <h1>Welcome to MakFlyTravel!</h1>
-      <p>Find Flights, Hotels, Holidays, Visas &amp; Tour Packages in one place</p>
+  <section class="app-hero">
+    <div class="app-hero-grid">
+      <div>
+        <h1>Get MakFlyTravel</h1>
+        <p>Enjoy exclusive deals, real-time updates, and 24/7 support wherever you go. Book flights, hotels, holidays, visas, and coaches in one place.</p>
+        <div class="store-row">
+          <a class="store-btn" href="#searchCard"><small>Download on the</small>App Store</a>
+          <a class="store-btn" href="#searchCard"><small>Get it on</small>Google Play</a>
+          <a class="store-btn" href="#searchCard"><small>Explore on</small>AppGallery</a>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div id="phoneSlides" class="phone-slides"></div>
+      </div>
     </div>
   </section>
 
   <main>
-    <section class="search-card">
+    <section id="searchCard" class="search-card">
       <div class="tab-row">
         <button class="tab-btn active" type="button" data-tab="flight">Flight</button>
         <button class="tab-btn" type="button" data-tab="hotel">Hotel</button>
         <button class="tab-btn" type="button" data-tab="holiday">Holiday</button>
         <button class="tab-btn" type="button" data-tab="visa">Visa</button>
         <button class="tab-btn" type="button" data-tab="transport">Transport</button>
+        <button class="tab-btn" type="button" data-tab="umrah">Umrah</button>
+        <button class="tab-btn" type="button" data-tab="promotions">Promotions</button>
       </div>
       <form id="searchForm" class="form-grid">
         <div class="field">
@@ -416,35 +446,65 @@
       <div class="section-head">
         <div>
           <h2 id="resultsTitle">Exclusive Flight Deals</h2>
-          <p class="section-sub">Live search results &amp; catalog fallback</p>
+          <p class="section-sub">Live DB search with instant catalog fallback</p>
         </div>
         <span id="resultsNotice" class="notice">Loading...</span>
       </div>
       <div id="resultsGrid" class="cards"></div>
     </section>
 
-    <section id="promoSlider" class="container carousel-box"></section>
-    <section id="tourSlider" class="container carousel-box"></section>
-    <section id="bdSlider" class="container carousel-box"></section>
-    <section id="popularSlider" class="container carousel-box"></section>
-    <section id="hotelSlider" class="container carousel-box"></section>
+    <section id="featuredSlider" class="container"></section>
+    <section id="destinationsSlider" class="container"></section>
 
     <section class="container">
-      <div class="section-head">
+      <div class="cta-banner">
         <div>
-          <h2>Search Top Airlines</h2>
-          <p class="section-sub">Connect to domestic &amp; international carriers in one click</p>
+          <h2>Start Exploring the World with Us!</h2>
+          <p style="opacity:0.92;margin-top:4px;">Let us be your trusted travel companion every step of the way.</p>
         </div>
+        <a class="cta-btn" href="#searchCard">Get Started →</a>
       </div>
-      <div id="airlinesGrid" class="airlines-grid"></div>
     </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <footer>
-    © 2026 MakFlyTravel • Connected to Spring Boot &amp; TiDB Cloud
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#searchCard">Flight</a></li>
+          <li><a href="#searchCard">Hotel</a></li>
+          <li><a href="#searchCard">Holiday</a></li>
+          <li><a href="#searchCard">Visa</a></li>
+          <li><a href="#searchCard">Transport</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="#searchCard">About Us</a></li>
+          <li><a href="#searchCard">Contact Us</a></li>
+          <li><a href="#searchCard">Terms &amp; Conditions</a></li>
+          <li><a href="#searchCard">Privacy Policy</a></li>
+          <li><a href="#searchCard">EMI Policy &amp; FAQ's</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul>
+          <li>Dhaka, Bangladesh</li>
+          <li>support@makflytravel.local</li>
+          <li>24/7 Customer Desk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MakFlyTravel • All rights reserved</span>
+      <span>Spring Boot 3 • TiDB Cloud • Back4app</span>
+    </div>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const API_BASE = "";
@@ -452,129 +512,76 @@
     let lastItems = [];
     let lastUsedFallback = true;
 
-    function makeSvgDataUrl(label, sub, c1, c2) {
+    function svgImg(title, sub, c1, c2) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
         </linearGradient></defs>
         <rect width="800" height="500" fill="url(#g)"/>
         <circle cx="670" cy="110" r="95" fill="rgba(255,255,255,0.14)"/>
-        <circle cx="130" cy="430" r="130" fill="rgba(255,255,255,0.08)"/>
-        <text x="48" y="375" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="800">${label}</text>
-        <text x="48" y="425" fill="rgba(255,255,255,0.88)" font-family="Segoe UI, Arial, sans-serif" font-size="26">${sub}</text>
+        <text x="48" y="380" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="800">${title}</text>
+        <text x="48" y="430" fill="rgba(255,255,255,0.9)" font-family="Segoe UI, Arial, sans-serif" font-size="26">${sub}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    const HERO_SLIDES = [
-      { title: "Fly Smarter Across Asia", img: makeSvgDataUrl("MakFlyTravel", "Domestic & International Flights", "#0b2c5d", "#1668e3") },
-      { title: "Beach Resorts & Holidays", img: makeSvgDataUrl("Cox's Bazar & Maldives", "Curated Holiday Packages", "#0f4c5c", "#1b9aaa") },
-      { title: "Fast Visa & Transfers", img: makeSvgDataUrl("Visa & Coach", "Hassle-free Travel Services", "#3b1d6e", "#7c3aed") }
+    const PHONE_SLIDES = [
+      { caption: "Instant Flight & Fare Alerts", img: svgImg("Fare Alerts", "Track prices on mobile", "#0f52ba", "#38bdf8") },
+      { caption: "One-Tap Hotel & Resort Booking", img: svgImg("Smart Stays", "Verified resorts & rooms", "#0f766e", "#2dd4bf") },
+      { caption: "Digital Boarding & Visa Status", img: svgImg("Trip Wallet", "Live updates 24/7", "#4338ca", "#a855f7") }
     ];
 
-    const SLIDER_SECTIONS = [
+    const SLIDERS = [
       {
-        id: "promoSlider",
-        title: "Exclusive Offers",
-        subtitle: "Special discounts on flights, hotels & bank cards",
-        isBanner: true,
+        id: "featuredSlider",
+        title: "App-Only Travel Highlights",
+        subtitle: "Slide through curated routes, stays, and packages",
         items: [
-          { title: "Flight Exclusive Offer", meta: "Up to 15% off domestic & intl", query: "DAC", img: makeSvgDataUrl("Flight Offer", "Save on Airfare", "#1d4ed8", "#0ea5e9") },
-          { title: "Domestic Hotels & Resorts", meta: "Best rates in Cox's Bazar & Sylhet", query: "CXB", img: makeSvgDataUrl("Resort Deals", "Book & Save", "#047857", "#10b981") },
-          { title: "Extra Savings up to ৳5,000", meta: "Selected international routes", query: "BKK", img: makeSvgDataUrl("Save ৳5,000", "Intl Flights", "#9d174d", "#f43f5e") },
-          { title: "Airport Coach & Transfers", meta: "24/7 pickup & drop-off", query: "DAC", img: makeSvgDataUrl("Transfers", "AC Coach & Car", "#334155", "#64748b") },
-          { title: "Holiday Combo Deals", meta: "Air + Hotel + Sightseeing", query: "ZYL", img: makeSvgDataUrl("Combo Deals", "3N/4D Packages", "#b45309", "#f59e0b") },
-          { title: "Student & Umrah Fares", meta: "Extra baggage & flexible dates", query: "JED", img: makeSvgDataUrl("Special Fares", "Student & Umrah", "#312e81", "#6366f1") }
+          { title: "Dhaka → Cox's Bazar", meta: "Direct flights & beach resorts", query: "CXB", img: svgImg("Cox's Bazar", "DAC → CXB", "#0284c7", "#38bdf8") },
+          { title: "Bangkok Getaway", meta: "Flights + Visa support", query: "BKK", img: svgImg("Bangkok", "4N/5D Deals", "#9a3412", "#fb923c") },
+          { title: "Sylhet Tea Resorts", meta: "Weekend family escapes", query: "ZYL", img: svgImg("Sylhet", "Tea Gardens", "#15803d", "#4ade80") },
+          { title: "Dubai City Breaks", meta: "Express connections", query: "DXB", img: svgImg("Dubai", "Marina & Desert", "#78350f", "#f59e0b") },
+          { title: "Coach & Transfers", meta: "AC intercity & airport pickup", query: "DAC", img: svgImg("Transport", "Coach & Sedan", "#334155", "#94a3b8") }
         ]
       },
       {
-        id: "tourSlider",
-        title: "Our Tour Packages for You",
-        subtitle: "Plan your dream getaway with handpicked international packages",
-        isBanner: false,
+        id: "destinationsSlider",
+        title: "Popular Destinations",
+        subtitle: "Tap any slide to prefill search",
         items: [
-          { title: "Riyadh", meta: "★ 5 (77 reviews)", query: "RUH", img: makeSvgDataUrl("Riyadh", "5★ Tour Package", "#1e3a8a", "#3b82f6") },
-          { title: "Toronto", meta: "★ 5 (16 reviews)", query: "YYZ", img: makeSvgDataUrl("Toronto", "City & Skyline", "#0f172a", "#475569") },
-          { title: "Bangkok", meta: "★ 5 (57 reviews)", query: "BKK", img: makeSvgDataUrl("Bangkok", "Temples & River", "#7c2d12", "#ea580c") },
-          { title: "Maafushi Islands", meta: "★ 5 (29 reviews)", query: "MLE", img: makeSvgDataUrl("Maafushi", "Lagoon Villas", "#0e7490", "#22d3ee") },
-          { title: "Dubai", meta: "★ 4.9 (120 reviews)", query: "DXB", img: makeSvgDataUrl("Dubai", "Desert & Marina", "#78350f", "#d97706") },
-          { title: "Istanbul", meta: "★ 4.8 (64 reviews)", query: "IST", img: makeSvgDataUrl("Istanbul", "Bosphorus Escape", "#4c1d95", "#8b5cf6") }
-        ]
-      },
-      {
-        id: "bdSlider",
-        title: "Explore Bangladesh",
-        subtitle: "Cox's Bazar, Sylhet, Bandarban, Sajek Valley & Rangamati",
-        isBanner: false,
-        items: [
-          { title: "Dhaka", meta: "43 Hotels Available", query: "DAC", img: makeSvgDataUrl("Dhaka", "Heritage & Stays", "#1e40af", "#60a5fa") },
-          { title: "Chattogram", meta: "36 Hotels Available", query: "CGP", img: makeSvgDataUrl("Chattogram", "Port & Hills", "#065f46", "#34d399") },
-          { title: "Sylhet", meta: "44 Hotels Available", query: "ZYL", img: makeSvgDataUrl("Sylhet", "Tea Gardens", "#14532d", "#4ade80") },
-          { title: "Cox's Bazar", meta: "97 Hotels Available", query: "CXB", img: makeSvgDataUrl("Cox's Bazar", "Longest Sea Beach", "#0369a1", "#38bdf8") },
-          { title: "Sajek Valley", meta: "28 Resorts Available", query: "Sajek", img: makeSvgDataUrl("Sajek", "Cloud Valley", "#3730a3", "#818cf8") },
-          { title: "Bandarban", meta: "22 Resorts Available", query: "Bandarban", img: makeSvgDataUrl("Bandarban", "Nilgiri Peaks", "#3f6212", "#a3e635") }
-        ]
-      },
-      {
-        id: "popularSlider",
-        title: "Most Popular Destinations",
-        subtitle: "Explore the world with trending travel hubs",
-        isBanner: false,
-        items: [
-          { title: "Bangkok", meta: "4,351 Hotels Available", query: "BKK", img: makeSvgDataUrl("Bangkok", "4,351 Stays", "#9a3412", "#fb923c") },
-          { title: "Singapore", meta: "813 Hotels Available", query: "SIN", img: makeSvgDataUrl("Singapore", "813 Stays", "#155e75", "#06b6d4") },
-          { title: "Kuala Lumpur", meta: "1,464 Hotels Available", query: "KUL", img: makeSvgDataUrl("Kuala Lumpur", "1,464 Stays", "#1e293b", "#6366f1") },
-          { title: "Kathmandu", meta: "520 Hotels Available", query: "KTM", img: makeSvgDataUrl("Kathmandu", "520 Stays", "#7f1d1d", "#ef4444") },
-          { title: "Maldives", meta: "310 Resorts Available", query: "MLE", img: makeSvgDataUrl("Maldives", "310 Resorts", "#115e59", "#2dd4bf") },
-          { title: "London", meta: "3,900 Hotels Available", query: "LHR", img: makeSvgDataUrl("London", "3,900 Stays", "#312e81", "#a855f7") }
-        ]
-      },
-      {
-        id: "hotelSlider",
-        title: "Best Hotels for Your Next Trip",
-        subtitle: "Luxury resorts, beach hotels & city stays",
-        isBanner: false,
-        items: [
-          { title: "Ocean Paradise Hotel & Resort", meta: "★ 4.7 (345 reviews)", query: "CXB", img: makeSvgDataUrl("Ocean Paradise", "Cox's Bazar", "#0284c7", "#7dd3fc") },
-          { title: "Dream Square Resort", meta: "★ 4.8 (324 reviews)", query: "Gazipur", img: makeSvgDataUrl("Dream Square", "Lake Resort", "#059669", "#6ee7b7") },
-          { title: "Sea Pearl Beach Resort & Spa", meta: "★ 4.9 (431 reviews)", query: "Inani", img: makeSvgDataUrl("Sea Pearl", "Beach & Spa", "#0369a1", "#22d3ee") },
-          { title: "Bhawal Resort & Spa", meta: "★ 4.6 (264 reviews)", query: "Gazipur", img: makeSvgDataUrl("Bhawal Resort", "Forest Retreat", "#166534", "#86efac") },
-          { title: "Grand Sultan Tea Resort", meta: "★ 4.8 (512 reviews)", query: "Srimangal", img: makeSvgDataUrl("Grand Sultan", "Sylhet Resort", "#14532d", "#4ade80") }
+          { title: "Singapore", meta: "Hotels & attractions", query: "SIN", img: svgImg("Singapore", "Marina Bay", "#0f766e", "#22d3ee") },
+          { title: "Kuala Lumpur", meta: "City stays & flights", query: "KUL", img: svgImg("Kuala Lumpur", "Twin Towers", "#1e293b", "#6366f1") },
+          { title: "Maldives", meta: "Lagoon villas", query: "MLE", img: svgImg("Maldives", "Island Escape", "#0369a1", "#67e8f9") },
+          { title: "Kathmandu", meta: "Mountain views", query: "KTM", img: svgImg("Kathmandu", "Himalayan Hub", "#7f1d1d", "#f87171") },
+          { title: "Chattogram", meta: "Hills & coast", query: "CGP", img: svgImg("Chattogram", "Port City", "#065f46", "#34d399") }
         ]
       }
     ];
 
-    const AIRLINES = [
-      "Biman Bangladesh Airlines", "US-Bangla Airlines", "NOVOAIR", "Air Astra",
-      "Emirates", "Singapore Airlines", "Malaysia Airlines", "Qatar Airways",
-      "Saudia Airlines", "Air India", "Gulf Air", "Turkish Airlines",
-      "Thai Airways", "Cathay Pacific", "China Southern", "SriLankan Airlines",
-      "AirAsia", "Etihad Airways", "IndiGo", "Air Arabia"
-    ];
-
     const CATALOG = {
       flight: [
-        { id: "FL-101", title: "DAC → CXB (Biman Bangladesh)", meta: "Non-stop • 1h 05m • Dhaka to Cox's Bazar", priceBDT: 6800 },
-        { id: "FL-102", title: "DAC → ZYL (US-Bangla)", meta: "Morning • 50m • Dhaka to Sylhet", priceBDT: 5400 },
-        { id: "FL-103", title: "DAC → CGP (Air Astra)", meta: "Evening • 55m • Dhaka to Chattogram", priceBDT: 5900 },
-        { id: "FL-104", title: "DAC → JSR (Novoair)", meta: "Afternoon • 45m • Dhaka to Jashore", priceBDT: 4900 }
+        { id: "FL-101", title: "DAC → CXB (Biman Bangladesh)", meta: "Non-stop • 1h 05m", priceBDT: 6800 },
+        { id: "FL-102", title: "DAC → ZYL (US-Bangla)", meta: "Morning • 50m", priceBDT: 5400 },
+        { id: "FL-103", title: "DAC → CGP (Air Astra)", meta: "Evening • 55m", priceBDT: 5900 }
       ],
       hotel: [
-        { id: "HT-201", title: "Seagull Hotel, Cox's Bazar", meta: "Sea view • Breakfast included • CXB", priceBDT: 11500 },
-        { id: "HT-202", title: "Pan Pacific Sonargaon, Dhaka", meta: "City center • Pool & Gym • DAC", priceBDT: 16200 },
-        { id: "HT-203", title: "Grand Sultan Tea Resort, Sylhet", meta: "Resort • 2 Guests • ZYL", priceBDT: 18900 }
+        { id: "HT-201", title: "Seagull Hotel, Cox's Bazar", meta: "Sea view • Breakfast included", priceBDT: 11500 },
+        { id: "HT-202", title: "Grand Sultan Tea Resort, Sylhet", meta: "Resort • Pool & Spa", priceBDT: 18900 }
       ],
       holiday: [
-        { id: "HD-301", title: "Cox's Bazar 3N/4D Escape", meta: "Air + Hotel + Airport pickup • CXB", priceBDT: 24500 },
-        { id: "HD-302", title: "Sajek & Khagrachhari Tour", meta: "Guided group • Meals • CGP", priceBDT: 12800 }
+        { id: "HD-301", title: "Cox's Bazar 3N/4D Escape", meta: "Air + Hotel + Transfers", priceBDT: 24500 }
       ],
       visa: [
-        { id: "VS-401", title: "Thailand Sticker Visa Assistance", meta: "Processing ~7 working days • Bangkok", priceBDT: 7500 },
-        { id: "VS-402", title: "Malaysia eVISA Support", meta: "Document check + filing • Kuala Lumpur", priceBDT: 6200 }
+        { id: "VS-401", title: "Thailand Sticker Visa Assistance", meta: "Document check + filing", priceBDT: 7500 }
       ],
       transport: [
-        { id: "TR-501", title: "Scania Coach: Rajshahi → Dhaka", meta: "Business Class • AC • DAC", priceBDT: 1400 },
-        { id: "TR-502", title: "Private Sedan: Dhaka Airport Transfer", meta: "24/7 pickup • DAC", priceBDT: 2500 }
+        { id: "TR-501", title: "Scania Coach: Rajshahi → Dhaka", meta: "Business Class • AC", priceBDT: 1400 }
+      ],
+      umrah: [
+        { id: "UM-601", title: "7-Day Makkah & Madinah Package", meta: "Hotel near Haram + Transfers", priceBDT: 135000 }
+      ],
+      promotions: [
+        { id: "PR-701", title: "App First-Booking Voucher", meta: "Save up to ৳2,500 on flights", priceBDT: 3900 }
       ]
     };
 
@@ -583,7 +590,9 @@
       hotel: "/api/hotels",
       holiday: "/api/holidays",
       visa: "/api/visas",
-      transport: "/api/transports"
+      transport: "/api/transports",
+      umrah: "/api/holidays",
+      promotions: "/api/flights"
     };
 
     function showToast(msg) {
@@ -600,24 +609,33 @@
       return "৳" + Number(amountBDT || 0).toLocaleString("en-US");
     }
 
-    function initHeroSlider() {
-      const wrap = document.getElementById("heroSlides");
-      wrap.innerHTML = HERO_SLIDES.map((s) => `
-        <div class="hero-slide"><img src="${s.img}" alt="${s.title}" /></div>
+    function syncNetBanner() {
+      document.getElementById("netBanner").classList.toggle("show", !navigator.onLine);
+    }
+    window.addEventListener("online", syncNetBanner);
+    window.addEventListener("offline", syncNetBanner);
+    syncNetBanner();
+
+    function initPhoneSlider() {
+      const wrap = document.getElementById("phoneSlides");
+      wrap.innerHTML = PHONE_SLIDES.map((s) => `
+        <div class="phone-slide">
+          <img src="${s.img}" alt="${s.caption}" />
+          <div class="phone-caption">${s.caption}</div>
+        </div>
       `).join("");
       let idx = 0;
       setInterval(() => {
-        idx = (idx + 1) % HERO_SLIDES.length;
+        idx = (idx + 1) % PHONE_SLIDES.length;
         wrap.style.transform = `translateX(-${idx * 100}%)`;
-      }, 4500);
+      }, 3600);
     }
 
-    function initSectionSliders() {
-      SLIDER_SECTIONS.forEach((sec, sIdx) => {
+    function initSliders() {
+      SLIDERS.forEach((sec, sIdx) => {
         const root = document.getElementById(sec.id);
         const total = sec.items.length;
         let index = 0;
-
         root.innerHTML = `
           <div class="section-head">
             <div>
@@ -625,14 +643,14 @@
               <p class="section-sub">${sec.subtitle}</p>
             </div>
             <div class="carousel-controls">
-              <button class="ctrl-btn prev" type="button" aria-label="Previous">‹</button>
-              <button class="ctrl-btn next" type="button" aria-label="Next">›</button>
+              <button class="ctrl-btn prev" type="button">‹</button>
+              <button class="ctrl-btn next" type="button">›</button>
             </div>
           </div>
           <div class="carousel-viewport">
             <div class="carousel-track">
               ${sec.items.map((item) => `
-                <article class="slide-card ${sec.isBanner ? "banner-card" : ""}" data-query="${item.query}">
+                <article class="slide-card" data-query="${item.query}">
                   <img src="${item.img}" alt="${item.title}" loading="lazy" />
                   <div class="slide-overlay">
                     <div class="slide-title">${item.title}</div>
@@ -646,20 +664,16 @@
             ${sec.items.map((_, i) => `<button class="dot-btn ${i === 0 ? "active" : ""}" type="button" data-dot="${i}"></button>`).join("")}
           </div>
         `;
-
         const track = root.querySelector(".carousel-track");
         const dots = [...root.querySelectorAll(".dot-btn")];
-
         function goTo(i) {
           index = (i + total) % total;
           const card = track.querySelector(".slide-card");
           const step = card ? card.getBoundingClientRect().width + 16 : 260;
           const maxShift = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-          const shift = Math.min(index * step, maxShift);
-          track.style.transform = `translateX(-${shift}px)`;
+          track.style.transform = `translateX(-${Math.min(index * step, maxShift)}px)`;
           dots.forEach((d, di) => d.classList.toggle("active", di === index));
         }
-
         root.querySelector(".prev").addEventListener("click", () => goTo(index - 1));
         root.querySelector(".next").addEventListener("click", () => goTo(index + 1));
         dots.forEach((d) => d.addEventListener("click", () => goTo(Number(d.dataset.dot))));
@@ -668,26 +682,9 @@
           if (!card) return;
           document.getElementById("toInput").value = card.dataset.query;
           loadTabData(currentTab, true);
-          document.querySelector(".search-card").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("searchCard").scrollIntoView({ behavior: "smooth" });
         });
-
-        setInterval(() => goTo(index + 1), 3200 + sIdx * 650);
-      });
-    }
-
-    function initAirlines() {
-      const grid = document.getElementById("airlinesGrid");
-      grid.innerHTML = AIRLINES.map((name) => `
-        <button class="airline-item" type="button" data-airline="${name}">
-          <span>${name}</span>
-          <span>›</span>
-        </button>
-      `).join("");
-      grid.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-airline]");
-        if (!btn) return;
-        loadTabData("flight", true);
-        showToast(`Showing flights for ${btn.dataset.airline}`);
+        setInterval(() => goTo(index + 1), 3200 + sIdx * 700);
       });
     }
 
@@ -713,54 +710,33 @@
       }
     }
 
-    function configureFormForTab(tab) {
-      const labels = {
-        flight: ["From", "To", "Departure", "Return", "Exclusive Flight Deals"],
-        hotel: ["City / Area", "Property Type", "Check-in", "Check-out", "Featured Stays"],
-        holiday: ["Origin", "Destination", "Start Date", "End Date", "Holiday Packages"],
-        visa: ["Nationality", "Destination Country", "Travel Date", "Return Date", "Visa Services"],
-        transport: ["Pickup", "Drop-off", "Journey Date", "Return Date", "Coach & Transfers"]
-      };
-      const [from, to, start, end, heading] = labels[tab] || labels.flight;
-      document.getElementById("fromLabel").textContent = from;
-      document.getElementById("toLabel").textContent = to;
-      document.getElementById("startLabel").textContent = start;
-      document.getElementById("endLabel").textContent = end;
-      document.getElementById("resultsTitle").textContent = heading;
-    }
-
     function filterBySearch(items, fromVal, toVal) {
       const qFrom = (fromVal || "").trim().toLowerCase();
       const qTo = (toVal || "").trim().toLowerCase();
       if (!qFrom && !qTo) return items;
       const matched = items.filter((item) => {
-        const hay = `${item.title || ""} ${item.meta || ""} ${item.code || ""}`.toLowerCase();
-        const okFrom = !qFrom || hay.includes(qFrom);
-        const okTo = !qTo || hay.includes(qTo);
-        return okFrom && okTo;
+        const hay = `${item.title || ""} ${item.meta || ""}`.toLowerCase();
+        return (!qFrom || hay.includes(qFrom)) && (!qTo || hay.includes(qTo));
       });
       return matched.length ? matched : items;
     }
 
-    function renderCards(items, tab, usedFallback, filteredCountNote = "") {
+    function renderCards(items, tab, usedFallback) {
       const grid = document.getElementById("resultsGrid");
       const notice = document.getElementById("resultsNotice");
       const travelers = Number(document.getElementById("travelers").value || 1);
-      const start = document.getElementById("startDate").value;
-
       notice.textContent = usedFallback
-        ? `Catalog results for ${tab} (${items.length} shown${filteredCountNote})`
+        ? `Catalog results for ${tab} (${items.length} shown)`
         : `Live DB results from ${ENDPOINTS[tab]} (${items.length} shown)`;
-
       grid.innerHTML = items.map((item) => {
-        const title = item.title || item.name || item.route || `${tab.toUpperCase()} Option`;
-        const meta = item.meta || item.description || item.code || "Available now";
+        const title = item.title || item.name || `${tab.toUpperCase()} Option`;
+        const meta = item.meta || item.description || "Available now";
         const price = (item.priceBDT ?? item.price ?? 5000) * (tab === "flight" ? travelers : 1);
         const safeTitle = String(title).replace(/"/g, "&quot;");
         return `
           <article class="card">
             <div>
-              <div class="card-tag">${tab} • ${start || "Flexible"}</div>
+              <div class="card-tag">${tab}</div>
               <h3 style="margin-top:4px;">${title}</h3>
               <p style="color:var(--muted);font-size:0.92rem;margin-top:4px;">${meta}</p>
             </div>
@@ -775,25 +751,19 @@
 
     async function loadTabData(tab, isSearchSubmit = false) {
       currentTab = tab;
-      configureFormForTab(tab);
-
       document.querySelectorAll("[data-tab]").forEach((el) => {
         el.classList.toggle("active", el.dataset.tab === tab);
       });
-
       const fromVal = document.getElementById("fromInput").value;
       const toVal = document.getElementById("toInput").value;
       const btn = document.getElementById("searchBtn");
       btn.disabled = true;
-
       const params = new URLSearchParams({
-        from: fromVal,
-        to: toVal,
+        from: fromVal, to: toVal,
         start: document.getElementById("startDate").value,
         end: document.getElementById("endDate").value,
         travelers: document.getElementById("travelers").value
       });
-
       try {
         const res = await fetch(`${API_BASE}${ENDPOINTS[tab]}?${params.toString()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -804,12 +774,10 @@
         lastUsedFallback = false;
         renderCards(list, tab, false);
       } catch (_) {
-        const base = CATALOG[tab] || CATALOG.flight;
-        const filtered = filterBySearch(base, fromVal, toVal);
+        const filtered = filterBySearch(CATALOG[tab] || CATALOG.flight, fromVal, toVal);
         lastItems = filtered;
         lastUsedFallback = true;
-        const note = isSearchSubmit && (fromVal || toVal) ? `, matched "${fromVal} ${toVal}".trim()` : "";
-        renderCards(filtered, tab, true, note);
+        renderCards(filtered, tab, true);
         if (isSearchSubmit) showToast(`Showing ${filtered.length} ${tab} option(s)`);
       } finally {
         btn.disabled = false;
@@ -825,8 +793,7 @@
     });
     document.getElementById("resultsGrid").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-select]");
-      if (!btn) return;
-      showToast(`Selected: ${btn.dataset.select}`);
+      if (btn) showToast(`Selected: ${btn.dataset.select}`);
     });
     document.getElementById("currencySelect").addEventListener("change", () => {
       if (lastItems.length) renderCards(lastItems, currentTab, lastUsedFallback);
@@ -835,9 +802,8 @@
       showToast("Login endpoint: /api/auth/login");
     });
 
-    initHeroSlider();
-    initSectionSliders();
-    initAirlines();
+    initPhoneSlider();
+    initSliders();
     checkApiHealth();
     loadTabData("flight", false);
     setInterval(checkApiHealth, 30000);
