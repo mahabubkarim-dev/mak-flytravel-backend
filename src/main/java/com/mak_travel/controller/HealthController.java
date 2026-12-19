@@ -1,6 +1,7 @@
 package com.mak_travel.controller;
 
 import java.sql.Connection;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.sql.DataSource;
 import org.springframework.http.HttpStatus;
@@ -21,24 +22,22 @@ public class HealthController {
 
     @GetMapping("/health")
     public ResponseEntity> health() {
+        Map<String, Object> body = new LinkedHashMap<>();
         try (Connection connection = dataSource.getConnection()) {
             boolean valid = connection.isValid(3);
             if (valid) {
-                return ResponseEntity.ok(Map.of(
-                    "status", "UP",
-                    "database", "CONNECTED"
-                ));
+                body.put("status", "UP");
+                body.put("database", "CONNECTED");
+                return ResponseEntity.ok(body);
             }
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of(
-                "status", "DOWN",
-                "database", "INVALID_CONNECTION"
-            ));
+            body.put("status", "DOWN");
+            body.put("database", "INVALID_CONNECTION");
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
         } catch (Exception ex) {
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of(
-                "status", "DOWN",
-                "database", "ERROR",
-                "message", ex.getMessage() != null ? ex.getMessage() : "Database error"
-            ));
+            body.put("status", "DOWN");
+            body.put("database", "ERROR");
+            body.put("message", ex.getMessage() != null ? ex.getMessage() : "Database error");
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
         }
     }
 }
