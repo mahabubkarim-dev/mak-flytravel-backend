@@ -1,9 +1,10 @@
 package com.mak_travel.controller;
 
 import java.sql.Connection;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,30 +15,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class HealthController {
 
-    private final DataSource dataSource;
-
-    public HealthController(DataSource dataSource) {
-        this.dataSource = dataSource;
-    }
+    @Autowired
+    private DataSource dataSource;
 
     @GetMapping("/health")
     public ResponseEntity> health() {
-        Map<String, Object> body = new LinkedHashMap<>();
+        Map<String, String> response = new HashMap<>();
         try (Connection connection = dataSource.getConnection()) {
-            boolean valid = connection.isValid(3);
-            if (valid) {
-                body.put("status", "UP");
-                body.put("database", "CONNECTED");
-                return ResponseEntity.ok(body);
+            if (connection.isValid(3)) {
+                response.put("status", "UP");
+                response.put("database", "CONNECTED");
+                return ResponseEntity.ok(response);
             }
-            body.put("status", "DOWN");
-            body.put("database", "INVALID_CONNECTION");
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
-        } catch (Exception ex) {
-            body.put("status", "DOWN");
-            body.put("database", "ERROR");
-            body.put("message", ex.getMessage() != null ? ex.getMessage() : "Database error");
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
+            response.put("status", "DOWN");
+            response.put("database", "INVALID");
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
+        } catch (Exception e) {
+            response.put("status", "DOWN");
+            response.put("database", "ERROR");
+            response.put("message", e.getMessage() != null ? e.getMessage() : "Unknown error");
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
         }
     }
 }
