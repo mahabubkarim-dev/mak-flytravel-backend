@@ -56,11 +56,7 @@
       align-items: center;
       gap: 8px;
     }
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
       border: none;
       background: transparent;
@@ -70,15 +66,8 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .nav-btn.active, .nav-btn:hover {
-      background: #eaf1fe;
-      color: var(--primary);
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-btn.active, .nav-btn:hover { background: #eaf1fe; color: var(--primary); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -90,16 +79,8 @@
       background: var(--err-bg);
       color: var(--err-text);
     }
-    .status-badge.online {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .status-badge.online { background: var(--ok-bg); color: var(--ok-text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
     .pill-select, .login-btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -108,21 +89,14 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .login-btn {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .login-btn { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .hero {
       background: linear-gradient(120deg, #0b2c5d 0%, #1668e3 65%, #2b82f6 100%);
       color: #fff;
       padding: 44px 20px 88px;
     }
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
     .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; }
     .hero p { opacity: 0.92; margin-top: 6px; }
 
@@ -135,12 +109,7 @@
       padding: 22px;
       border: 1px solid var(--border);
     }
-    .tab-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -149,11 +118,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: #eaf1fe;
-      color: var(--primary);
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: #eaf1fe; color: var(--primary); border-color: var(--primary); }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -185,13 +150,9 @@
       font-size: 1rem;
       cursor: pointer;
     }
-    .search-btn:hover { opacity: 0.94; }
+    .search-btn:disabled { opacity: 0.65; cursor: wait; }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
-    }
+    .container { max-width: 1180px; margin: 0 auto 48px; padding: 0 20px; }
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -201,16 +162,9 @@
       flex-wrap: wrap;
     }
     .section-head h2 { font-size: 1.3rem; }
-    .notice {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .notice { font-size: 0.9rem; color: var(--muted); }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -222,17 +176,8 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .card-tag {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-    .price {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .card-tag { font-size: 0.76rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
     .book-btn {
       border: none;
       background: var(--primary);
@@ -243,6 +188,24 @@
       cursor: pointer;
     }
     .book-btn:hover { background: var(--primary-dark); }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
       background: var(--surface);
@@ -259,11 +222,11 @@
     <div class="nav-wrap">
       <a class="brand" href="/">✈ MakFlyTravel</a>
       <nav class="nav-links" aria-label="Primary">
-        <button class="nav-btn active" data-tab="flight">Flight</button>
-        <button class="nav-btn" data-tab="hotel">Hotel</button>
-        <button class="nav-btn" data-tab="holiday">Holiday</button>
-        <button class="nav-btn" data-tab="visa">Visa</button>
-        <button class="nav-btn" data-tab="transport">Transport</button>
+        <button class="nav-btn active" type="button" data-tab="flight">Flight</button>
+        <button class="nav-btn" type="button" data-tab="hotel">Hotel</button>
+        <button class="nav-btn" type="button" data-tab="holiday">Holiday</button>
+        <button class="nav-btn" type="button" data-tab="visa">Visa</button>
+        <button class="nav-btn" type="button" data-tab="transport">Transport</button>
       </nav>
       <div class="nav-right">
         <span id="apiStatus" class="status-badge" title="Checking /api/health">
@@ -289,20 +252,20 @@
   <main>
     <section class="search-card">
       <div class="tab-row">
-        <button class="tab-btn active" data-tab="flight">Flight</button>
-        <button class="tab-btn" data-tab="hotel">Hotel</button>
-        <button class="tab-btn" data-tab="holiday">Holiday</button>
-        <button class="tab-btn" data-tab="visa">Visa</button>
-        <button class="tab-btn" data-tab="transport">Transport</button>
+        <button class="tab-btn active" type="button" data-tab="flight">Flight</button>
+        <button class="tab-btn" type="button" data-tab="hotel">Hotel</button>
+        <button class="tab-btn" type="button" data-tab="holiday">Holiday</button>
+        <button class="tab-btn" type="button" data-tab="visa">Visa</button>
+        <button class="tab-btn" type="button" data-tab="transport">Transport</button>
       </div>
       <form id="searchForm" class="form-grid">
         <div class="field">
           <label id="fromLabel" for="fromInput">From</label>
-          <input id="fromInput" type="text" value="DAC — Dhaka" />
+          <input id="fromInput" type="text" value="DAC" placeholder="Origin or keyword" />
         </div>
         <div class="field">
           <label id="toLabel" for="toInput">To</label>
-          <input id="toInput" type="text" value="CXB — Cox's Bazar" />
+          <input id="toInput" type="text" value="CXB" placeholder="Destination or keyword" />
         </div>
         <div class="field">
           <label id="startLabel" for="startDate">Departure</label>
@@ -320,7 +283,7 @@
             <option value="4">4 Travellers</option>
           </select>
         </div>
-        <button class="search-btn" type="submit">Search</button>
+        <button id="searchBtn" class="search-btn" type="submit">Search</button>
       </form>
     </section>
 
@@ -333,36 +296,41 @@
     </section>
   </main>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <footer>
     © 2026 MakFlyTravel • Connected to Spring Boot &amp; TiDB Cloud
   </footer>
 
   <script>
-    const API_BASE = ""; // Same-origin relative paths on Back4app
+    const API_BASE = "";
     let currentTab = "flight";
+    let lastItems = [];
+    let lastUsedFallback = true;
 
-    const FALLBACK_DATA = {
+    const CATALOG = {
       flight: [
-        { id: "FL-101", title: "DAC → CXB (Biman / US-Bangla)", meta: "Non-stop • 1h 05m", priceBDT: 6800 },
-        { id: "FL-102", title: "DAC → ZYL (Novoair)", meta: "Morning • 50m", priceBDT: 5400 },
-        { id: "FL-103", title: "DAC → CGP (Air Astra)", meta: "Evening • 55m", priceBDT: 5900 }
+        { id: "FL-101", title: "DAC → CXB (Biman Bangladesh)", meta: "Non-stop • 1h 05m • Dhaka to Cox's Bazar", priceBDT: 6800 },
+        { id: "FL-102", title: "DAC → ZYL (US-Bangla)", meta: "Morning • 50m • Dhaka to Sylhet", priceBDT: 5400 },
+        { id: "FL-103", title: "DAC → CGP (Air Astra)", meta: "Evening • 55m • Dhaka to Chattogram", priceBDT: 5900 },
+        { id: "FL-104", title: "DAC → JSR (Novoair)", meta: "Afternoon • 45m • Dhaka to Jashore", priceBDT: 4900 }
       ],
       hotel: [
-        { id: "HT-201", title: "Seagull Hotel, Cox's Bazar", meta: "Sea view • Breakfast included", priceBDT: 11500 },
-        { id: "HT-202", title: "Pan Pacific Sonargaon, Dhaka", meta: "City center • Pool & Gym", priceBDT: 16200 },
-        { id: "HT-203", title: "Grand Sultan Tea Resort, Sylhet", meta: "Resort • 2 Guests", priceBDT: 18900 }
+        { id: "HT-201", title: "Seagull Hotel, Cox's Bazar", meta: "Sea view • Breakfast included • CXB", priceBDT: 11500 },
+        { id: "HT-202", title: "Pan Pacific Sonargaon, Dhaka", meta: "City center • Pool & Gym • DAC", priceBDT: 16200 },
+        { id: "HT-203", title: "Grand Sultan Tea Resort, Sylhet", meta: "Resort • 2 Guests • ZYL", priceBDT: 18900 }
       ],
       holiday: [
-        { id: "HD-301", title: "Cox's Bazar 3N/4D Escape", meta: "Air + Hotel + Airport pickup", priceBDT: 24500 },
-        { id: "HD-302", title: "Sajek & Khagrachhari Tour", meta: "Guided group • Meals", priceBDT: 12800 }
+        { id: "HD-301", title: "Cox's Bazar 3N/4D Escape", meta: "Air + Hotel + Airport pickup • CXB", priceBDT: 24500 },
+        { id: "HD-302", title: "Sajek & Khagrachhari Tour", meta: "Guided group • Meals • CGP", priceBDT: 12800 }
       ],
       visa: [
-        { id: "VS-401", title: "Thailand Sticker Visa Assistance", meta: "Processing ~7 working days", priceBDT: 7500 },
-        { id: "VS-402", title: "Malaysia eVISA Support", meta: "Document check + filing", priceBDT: 6200 }
+        { id: "VS-401", title: "Thailand Sticker Visa Assistance", meta: "Processing ~7 working days • Bangkok", priceBDT: 7500 },
+        { id: "VS-402", title: "Malaysia eVISA Support", meta: "Document check + filing • Kuala Lumpur", priceBDT: 6200 }
       ],
       transport: [
-        { id: "TR-501", title: "Scania Coach: Rajshahi → Dhaka", meta: "Business Class • AC", priceBDT: 1400 },
-        { id: "TR-502", title: "Private Sedan: Dhaka Airport Transfer", meta: "24/7 pickup", priceBDT: 2500 }
+        { id: "TR-501", title: "Scania Coach: Rajshahi → Dhaka", meta: "Business Class • AC • DAC", priceBDT: 1400 },
+        { id: "TR-502", title: "Private Sedan: Dhaka Airport Transfer", meta: "24/7 pickup • DAC", priceBDT: 2500 }
       ]
     };
 
@@ -374,12 +342,18 @@
       transport: "/api/transports"
     };
 
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
     function formatPrice(amountBDT) {
       const currency = document.getElementById("currencySelect").value;
-      if (currency === "USD") {
-        return "$" + (amountBDT / 120).toFixed(0);
-      }
-      return "৳" + Number(amountBDT).toLocaleString("en-US");
+      if (currency === "USD") return "$" + Math.round(Number(amountBDT || 0) / 120);
+      return "৳" + Number(amountBDT || 0).toLocaleString("en-US");
     }
 
     async function checkApiHealth() {
@@ -396,17 +370,11 @@
             isUp = json?.status === "UP" || json?.status === "OK";
           } catch (_) {}
         }
-        if (isUp) {
-          badge.classList.add("online");
-          textEl.textContent = "API Online";
-          badge.title = "Connected to /api/health (UP)";
-          return;
-        }
-        throw new Error("Unexpected response: " + body);
-      } catch (err) {
+        badge.classList.toggle("online", isUp);
+        textEl.textContent = isUp ? "API Online" : "API Offline";
+      } catch (_) {
         badge.classList.remove("online");
         textEl.textContent = "API Offline";
-        badge.title = "Health check failed: " + err.message;
       }
     }
 
@@ -426,34 +394,51 @@
       document.getElementById("resultsTitle").textContent = heading;
     }
 
-    function renderCards(items, tab, usedFallback) {
+    function filterBySearch(items, fromVal, toVal) {
+      const qFrom = (fromVal || "").trim().toLowerCase();
+      const qTo = (toVal || "").trim().toLowerCase();
+      if (!qFrom && !qTo) return items;
+      const matched = items.filter((item) => {
+        const hay = `${item.title || ""} ${item.meta || ""} ${item.code || ""}`.toLowerCase();
+        const okFrom = !qFrom || hay.includes(qFrom);
+        const okTo = !qTo || hay.includes(qTo);
+        return okFrom && okTo;
+      });
+      return matched.length ? matched : items;
+    }
+
+    function renderCards(items, tab, usedFallback, filteredCountNote = "") {
       const grid = document.getElementById("resultsGrid");
       const notice = document.getElementById("resultsNotice");
+      const travelers = Number(document.getElementById("travelers").value || 1);
+      const start = document.getElementById("startDate").value;
+
       notice.textContent = usedFallback
-        ? `Showing catalog options for ${tab} (add backend route ${ENDPOINTS[tab]} for live DB records)`
-        : `Live results from ${ENDPOINTS[tab]}`;
+        ? `Catalog results for ${tab} (${items.length} shown${filteredCountNote})`
+        : `Live DB results from ${ENDPOINTS[tab]} (${items.length} shown)`;
 
       grid.innerHTML = items.map((item) => {
         const title = item.title || item.name || item.route || `${tab.toUpperCase()} Option`;
         const meta = item.meta || item.description || item.code || "Available now";
-        const price = item.priceBDT ?? item.price ?? 5000;
+        const price = (item.priceBDT ?? item.price ?? 5000) * (tab === "flight" ? travelers : 1);
+        const safeTitle = String(title).replace(/"/g, "&quot;");
         return `
           <article class="card">
             <div>
-              <div class="card-tag">${tab}</div>
+              <div class="card-tag">${tab} • ${start || "Flexible"}</div>
               <h3 style="margin-top:4px;">${title}</h3>
               <p style="color:var(--muted);font-size:0.92rem;margin-top:4px;">${meta}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="price">${formatPrice(price)}</span>
-              <button class="book-btn" type="button" onclick="alert('Selected: ${title.replace(/'/g, "")}')">Select</button>
+              <button class="book-btn" type="button" data-select="${safeTitle}">Select</button>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    async function loadTabData(tab) {
+    async function loadTabData(tab, isSearchSubmit = false) {
       currentTab = tab;
       configureFormForTab(tab);
 
@@ -461,9 +446,14 @@
         el.classList.toggle("active", el.dataset.tab === tab);
       });
 
+      const fromVal = document.getElementById("fromInput").value;
+      const toVal = document.getElementById("toInput").value;
+      const btn = document.getElementById("searchBtn");
+      btn.disabled = true;
+
       const params = new URLSearchParams({
-        from: document.getElementById("fromInput").value,
-        to: document.getElementById("toInput").value,
+        from: fromVal,
+        to: toVal,
         start: document.getElementById("startDate").value,
         end: document.getElementById("endDate").value,
         travelers: document.getElementById("travelers").value
@@ -475,28 +465,47 @@
         const data = await res.json();
         const list = Array.isArray(data) ? data : (data.items || data.results || []);
         if (!list.length) throw new Error("Empty list");
+        lastItems = list;
+        lastUsedFallback = false;
         renderCards(list, tab, false);
       } catch (_) {
-        renderCards(FALLBACK_DATA[tab] || FALLBACK_DATA.flight, tab, true);
+        const base = CATALOG[tab] || CATALOG.flight;
+        const filtered = filterBySearch(base, fromVal, toVal);
+        lastItems = filtered;
+        lastUsedFallback = true;
+        const note = isSearchSubmit && (fromVal || toVal) ? `, matched "${fromVal} ${toVal}".trim()` : "";
+        renderCards(filtered, tab, true, note);
+        if (isSearchSubmit) showToast(`Showing ${filtered.length} ${tab} option(s)`);
+      } finally {
+        btn.disabled = false;
       }
     }
 
     document.querySelectorAll("[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => loadTabData(btn.dataset.tab));
+      btn.addEventListener("click", () => loadTabData(btn.dataset.tab, false));
     });
 
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      loadTabData(currentTab);
+      loadTabData(currentTab, true);
     });
 
-    document.getElementById("currencySelect").addEventListener("change", () => loadTabData(currentTab));
+    document.getElementById("resultsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select]");
+      if (!btn) return;
+      showToast(`Selected: ${btn.dataset.select}`);
+    });
+
+    document.getElementById("currencySelect").addEventListener("change", () => {
+      if (lastItems.length) renderCards(lastItems, currentTab, lastUsedFallback);
+    });
+
     document.getElementById("loginBtn").addEventListener("click", () => {
-      alert("Login flow connects to /api/auth/login when enabled.");
+      showToast("Login endpoint: /api/auth/login");
     });
 
     checkApiHealth();
-    loadTabData("flight");
+    loadTabData("flight", false);
     setInterval(checkApiHealth, 30000);
   </script>
 </body>
