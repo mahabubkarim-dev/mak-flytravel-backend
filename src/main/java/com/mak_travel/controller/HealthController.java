@@ -1,4 +1,4 @@
-package com.mak_travel;
+package com.mak_travel.controller;
 
 import java.sql.Connection;
 import java.util.Map;
@@ -37,7 +37,7 @@ public class HealthController {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of(
                 "status", "DOWN",
                 "database", "ERROR",
-                "message", ex.getMessage()
+                "message", ex.getMessage() != null ? ex.getMessage() : "Database error"
             ));
         }
     }
