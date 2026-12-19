@@ -3,1112 +3,501 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MakFlyTravel — Flights, Hotels, Holidays & Visas</title>
+  <title>MakFlyTravel — Flights, Hotels, Holidays, Visa & Transport</title>
   <style>
     :root {
-      --primary: #0f294a;
-      --blue-accent: #1d63ed;
-      --coral-grad: linear-gradient(90deg, #ff7b54 0%, #ff3e6c 100%);
-      --bg-page: #f5f7fa;
-      --white: #ffffff;
-      --text-main: #182230;
-      --text-sub: #667085;
-      --border: #e4e7ec;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-sm: 0 4px 14px rgba(15, 41, 74, 0.06);
-      --shadow-lg: 0 14px 34px rgba(15, 41, 74, 0.14);
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #1668e3;
+      --primary-dark: #0f4fb0;
+      --accent: #ff4d6d;
+      --text: #111827;
+      --muted: #5b6475;
+      --border: #dde3ee;
+      --ok-bg: #e7f8ef;
+      --ok-text: #0f7642;
+      --err-bg: #fdecec;
+      --err-text: #b42318;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
 
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg-page); color: var(--text-main); line-height: 1.5; }
-
-    .navbar {
-      background: var(--white);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 5%;
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 200;
+      flex-wrap: wrap;
     }
-
     .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--primary);
-      white-space: nowrap;
     }
-
-    .nav-menu {
+    .nav-links {
       display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
+      gap: 6px;
       flex-wrap: wrap;
     }
-
-    .nav-menu a {
-      text-decoration: none;
-      color: var(--text-main);
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 999px;
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 6px 2px;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
+      color: var(--muted);
+      cursor: pointer;
     }
-
-    .nav-menu a:hover, .nav-menu a.active {
-      color: var(--blue-accent);
-      border-bottom-color: var(--blue-accent);
+    .nav-btn.active, .nav-btn:hover {
+      background: #eaf1fe;
+      color: var(--primary);
     }
-
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
       gap: 10px;
-      white-space: nowrap;
     }
-
-    .health-pill {
+    .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #f2f4f7;
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      cursor: pointer;
-    }
-
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-    .dot.up { background: #16a34a; }
-    .dot.down { background: #dc2626; }
-
-    .currency-pill {
-      background: #f2f4f7;
-      border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--primary);
+      background: var(--err-bg);
+      color: var(--err-text);
     }
-
-    .btn-login {
-      background: var(--blue-accent);
-      color: var(--white);
-      border: none;
-      padding: 8px 18px;
+    .status-badge.online {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .pill-select, .login-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 12px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+    .login-btn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .hero {
-      background: linear-gradient(110deg, rgba(11, 37, 69, 0.72), rgba(29, 99, 237, 0.45)),
-        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      padding: 44px 5% 68px;
-      color: var(--white);
+      background: linear-gradient(120deg, #0b2c5d 0%, #1668e3 65%, #2b82f6 100%);
+      color: #fff;
+      padding: 44px 20px 88px;
     }
-
-    .hero-inner { max-width: 1180px; margin: 0 auto; }
-    .hero h1 { font-size: 2.35rem; font-weight: 800; margin-bottom: 6px; }
-    .hero p { font-size: 1rem; opacity: 0.95; margin-bottom: 22px; }
-
-    .search-card {
-      background: var(--white);
-      color: var(--text-main);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px 22px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .service-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      background: #eef4ff;
-      border-color: var(--blue-accent);
-      color: var(--blue-accent);
-    }
-
-    .trip-options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .radio-group { display: flex; gap: 16px; flex-wrap: wrap; }
-    .radio-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-
-    .search-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1.2fr auto;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .field-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 12px;
-      background: #fcfcfd;
-    }
-
-    .field-box.disabled { opacity: 0.55; background: #f1f5f9; }
-    .field-box small { display: block; font-size: 0.72rem; color: var(--text-sub); font-weight: 700; }
-
-    .field-box input, .field-box select {
-      width: 100%;
-      border: none;
-      background: transparent;
-      outline: none;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-
-    .btn-search-main {
-      background: var(--coral-grad);
-      color: var(--white);
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 0 24px;
-      min-height: 54px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .search-result-banner {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: #eef4ff;
-      color: var(--primary);
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .results-list {
-      margin-top: 12px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .result-row {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      background: #fcfcfd;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .result-fare { font-weight: 800; color: var(--blue-accent); }
-
-    .btn-book-now {
-      background: var(--blue-accent);
-      color: var(--white);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-book-now:hover { opacity: 0.92; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 41, 74, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 500;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: var(--shadow-lg);
-    }
-    .modal-card h3 { color: var(--primary); margin-bottom: 6px; }
-    .modal-summary {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
-    .modal-field { margin-bottom: 10px; }
-    .modal-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
-    .modal-field input {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 0.9rem;
-    }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
-    .btn-cancel {
-      background: #f2f4f7;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .booking-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.86rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 42px 5% 0; }
-    .sec-head { margin-bottom: 18px; }
-    .sec-head h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
-    .sec-head p { font-size: 0.92rem; color: var(--text-sub); }
-
-    .promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .promo-card {
-      background: var(--white);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      border-left: 5px solid var(--blue-accent);
-    }
-    .promo-card:nth-child(2) { border-left-color: #0ea5e9; }
-    .promo-card:nth-child(3) { border-left-color: #ff4d6d; }
-    .promo-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #eef4ff;
-      color: var(--blue-accent);
-      margin-bottom: 8px;
-    }
-    .promo-card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 4px; }
-    .promo-card p { font-size: 0.85rem; color: var(--text-sub); }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-
-    .card {
-      background: var(--white);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); }
-    .card img { width: 100%; height: 135px; object-fit: cover; display: block; }
-    .card-body { padding: 12px 14px; }
-    .card-title { font-size: 0.96rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-    .card-sub { font-size: 0.8rem; color: var(--text-sub); }
-    .rating { margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: #d97706; }
-
-    .airlines-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .airline-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      text-align: center;
-      font-weight: 700;
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .partner-banner {
-      background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
-      border: 1px solid #bae6fd;
-      border-radius: var(--radius-lg);
-      padding: 24px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .partner-banner h3 { font-size: 1.25rem; color: var(--primary); }
-    .partner-banner p { font-size: 0.9rem; color: var(--text-sub); }
-    .btn-partner {
-      background: #f97316;
-      color: var(--white);
-      border: none;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .route-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
-    .route-btn {
-      padding: 8px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--blue-accent);
-      background: var(--white);
-      color: var(--blue-accent);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .route-btn.active { background: var(--blue-accent); color: var(--white); }
-
-    .routes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .route-item {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-    }
-    .route-item strong { color: var(--primary); }
-
-    .app-box {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      text-align: center;
-    }
-    .app-box h3 { font-size: 1.45rem; color: var(--primary); margin-bottom: 6px; }
-    .app-box p { color: var(--text-sub); font-size: 0.92rem; max-width: 620px; margin: 0 auto 18px; }
-    .store-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .store-btn {
-      background: var(--primary);
-      color: var(--white);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-
-    footer {
-      margin-top: 48px;
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      padding: 28px 5%;
-    }
-    .footer-top {
+    .hero-inner {
       max-width: 1180px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
     }
-    .footer-top h4 { color: var(--primary); margin-bottom: 8px; }
-    .footer-top ul { list-style: none; color: var(--text-sub); }
-    .footer-top li { margin-bottom: 5px; }
-    .footer-bottom {
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; }
+    .hero p { opacity: 0.92; margin-top: 6px; }
+
+    .search-card {
       max-width: 1180px;
-      margin: 16px auto 0;
+      margin: -56px auto 28px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #eaf1fe;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .search-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .search-btn:hover { opacity: 0.94; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+    .section-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin: 24px 0 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.83rem;
-      color: var(--text-sub);
+    }
+    .section-head h2 { font-size: 1.3rem; }
+    .notice {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
-    @media (max-width: 1024px) {
-      .search-grid { grid-template-columns: repeat(2, 1fr); }
-      .btn-search-main { grid-column: span 2; }
-      .grid-4, .grid-5, .airlines-grid { grid-template-columns: repeat(2, 1fr); }
-      .promo-grid, .routes-grid, .footer-top { grid-template-columns: 1fr; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .book-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .book-btn:hover { background: var(--primary-dark); }
 
-    @media (max-width: 640px) {
-      .nav-menu, .currency-pill { display: none; }
-      .hero h1 { font-size: 1.7rem; }
-      .search-grid, .grid-4, .grid-5, .airlines-grid { grid-template-columns: 1fr; }
-      .btn-search-main { grid-column: span 1; }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <nav class="navbar">
-    <a href="#" class="brand">✈️ MakFlyTravel</a>
-    <ul class="nav-menu">
-      <li><a href="#search-section" class="active">Flight</a></li>
-      <li><a href="#hotels-section">Hotel</a></li>
-      <li><a href="#packages-section">Holiday</a></li>
-      <li><a href="#offers-section">Visa</a></li>
-      <li><a href="#routes-section">Transport</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button type="button" class="health-pill" id="healthBtn" title="Check backend /api/health">
-        <span class="dot" id="healthDot"></span>
-        <span id="healthText">API...</span>
-      </button>
-      <span class="currency-pill">BDT ৳</span>
-      <button type="button" class="btn-login" onclick="alert('Login / Sign Up coming soon!')">Login</button>
-    </div>
-  </nav>
-
-  <header class="hero" id="search-section">
-    <div class="hero-inner">
-      <h1>Welcome to MakFlyTravel!</h1>
-      <p>Find Flights, Hotels, Holidays, Visas & Tour Packages in one place</p>
-
-      <div class="search-card">
-        <div class="service-tabs" id="serviceTabs">
-          <button type="button" class="tab-btn active" data-tab="Flight">✈️ Flight</button>
-          <button type="button" class="tab-btn" data-tab="Hotel">🏨 Hotel</button>
-          <button type="button" class="tab-btn" data-tab="Holiday">🌴 Holiday</button>
-          <button type="button" class="tab-btn" data-tab="Umrah">🕋 Umrah</button>
-          <button type="button" class="tab-btn" data-tab="Visa">🛂 Visa</button>
-          <button type="button" class="tab-btn" data-tab="Transport">🚗 Airport Transport</button>
-        </div>
-
-        <form id="mainSearchForm" autocomplete="off">
-          <div class="trip-options">
-            <div class="radio-group">
-              <label><input type="radio" name="tripType" value="One Way" /> One Way</label>
-              <label><input type="radio" name="tripType" value="Round Trip" checked /> Round Trip</label>
-              <label><input type="radio" name="tripType" value="Multi City" /> Multi City</label>
-            </div>
-            <div class="radio-group">
-              <label><input type="radio" name="fareType" value="Regular Fare" checked /> Regular Fare</label>
-              <label><input type="radio" name="fareType" value="Student Fare" /> Student Fare</label>
-              <label><input type="radio" name="fareType" value="Umrah Fare" /> Umrah Fare</label>
-            </div>
-          </div>
-
-          <div class="search-grid">
-            <div class="field-box">
-              <small>FROM</small>
-              <input type="text" id="fromInput" value="DAC — Dhaka" required />
-            </div>
-            <div class="field-box">
-              <small>TO</small>
-              <input type="text" id="toInput" value="CXB — Cox's Bazar" required />
-            </div>
-            <div class="field-box">
-              <small>DEPARTURE</small>
-              <input type="date" id="departDate" required />
-            </div>
-            <div class="field-box" id="returnBox">
-              <small>RETURN</small>
-              <input type="date" id="returnDate" />
-            </div>
-            <div class="field-box">
-              <small>TRAVELERS & CLASS</small>
-              <select id="travelerClass">
-                <option value="1">1 Traveller • Economy</option>
-                <option value="2">2 Travellers • Economy</option>
-                <option value="1-biz">1 Traveller • Business</option>
-              </select>
-            </div>
-            <button type="submit" class="btn-search-main">🔍 Search</button>
-          </div>
-        </form>
-
-        <div class="search-result-banner" id="searchBanner"></div>
-        <div class="results-list" id="resultsList"></div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">✈ MakFlyTravel</a>
+      <nav class="nav-links" aria-label="Primary">
+        <button class="nav-btn active" data-tab="flight">Flight</button>
+        <button class="nav-btn" data-tab="hotel">Hotel</button>
+        <button class="nav-btn" data-tab="holiday">Holiday</button>
+        <button class="nav-btn" data-tab="visa">Visa</button>
+        <button class="nav-btn" data-tab="transport">Transport</button>
+      </nav>
+      <div class="nav-right">
+        <span id="apiStatus" class="status-badge" title="Checking /api/health">
+          <span class="dot"></span>
+          <span id="apiStatusText">API Offline</span>
+        </span>
+        <select id="currencySelect" class="pill-select" aria-label="Currency">
+          <option value="BDT">BDT ৳</option>
+          <option value="USD">USD $</option>
+        </select>
+        <button id="loginBtn" class="login-btn" type="button">Login</button>
       </div>
     </div>
   </header>
 
-  <section class="container" id="offers-section">
-    <div class="sec-head">
-      <h2>Exclusive Offers</h2>
-      <p>Special discounts on domestic and international flights, hotels & holiday packages</p>
-    </div>
-    <div class="promo-grid">
-      <div class="promo-card">
-        <span class="promo-tag">Flight Deal</span>
-        <h3>Exclusive Flight Discounts</h3>
-        <p>Get special rates on domestic and international air tickets.</p>
-      </div>
-      <div class="promo-card">
-        <span class="promo-tag">Stays</span>
-        <h3>Domestic Hotels & Resorts</h3>
-        <p>Book top hotels and resorts in Cox's Bazar, Sylhet & Dhaka.</p>
-      </div>
-      <div class="promo-card">
-        <span class="promo-tag">Packages</span>
-        <h3>Holiday & Family Getaways</h3>
-        <p>Flexible packages with flight, hotel and transfer options.</p>
-      </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Welcome to MakFlyTravel!</h1>
+      <p>Find Flights, Hotels, Holidays, Visas &amp; Tour Packages in one place</p>
     </div>
   </section>
 
-  <section class="container" id="hotels-section">
-    <div class="sec-head">
-      <h2>Best Hotels for Your Next Trip</h2>
-      <p>Handpicked hotels, villas and resorts for comfortable stays</p>
-    </div>
-    <div class="grid-4">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Ocean Paradise Hotel" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Ocean Paradise Hotel & Resort</div>
-          <div class="card-sub">Cox's Bazar</div>
-          <div class="rating">★ 4.5 (345 reviews)</div>
-        </div>
+  <main>
+    <section class="search-card">
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="flight">Flight</button>
+        <button class="tab-btn" data-tab="hotel">Hotel</button>
+        <button class="tab-btn" data-tab="holiday">Holiday</button>
+        <button class="tab-btn" data-tab="visa">Visa</button>
+        <button class="tab-btn" data-tab="transport">Transport</button>
       </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80" alt="Dream Square Resort" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Dream Square Resort</div>
-          <div class="card-sub">Gazipur</div>
-          <div class="rating">★ 4.4 (324 reviews)</div>
+      <form id="searchForm" class="form-grid">
+        <div class="field">
+          <label id="fromLabel" for="fromInput">From</label>
+          <input id="fromInput" type="text" value="DAC — Dhaka" />
         </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Sea Pearl Beach Resort" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Sea Pearl Beach Resort & Spa</div>
-          <div class="card-sub">Inani, Cox's Bazar</div>
-          <div class="rating">★ 4.8 (431 reviews)</div>
+        <div class="field">
+          <label id="toLabel" for="toInput">To</label>
+          <input id="toInput" type="text" value="CXB — Cox's Bazar" />
         </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Bhawal Resort" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Bhawal Resort & Spa</div>
-          <div class="card-sub">Gazipur</div>
-          <div class="rating">★ 4.3 (264 reviews)</div>
+        <div class="field">
+          <label id="startLabel" for="startDate">Departure</label>
+          <input id="startDate" type="date" value="2026-12-21" />
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="field">
+          <label id="endLabel" for="endDate">Return</label>
+          <input id="endDate" type="date" value="2026-12-24" />
+        </div>
+        <div class="field">
+          <label for="travelers">Travellers</label>
+          <select id="travelers">
+            <option value="1">1 Traveller</option>
+            <option value="2">2 Travellers</option>
+            <option value="4">4 Travellers</option>
+          </select>
+        </div>
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+    </section>
 
-  <section class="container">
-    <div class="sec-head">
-      <h2>Search Top Airlines</h2>
-      <p>Connect to top domestic and international airlines quickly</p>
-    </div>
-    <div class="airlines-grid">
-      <div class="airline-box">🛫 Biman Bangladesh</div>
-      <div class="airline-box">🛫 US-Bangla Airlines</div>
-      <div class="airline-box">🛫 NOVOAIR</div>
-      <div class="airline-box">🛫 Air Astra</div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="sec-head">
-      <h2>Most Popular Destinations</h2>
-      <p>Explore top international cities and holiday spots</p>
-    </div>
-    <div class="grid-5">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=500&q=80"
-             alt="Bangkok"
-             loading="lazy"
-             onerror="this.src='https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=500&q=80'" />
-        <div class="card-body">
-          <div class="card-title">Bangkok</div>
-          <div class="card-sub">4,351 Hotels Available</div>
-        </div>
+    <section class="container">
+      <div class="section-head">
+        <h2 id="resultsTitle">Exclusive Flight Deals</h2>
+        <span id="resultsNotice" class="notice">Loading...</span>
       </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=500&q=80" alt="Singapore" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Singapore</div>
-          <div class="card-sub">813 Hotels Available</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=500&q=80" alt="Kuala Lumpur" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Kuala Lumpur</div>
-          <div class="card-sub">1,464 Hotels Available</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=500&q=80" alt="Dubai" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Dubai</div>
-          <div class="card-sub">2,180 Hotels Available</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=500&q=80" alt="Tokyo" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Tokyo</div>
-          <div class="card-sub">1,920 Hotels Available</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="sec-head">
-      <h2>Explore Bangladesh</h2>
-      <p>Discover Cox's Bazar, Sylhet, Chattogram, Dhaka, Bandarban & Sajek Valley</p>
-    </div>
-    <div class="grid-4">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=500&q=80"
-             alt="Dhaka"
-             loading="lazy"
-             onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80'" />
-        <div class="card-body">
-          <div class="card-title">Dhaka</div>
-          <div class="card-sub">43 Hotels Available</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Chittagong" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Chittagong</div>
-          <div class="card-sub">36 Hotels Available</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=500&q=80" alt="Sylhet" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Sylhet</div>
-          <div class="card-sub">44 Hotels Available</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=500&q=80" alt="Cox's Bazar" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Cox's Bazar</div>
-          <div class="card-sub">97 Hotels Available</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container" id="packages-section">
-    <div class="sec-head">
-      <h2>Our Tour Packages for You</h2>
-      <p>Curated holiday packages for international trips</p>
-    </div>
-    <div class="grid-4">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=500&q=80" alt="Riyadh" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Riyadh</div>
-          <div class="rating">★ 5.0 (77 reviews)</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=500&q=80" alt="Toronto" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Toronto</div>
-          <div class="rating">★ 5.0 (16 reviews)</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=500&q=80" alt="Bangkok" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Bangkok</div>
-          <div class="rating">★ 5.0 (57 reviews)</div>
-        </div>
-      </div>
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=500&q=80" alt="Maafushi Islands" loading="lazy" />
-        <div class="card-body">
-          <div class="card-title">Maafushi Islands</div>
-          <div class="rating">★ 5.0 (29 reviews)</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="partner-banner">
-      <div>
-        <h3>Grow Your Business with MakFlyTravel</h3>
-        <p>Partner with us to list travel services, packages and reach more travelers.</p>
-      </div>
-      <button type="button" class="btn-partner" onclick="alert('Partner registration coming soon!')">Become a Partner</button>
-    </div>
-  </section>
-
-  <section class="container" id="routes-section">
-    <div class="sec-head">
-      <h2>Top Domestic & International Routes</h2>
-      <p>Quickly browse popular routes from Dhaka</p>
-    </div>
-    <div class="route-tabs">
-      <button type="button" class="route-btn active" id="btnDomestic">Domestic</button>
-      <button type="button" class="route-btn" id="btnInternational">International</button>
-    </div>
-    <div class="routes-grid" id="routesList"></div>
-  </section>
-
-  <section class="container">
-    <div class="app-box">
-      <h3>Your All-in-One Travel Experience</h3>
-      <p>Search flights, hotels, holidays and travel routes smoothly on desktop and mobile devices.</p>
-      <div class="store-badges">
-        <a href="#search-section" class="store-btn"> App Store</a>
-        <a href="#search-section" class="store-btn">▶ Google Play</a>
-      </div>
-    </div>
-  </section>
+      <div id="resultsGrid" class="cards"></div>
+    </section>
+  </main>
 
   <footer>
-    <div class="footer-top">
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li>About MakFlyTravel</li>
-          <li>Special Offers</li>
-          <li>Partner Program</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li>Flights & Airlines</li>
-          <li>Hotels & Resorts</li>
-          <li>Tour Packages & Visas</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Support</h4>
-        <ul>
-          <li>24/7 Customer Support</li>
-          <li>Terms & Conditions</li>
-          <li>Privacy Policy</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 MakFlyTravel • All rights reserved</div>
-      <div>BDT (৳) • Responsive Web Platform</div>
-    </div>
+    © 2026 MakFlyTravel • Connected to Spring Boot &amp; TiDB Cloud
   </footer>
 
-  <div class="modal-backdrop" id="bookingModal">
-    <div class="modal-card">
-      <h3>Confirm Your Booking</h3>
-      <div class="modal-summary" id="bookingSummary"></div>
-      <form id="bookingForm">
-        <div class="modal-field">
-          <label>Passenger Full Name</label>
-          <input type="text" id="paxName" value="MD Mahabub Karim" required />
-        </div>
-        <div class="modal-field">
-          <label>Email</label>
-          <input type="email" id="paxEmail" placeholder="name@example.com" required />
-        </div>
-        <div class="modal-field">
-          <label>Phone Number</label>
-          <input type="tel" id="paxPhone" placeholder="01XXXXXXXXX" required />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
-          <button type="submit" class="btn-book-now">Confirm Booking</button>
-        </div>
-      </form>
-      <div class="booking-msg" id="bookingMsg"></div>
-    </div>
-  </div>
-
   <script>
-    const API_BASE = window.location.origin.startsWith('http')
-      ? window.location.origin
-      : 'https://makflytravelbackend3-2o59m03b.back4.app';
+    const API_BASE = ""; // Same-origin relative paths on Back4app
+    let currentTab = "flight";
 
-    const departInput = document.getElementById('departDate');
-    const returnInput = document.getElementById('returnDate');
-    const returnBox = document.getElementById('returnBox');
-    const healthDot = document.getElementById('healthDot');
-    const healthText = document.getElementById('healthText');
-    const resultsList = document.getElementById('resultsList');
-
-    const toIsoDate = (d) => d.toISOString().split('T')[0];
-    const todayIso = toIsoDate(new Date());
-    const plusTwoIso = toIsoDate(new Date(Date.now() + 2 * 86400000));
-
-    departInput.min = todayIso;
-    returnInput.min = todayIso;
-    departInput.value = todayIso;
-    returnInput.value = plusTwoIso;
-
-    departInput.addEventListener('change', () => {
-      returnInput.min = departInput.value || todayIso;
-      if (returnInput.value && returnInput.value < departInput.value) {
-        returnInput.value = departInput.value;
-      }
-    });
-
-    document.querySelectorAll('input[name="tripType"]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        const isOneWay = radio.value === 'One Way';
-        returnInput.disabled = isOneWay;
-        returnInput.required = !isOneWay;
-        returnBox.classList.toggle('disabled', isOneWay);
-      });
-    });
-
-    async function checkHealth() {
-      healthDot.className = 'dot';
-      healthText.textContent = 'API...';
-      try {
-        const res = await fetch(`${API_BASE}/api/health`, { cache: 'no-store' });
-        const data = await res.json();
-        if (res.ok && data.status === 'UP') {
-          healthDot.className = 'dot up';
-          healthText.textContent = 'API UP';
-        } else {
-          healthDot.className = 'dot down';
-          healthText.textContent = 'API Issue';
-        }
-      } catch {
-        healthDot.className = 'dot down';
-        healthText.textContent = 'API Offline';
-      }
-    }
-
-    document.getElementById('healthBtn').addEventListener('click', checkHealth);
-
-    let activeService = 'Flight';
-    document.querySelectorAll('#serviceTabs .tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#serviceTabs .tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeService = btn.dataset.tab;
-      });
-    });
-
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
-    }
-
-    let lastResults = [];
-    let selectedTrip = null;
-
-    function renderResults(items, fallbackMeta) {
-      lastResults = items;
-      const banner = document.getElementById('searchBanner');
-      banner.style.display = 'block';
-      banner.textContent = fallbackMeta;
-
-      resultsList.innerHTML = items.map((item, idx) => `
-        <div class="result-row">
-          <div>
-            <strong>${escapeHtml(item.title || 'Trip Option')}</strong>
-            <div class="card-sub">${escapeHtml(item.carrier || 'MakFlyTravel Partner')}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="result-fare">${escapeHtml(item.fare ?? 'N/A')} ${escapeHtml(item.currency || 'BDT')}</div>
-            <button type="button" class="btn-book-now" onclick="openBookingModal(${idx})">Book Now</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.openBookingModal = function (idx) {
-      selectedTrip = lastResults[idx];
-      if (!selectedTrip) return;
-      document.getElementById('bookingSummary').innerHTML = `
-        <strong>${escapeHtml(selectedTrip.title)}</strong><br />
-        ${escapeHtml(selectedTrip.carrier)} • <strong>${escapeHtml(selectedTrip.fare)} ${escapeHtml(selectedTrip.currency || 'BDT')}</strong>
-      `;
-      const msg = document.getElementById('bookingMsg');
-      msg.style.display = 'none';
-      msg.textContent = '';
-      document.getElementById('bookingModal').classList.add('open');
+    const FALLBACK_DATA = {
+      flight: [
+        { id: "FL-101", title: "DAC → CXB (Biman / US-Bangla)", meta: "Non-stop • 1h 05m", priceBDT: 6800 },
+        { id: "FL-102", title: "DAC → ZYL (Novoair)", meta: "Morning • 50m", priceBDT: 5400 },
+        { id: "FL-103", title: "DAC → CGP (Air Astra)", meta: "Evening • 55m", priceBDT: 5900 }
+      ],
+      hotel: [
+        { id: "HT-201", title: "Seagull Hotel, Cox's Bazar", meta: "Sea view • Breakfast included", priceBDT: 11500 },
+        { id: "HT-202", title: "Pan Pacific Sonargaon, Dhaka", meta: "City center • Pool & Gym", priceBDT: 16200 },
+        { id: "HT-203", title: "Grand Sultan Tea Resort, Sylhet", meta: "Resort • 2 Guests", priceBDT: 18900 }
+      ],
+      holiday: [
+        { id: "HD-301", title: "Cox's Bazar 3N/4D Escape", meta: "Air + Hotel + Airport pickup", priceBDT: 24500 },
+        { id: "HD-302", title: "Sajek & Khagrachhari Tour", meta: "Guided group • Meals", priceBDT: 12800 }
+      ],
+      visa: [
+        { id: "VS-401", title: "Thailand Sticker Visa Assistance", meta: "Processing ~7 working days", priceBDT: 7500 },
+        { id: "VS-402", title: "Malaysia eVISA Support", meta: "Document check + filing", priceBDT: 6200 }
+      ],
+      transport: [
+        { id: "TR-501", title: "Scania Coach: Rajshahi → Dhaka", meta: "Business Class • AC", priceBDT: 1400 },
+        { id: "TR-502", title: "Private Sedan: Dhaka Airport Transfer", meta: "24/7 pickup", priceBDT: 2500 }
+      ]
     };
 
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      document.getElementById('bookingModal').classList.remove('open');
-    });
+    const ENDPOINTS = {
+      flight: "/api/flights",
+      hotel: "/api/hotels",
+      holiday: "/api/holidays",
+      visa: "/api/visas",
+      transport: "/api/transports"
+    };
 
-    document.getElementById('bookingModal').addEventListener('click', (e) => {
-      if (e.target.id === 'bookingModal') {
-        document.getElementById('bookingModal').classList.remove('open');
+    function formatPrice(amountBDT) {
+      const currency = document.getElementById("currencySelect").value;
+      if (currency === "USD") {
+        return "$" + (amountBDT / 120).toFixed(0);
       }
-    });
+      return "৳" + Number(amountBDT).toLocaleString("en-US");
+    }
 
-    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!selectedTrip) return;
-
-      const paxRaw = document.getElementById('travelerClass').value;
-      const payload = {
-        title: selectedTrip.title,
-        carrier: selectedTrip.carrier,
-        fare: selectedTrip.fare,
-        currency: selectedTrip.currency || 'BDT',
-        passengerName: document.getElementById('paxName').value.trim(),
-        passengerEmail: document.getElementById('paxEmail').value.trim(),
-        passengerPhone: document.getElementById('paxPhone').value.trim(),
-        date: departInput.value,
-        returnDate: returnInput.disabled ? '' : returnInput.value,
-        passengers: paxRaw.startsWith('2') ? 2 : 1
-      };
-
-      const msg = document.getElementById('bookingMsg');
-      msg.style.display = 'block';
-      msg.textContent = 'Submitting booking...';
-
+    async function checkApiHealth() {
+      const badge = document.getElementById("apiStatus");
+      const textEl = document.getElementById("apiStatusText");
       try {
-        const res = await fetch(`${API_BASE}/api/bookings`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        msg.textContent = `Booking Confirmed! Ref: ${data.bookingRef} (${data.title})`;
-      } catch {
-        msg.textContent = 'Booking request could not reach /api/bookings. Please deploy BookingController and redeploy.';
+        const res = await fetch(`${API_BASE}/api/health`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const body = (await res.text()).trim();
+        let isUp = body === "UP";
+        if (!isUp) {
+          try {
+            const json = JSON.parse(body);
+            isUp = json?.status === "UP" || json?.status === "OK";
+          } catch (_) {}
+        }
+        if (isUp) {
+          badge.classList.add("online");
+          textEl.textContent = "API Online";
+          badge.title = "Connected to /api/health (UP)";
+          return;
+        }
+        throw new Error("Unexpected response: " + body);
+      } catch (err) {
+        badge.classList.remove("online");
+        textEl.textContent = "API Offline";
+        badge.title = "Health check failed: " + err.message;
       }
-    });
+    }
 
-    document.getElementById('mainSearchForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const from = document.getElementById('fromInput').value.trim();
-      const to = document.getElementById('toInput').value.trim();
-      const dep = departInput.value;
-      const trip = document.querySelector('input[name="tripType"]:checked').value;
-      const ret = trip === 'One Way' ? '' : returnInput.value;
-      const fareType = document.querySelector('input[name="fareType"]:checked').value;
-      const paxRaw = document.getElementById('travelerClass').value;
-      const pax = paxRaw.startsWith('2') ? 2 : 1;
+    function configureFormForTab(tab) {
+      const labels = {
+        flight: ["From", "To", "Departure", "Return", "Exclusive Flight Deals"],
+        hotel: ["City / Area", "Property Type", "Check-in", "Check-out", "Featured Stays"],
+        holiday: ["Origin", "Destination", "Start Date", "End Date", "Holiday Packages"],
+        visa: ["Nationality", "Destination Country", "Travel Date", "Return Date", "Visa Services"],
+        transport: ["Pickup", "Drop-off", "Journey Date", "Return Date", "Coach & Transfers"]
+      };
+      const [from, to, start, end, heading] = labels[tab] || labels.flight;
+      document.getElementById("fromLabel").textContent = from;
+      document.getElementById("toLabel").textContent = to;
+      document.getElementById("startLabel").textContent = start;
+      document.getElementById("endLabel").textContent = end;
+      document.getElementById("resultsTitle").textContent = heading;
+    }
+
+    function renderCards(items, tab, usedFallback) {
+      const grid = document.getElementById("resultsGrid");
+      const notice = document.getElementById("resultsNotice");
+      notice.textContent = usedFallback
+        ? `Showing catalog options for ${tab} (add backend route ${ENDPOINTS[tab]} for live DB records)`
+        : `Live results from ${ENDPOINTS[tab]}`;
+
+      grid.innerHTML = items.map((item) => {
+        const title = item.title || item.name || item.route || `${tab.toUpperCase()} Option`;
+        const meta = item.meta || item.description || item.code || "Available now";
+        const price = item.priceBDT ?? item.price ?? 5000;
+        return `
+          <article class="card">
+            <div>
+              <div class="card-tag">${tab}</div>
+              <h3 style="margin-top:4px;">${title}</h3>
+              <p style="color:var(--muted);font-size:0.92rem;margin-top:4px;">${meta}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="price">${formatPrice(price)}</span>
+              <button class="book-btn" type="button" onclick="alert('Selected: ${title.replace(/'/g, "")}')">Select</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadTabData(tab) {
+      currentTab = tab;
+      configureFormForTab(tab);
+
+      document.querySelectorAll("[data-tab]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
 
       const params = new URLSearchParams({
-        service: activeService,
-        tripType: trip,
-        fareType,
-        origin: from,
-        destination: to,
-        date: dep,
-        returnDate: ret,
-        passengers: String(pax)
+        from: document.getElementById("fromInput").value,
+        to: document.getElementById("toInput").value,
+        start: document.getElementById("startDate").value,
+        end: document.getElementById("endDate").value,
+        travelers: document.getElementById("travelers").value
       });
 
       try {
-        const res = await fetch(`${API_BASE}/api/search?${params.toString()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(`${API_BASE}${ENDPOINTS[tab]}?${params.toString()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.results || data.trips || []);
-        renderResults(
-          list,
-          `${activeService} Search (${trip}) • ${from} → ${to} • ${dep}${ret ? ` → ${ret}` : ''} • Live results: ${list.length}`
-        );
-      } catch {
-        const multiplier = paxRaw === '1-biz' ? 2.4 : pax;
-        const sample = [
-          { title: `${from} → ${to} (${activeService} Saver)`, carrier: 'Biman / Partner', fare: Math.round(4800 * multiplier), currency: 'BDT' },
-          { title: `${from} → ${to} (${activeService} Flex)`, carrier: 'US-Bangla / Partner', fare: Math.round(6200 * multiplier), currency: 'BDT' }
-        ];
-        renderResults(
-          sample,
-          `${activeService} Search (${trip}) • ${from} → ${to} • ${dep}${ret ? ` → ${ret}` : ''} • Preview (/api/search pending)`
-        );
+        const list = Array.isArray(data) ? data : (data.items || data.results || []);
+        if (!list.length) throw new Error("Empty list");
+        renderCards(list, tab, false);
+      } catch (_) {
+        renderCards(FALLBACK_DATA[tab] || FALLBACK_DATA.flight, tab, true);
       }
-    });
-
-    const domesticRoutes = [
-      ['Dhaka', "Cox's Bazar"], ['Dhaka', 'Jashore'], ['Dhaka', 'Chattogram'],
-      ['Dhaka', 'Sylhet'], ['Dhaka', 'Barisal'], ['Dhaka', 'Saidpur']
-    ];
-
-    const internationalRoutes = [
-      ['Dhaka', 'Dubai'], ['Dhaka', 'Bangkok'], ['Dhaka', 'Singapore'],
-      ['Dhaka', 'Kuala Lumpur'], ['Dhaka', 'Riyadh'], ['Dhaka', 'Tokyo']
-    ];
-
-    const routesList = document.getElementById('routesList');
-    function renderRoutes(list) {
-      routesList.innerHTML = list.map(([origin, dest]) => `
-        <div class="route-item">
-          <div><strong>${origin}</strong> <small style="display:block;color:#667085;">Origin</small></div>
-          <span>✈️ →</span>
-          <div style="text-align:right;"><strong>${dest}</strong> <small style="display:block;color:#667085;">Destination</small></div>
-        </div>
-      `).join('');
     }
 
-    renderRoutes(domesticRoutes);
-
-    document.getElementById('btnDomestic').addEventListener('click', function () {
-      this.classList.add('active');
-      document.getElementById('btnInternational').classList.remove('active');
-      renderRoutes(domesticRoutes);
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => loadTabData(btn.dataset.tab));
     });
 
-    document.getElementById('btnInternational').addEventListener('click', function () {
-      this.classList.add('active');
-      document.getElementById('btnDomestic').classList.remove('active');
-      renderRoutes(internationalRoutes);
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadTabData(currentTab);
     });
 
-    checkHealth();
+    document.getElementById("currencySelect").addEventListener("change", () => loadTabData(currentTab));
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      alert("Login flow connects to /api/auth/login when enabled.");
+    });
+
+    checkApiHealth();
+    loadTabData("flight");
+    setInterval(checkApiHealth, 30000);
   </script>
 </body>
 </html>
