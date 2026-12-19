@@ -30,7 +30,6 @@
       line-height: 1.55;
     }
 
-    /* Offline banner (Firsttrip-style connection guard) */
     .net-banner {
       display: none;
       background: #111827;
@@ -105,7 +104,6 @@
     }
     .login-btn { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Firsttrip /apps App Showcase Hero */
     .app-hero {
       background: linear-gradient(135deg, #071e42 0%, #0f52ba 55%, #1d78f2 100%);
       color: #fff;
@@ -157,7 +155,6 @@
       font-weight: 700;
     }
 
-    /* Search Widget */
     .search-card {
       max-width: 1200px;
       margin: -34px auto 28px;
@@ -250,7 +247,6 @@
     }
     .book-btn:hover { background: var(--primary-dark); }
 
-    /* Sliders */
     .carousel-controls { display: flex; gap: 8px; }
     .ctrl-btn {
       width: 36px; height: 36px; border-radius: 50%;
@@ -284,7 +280,6 @@
     }
     .dot-btn.active { width: 22px; background: var(--primary); }
 
-    /* Firsttrip CTA strip */
     .cta-banner {
       background: linear-gradient(120deg, #0b2c5d, #1668e3);
       color: #fff;
@@ -307,7 +302,6 @@
       text-decoration: none;
     }
 
-    /* Firsttrip-style footer */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -512,23 +506,18 @@
     let lastItems = [];
     let lastUsedFallback = true;
 
-    function svgImg(title, sub, c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
-        </linearGradient></defs>
-        <rect width="800" height="500" fill="url(#g)"/>
-        <circle cx="670" cy="110" r="95" fill="rgba(255,255,255,0.14)"/>
-        <text x="48" y="380" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="800">${title}</text>
-        <text x="48" y="430" fill="rgba(255,255,255,0.9)" font-family="Segoe UI, Arial, sans-serif" font-size="26">${sub}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function photoUrl(url, c1, c2) {
+      const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/></svg>`;
+      return {
+        src: url,
+        fallback: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(fallbackSvg)
+      };
     }
 
     const PHONE_SLIDES = [
-      { caption: "Instant Flight & Fare Alerts", img: svgImg("Fare Alerts", "Track prices on mobile", "#0f52ba", "#38bdf8") },
-      { caption: "One-Tap Hotel & Resort Booking", img: svgImg("Smart Stays", "Verified resorts & rooms", "#0f766e", "#2dd4bf") },
-      { caption: "Digital Boarding & Visa Status", img: svgImg("Trip Wallet", "Live updates 24/7", "#4338ca", "#a855f7") }
+      { caption: "Instant Flight & Fare Alerts", photo: photoUrl("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80", "#0f52ba", "#38bdf8") },
+      { caption: "One-Tap Hotel & Resort Booking", photo: photoUrl("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80", "#0f766e", "#2dd4bf") },
+      { caption: "Digital Boarding & Visa Status", photo: photoUrl("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80", "#4338ca", "#a855f7") }
     ];
 
     const SLIDERS = [
@@ -537,11 +526,11 @@
         title: "App-Only Travel Highlights",
         subtitle: "Slide through curated routes, stays, and packages",
         items: [
-          { title: "Dhaka → Cox's Bazar", meta: "Direct flights & beach resorts", query: "CXB", img: svgImg("Cox's Bazar", "DAC → CXB", "#0284c7", "#38bdf8") },
-          { title: "Bangkok Getaway", meta: "Flights + Visa support", query: "BKK", img: svgImg("Bangkok", "4N/5D Deals", "#9a3412", "#fb923c") },
-          { title: "Sylhet Tea Resorts", meta: "Weekend family escapes", query: "ZYL", img: svgImg("Sylhet", "Tea Gardens", "#15803d", "#4ade80") },
-          { title: "Dubai City Breaks", meta: "Express connections", query: "DXB", img: svgImg("Dubai", "Marina & Desert", "#78350f", "#f59e0b") },
-          { title: "Coach & Transfers", meta: "AC intercity & airport pickup", query: "DAC", img: svgImg("Transport", "Coach & Sedan", "#334155", "#94a3b8") }
+          { title: "Dhaka → Cox's Bazar", meta: "Direct flights & beach resorts", query: "CXB", photo: photoUrl("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80", "#0284c7", "#38bdf8") },
+          { title: "Bangkok Getaway", meta: "Flights + Visa support", query: "BKK", photo: photoUrl("https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80", "#9a3412", "#fb923c") },
+          { title: "Sylhet Tea Resorts", meta: "Weekend family escapes", query: "ZYL", photo: photoUrl("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", "#15803d", "#4ade80") },
+          { title: "Dubai City Breaks", meta: "Express connections", query: "DXB", photo: photoUrl("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", "#78350f", "#f59e0b") },
+          { title: "Coach & Transfers", meta: "AC intercity & airport pickup", query: "DAC", photo: photoUrl("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80", "#334155", "#94a3b8") }
         ]
       },
       {
@@ -549,11 +538,11 @@
         title: "Popular Destinations",
         subtitle: "Tap any slide to prefill search",
         items: [
-          { title: "Singapore", meta: "Hotels & attractions", query: "SIN", img: svgImg("Singapore", "Marina Bay", "#0f766e", "#22d3ee") },
-          { title: "Kuala Lumpur", meta: "City stays & flights", query: "KUL", img: svgImg("Kuala Lumpur", "Twin Towers", "#1e293b", "#6366f1") },
-          { title: "Maldives", meta: "Lagoon villas", query: "MLE", img: svgImg("Maldives", "Island Escape", "#0369a1", "#67e8f9") },
-          { title: "Kathmandu", meta: "Mountain views", query: "KTM", img: svgImg("Kathmandu", "Himalayan Hub", "#7f1d1d", "#f87171") },
-          { title: "Chattogram", meta: "Hills & coast", query: "CGP", img: svgImg("Chattogram", "Port City", "#065f46", "#34d399") }
+          { title: "Singapore", meta: "Hotels & attractions", query: "SIN", photo: photoUrl("https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80", "#0f766e", "#22d3ee") },
+          { title: "Kuala Lumpur", meta: "City stays & flights", query: "KUL", photo: photoUrl("https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80", "#1e293b", "#6366f1") },
+          { title: "Maldives", meta: "Lagoon villas", query: "MLE", photo: photoUrl("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", "#0369a1", "#67e8f9") },
+          { title: "Kathmandu", meta: "Mountain views", query: "KTM", photo: photoUrl("https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80", "#7f1d1d", "#f87171") },
+          { title: "Chattogram", meta: "Hills & coast", query: "CGP", photo: photoUrl("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80", "#065f46", "#34d399") }
         ]
       }
     ];
@@ -595,6 +584,16 @@
       promotions: "/api/flights"
     };
 
+    function attachImageFallback(root) {
+      root.querySelectorAll("img[data-fallback]").forEach((img) => {
+        img.addEventListener("error", () => {
+          if (img.dataset.applied) return;
+          img.dataset.applied = "1";
+          img.src = img.dataset.fallback;
+        });
+      });
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -620,10 +619,11 @@
       const wrap = document.getElementById("phoneSlides");
       wrap.innerHTML = PHONE_SLIDES.map((s) => `
         <div class="phone-slide">
-          <img src="${s.img}" alt="${s.caption}" />
+          <img src="${s.photo.src}" data-fallback="${s.photo.fallback}" alt="${s.caption}" />
           <div class="phone-caption">${s.caption}</div>
         </div>
       `).join("");
+      attachImageFallback(wrap);
       let idx = 0;
       setInterval(() => {
         idx = (idx + 1) % PHONE_SLIDES.length;
@@ -651,7 +651,7 @@
             <div class="carousel-track">
               ${sec.items.map((item) => `
                 <article class="slide-card" data-query="${item.query}">
-                  <img src="${item.img}" alt="${item.title}" loading="lazy" />
+                  <img src="${item.photo.src}" data-fallback="${item.photo.fallback}" alt="${item.title}" loading="lazy" />
                   <div class="slide-overlay">
                     <div class="slide-title">${item.title}</div>
                     <div class="slide-meta">${item.meta}</div>
@@ -664,6 +664,7 @@
             ${sec.items.map((_, i) => `<button class="dot-btn ${i === 0 ? "active" : ""}" type="button" data-dot="${i}"></button>`).join("")}
           </div>
         `;
+        attachImageFallback(root);
         const track = root.querySelector(".carousel-track");
         const dots = [...root.querySelectorAll(".dot-btn")];
         function goTo(i) {
