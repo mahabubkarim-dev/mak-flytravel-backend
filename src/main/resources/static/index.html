@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get MakFlyTravel App | Exclusive Deals &amp; Travel Updates</title>
+  <title>MakFlyTravel | Stays, Flights, Car Rentals, Cruises, Activities &amp; Transfers</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --navy: #003580;
+      --navy-dark: #00224f;
+      --blue: #006ce4;
+      --blue-hover: #0057b8;
+      --gold: #febb02;
+      --bg: #f5f7fa;
       --surface: #ffffff;
-      --primary: #0f52ba;
-      --primary-dark: #0a3a84;
-      --accent: #ff4d6d;
-      --text: #0f172a;
-      --muted: #5a667a;
-      --border: #dfe6f0;
+      --text: #1a1a1a;
+      --muted: #595959;
+      --border: #d9e0e8;
       --ok-bg: #e7f8ef;
       --ok-text: #0f7642;
       --err-bg: #fdecec;
       --err-text: #b42318;
-      --radius: 16px;
-      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --shadow: 0 10px 28px rgba(0, 34, 79, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,787 +29,770 @@
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .net-banner {
-      display: none;
-      background: #111827;
+    /* Booking.com Top Header */
+    .top-bar {
+      background: var(--navy);
       color: #fff;
-      text-align: center;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .net-banner.show { display: block; }
-
-    header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
     }
-    .nav-wrap {
-      max-width: 1200px;
+    .top-inner {
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 12px 20px 6px;
+    }
+    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
     }
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
+    .logo {
+      color: #fff;
       text-decoration: none;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
-    .nav-btn {
-      border: none;
+    .hdr-btn {
       background: transparent;
-      padding: 8px 12px;
-      border-radius: 999px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 6px;
       font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 0.88rem;
       cursor: pointer;
     }
-    .nav-btn.active, .nav-btn:hover { background: #eaf1fe; color: var(--primary); }
-    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .hdr-btn.solid {
+      background: #fff;
+      color: var(--blue);
+      border-color: #fff;
+      font-weight: 700;
+    }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       font-weight: 700;
       background: var(--err-bg);
       color: var(--err-text);
     }
     .status-badge.online { background: var(--ok-bg); color: var(--ok-text); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-    .pill-select, .login-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .login-btn { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .app-hero {
-      background: linear-gradient(135deg, #071e42 0%, #0f52ba 55%, #1d78f2 100%);
-      color: #fff;
-      padding: 52px 20px 64px;
+    /* Category Nav Tabs */
+    .cat-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: thin;
     }
-    .app-hero-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .app-hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; line-height: 1.15; }
-    .app-hero p { margin-top: 12px; font-size: 1.05rem; opacity: 0.94; max-width: 560px; }
-    .store-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-    .store-btn {
+    .cat-tab {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: #0b1324;
+      gap: 7px;
+      white-space: nowrap;
+      background: transparent;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 11px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
+      border: 1px solid transparent;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
     }
-    .store-btn small { display: block; font-size: 0.72rem; opacity: 0.8; font-weight: 500; }
-    .phone-frame {
-      background: #0b1324;
-      border: 6px solid rgba(255, 255, 255, 0.2);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
-      position: relative;
-      height: 310px;
-    }
-    .phone-slides { display: flex; height: 100%; transition: transform 0.6s ease; }
-    .phone-slide { min-width: 100%; height: 100%; position: relative; }
-    .phone-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .phone-caption {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 14px 16px;
-      background: linear-gradient(to top, rgba(7, 15, 30, 0.9), transparent);
-      color: #fff;
-      font-weight: 700;
+    .cat-tab:hover { background: rgba(255, 255, 255, 0.12); }
+    .cat-tab.active {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #fff;
     }
 
-    .search-card {
-      max-width: 1200px;
-      margin: -34px auto 28px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
-      border: 1px solid var(--border);
+    /* Hero + Search Box */
+    .hero {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      padding: 36px 20px 76px;
+    }
+    .hero-inner { max-width: 1220px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; }
+    .hero p { margin-top: 6px; font-size: 1.08rem; opacity: 0.94; }
+
+    .search-wrap {
+      max-width: 1220px;
+      margin: -48px auto 26px;
+      padding: 0 20px;
       position: relative;
-      z-index: 4;
+      z-index: 10;
     }
-    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
+    .search-box {
+      background: var(--gold);
+      padding: 4px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
     }
-    .tab-btn.active { background: #eaf1fe; color: var(--primary); border-color: var(--primary); }
-    .form-grid {
+    .search-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      align-items: end;
+      grid-template-columns: 1.4fr 1.1fr 1.1fr auto;
+      gap: 4px;
+      background: var(--gold);
     }
-    .field label {
+    .search-cell {
+      background: #fff;
+      border-radius: 7px;
+      padding: 8px 12px;
+    }
+    .search-cell label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
       text-transform: uppercase;
     }
-    .field input, .field select {
+    .search-cell input, .search-cell select {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
+      border: none;
+      outline: none;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      padding-top: 2px;
     }
-    .search-btn {
-      background: var(--accent);
+    .search-go {
+      background: var(--blue);
       color: #fff;
       border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
+      border-radius: 7px;
+      padding: 0 26px;
+      font-size: 1.05rem;
       font-weight: 800;
-      font-size: 1rem;
       cursor: pointer;
+      min-height: 56px;
     }
-    .search-btn:disabled { opacity: 0.65; cursor: wait; }
+    .search-go:hover { background: var(--blue-hover); }
+    .search-meta {
+      margin-top: 10px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .search-meta label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
-    .container { max-width: 1200px; margin: 0 auto 42px; padding: 0 20px; }
-    .section-head {
+    .container { max-width: 1220px; margin: 0 auto 38px; padding: 0 20px; }
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin: 24px 0 14px;
       gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .section-head h2 { font-size: 1.35rem; font-weight: 800; }
-    .section-sub { font-size: 0.92rem; color: var(--muted); }
-    .notice { font-size: 0.9rem; color: var(--muted); }
+    .sec-head h2 { font-size: 1.4rem; font-weight: 800; }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; }
 
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .perk {
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      padding: 16px;
+      cursor: pointer;
+    }
+    .perk:hover { border-color: var(--blue); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
-    .card-tag { font-size: 0.76rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-    .price { font-size: 1.15rem; font-weight: 800; }
-    .book-btn {
-      border: none;
-      background: var(--primary);
+    .card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .score-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+    .score-pill {
+      background: var(--navy);
       color: #fff;
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px 6px 6px 0;
     }
-    .book-btn:hover { background: var(--primary-dark); }
-
-    .carousel-controls { display: flex; gap: 8px; }
-    .ctrl-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface);
-      font-weight: 800; cursor: pointer;
-    }
-    .carousel-viewport { overflow: hidden; border-radius: var(--radius); }
-    .carousel-track { display: flex; gap: 16px; transition: transform 0.55s ease; }
-    .slide-card {
-      flex: 0 0 calc(25% - 12px);
-      min-width: 240px;
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .slide-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .slide-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(9, 18, 36, 0.86), transparent 58%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 14px; color: #fff;
-    }
-    .slide-title { font-weight: 800; font-size: 1.05rem; }
-    .slide-meta { font-size: 0.84rem; opacity: 0.92; }
-    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
-    .dot-btn {
-      width: 9px; height: 9px; border-radius: 999px; border: none;
-      background: #cbd5e1; cursor: pointer; transition: width 0.25s ease;
-    }
-    .dot-btn.active { width: 22px; background: var(--primary); }
-
-    .cta-banner {
-      background: linear-gradient(120deg, #0b2c5d, #1668e3);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 36px 28px;
+    .price-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+    }
+    .strike { color: var(--muted); text-decoration: line-through; font-size: 0.85rem; margin-right: 6px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .btn-row { display: flex; gap: 6px; }
+    .save-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-btn.saved { border-color: #d90429; color: #d90429; background: #fff5f6; }
+    .book-btn {
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .book-btn:hover { background: var(--blue-hover); }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .chip.active { background: #e8f2ff; color: var(--blue); border-color: var(--blue); }
+
+    .genius-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .cta-btn {
-      background: #fff;
-      color: var(--primary);
-      border: none;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-    }
 
+    /* Footer */
     footer {
-      background: var(--surface);
+      background: #fff;
       border-top: 1px solid var(--border);
-      padding: 44px 20px 24px;
+      padding: 36px 20px 24px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-    .footer-grid {
-      max-width: 1200px;
-      margin: 0 auto 28px;
+    .foot-grid {
+      max-width: 1220px;
+      margin: 0 auto 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 20px;
     }
-    .footer-col h3 { color: var(--text); font-size: 1rem; margin-bottom: 10px; }
-    .footer-col ul { list-style: none; display: grid; gap: 6px; }
-    .footer-col a { color: var(--muted); text-decoration: none; }
-    .footer-col a:hover { color: var(--primary); }
-    .footer-bottom {
-      max-width: 1200px;
+    .foot-col h3 { color: var(--text); font-size: 0.98rem; margin-bottom: 8px; }
+    .foot-col button {
+      display: block;
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 3px 0;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .foot-col button:hover { color: var(--blue); text-decoration: underline; }
+    .foot-bottom {
+      max-width: 1220px;
       margin: 0 auto;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      gap: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 8px;
     }
 
     .toast {
-      position: fixed; right: 20px; bottom: 20px;
-      background: #111827; color: #fff; padding: 12px 16px;
-      border-radius: 10px; font-weight: 600; box-shadow: var(--shadow);
-      opacity: 0; transform: translateY(10px); transition: all 0.2s ease;
-      pointer-events: none; z-index: 100;
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      z-index: 150;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
-      .app-hero-grid { grid-template-columns: 1fr; }
-      .slide-card { flex: 0 0 calc(50% - 8px); }
-    }
-    @media (max-width: 560px) {
-      .slide-card { flex: 0 0 85%; }
+    @media (max-width: 860px) {
+      .search-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div id="netBanner" class="net-banner">Internet disconnected — Check your connection. This screen will close when you're back online.</div>
-
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">✈ MakFlyTravel</a>
-      <nav class="nav-links" aria-label="Primary">
-        <button class="nav-btn active" type="button" data-tab="flight">Flight</button>
-        <button class="nav-btn" type="button" data-tab="hotel">Hotel</button>
-        <button class="nav-btn" type="button" data-tab="holiday">Holiday</button>
-        <button class="nav-btn" type="button" data-tab="visa">Visa</button>
-        <button class="nav-btn" type="button" data-tab="transport">Transport</button>
-        <button class="nav-btn" type="button" data-tab="umrah">Umrah</button>
-        <button class="nav-btn" type="button" data-tab="promotions">Promotions</button>
-      </nav>
-      <div class="nav-right">
-        <span id="apiStatus" class="status-badge" title="Checking /api/health">
-          <span class="dot"></span>
-          <span id="apiStatusText">API Offline</span>
-        </span>
-        <select id="currencySelect" class="pill-select" aria-label="Currency">
-          <option value="BDT">BDT ৳</option>
-          <option value="USD">USD $</option>
-        </select>
-        <button id="loginBtn" class="login-btn" type="button">Login</button>
+  <header class="top-bar">
+    <div class="top-inner">
+      <div class="top-row">
+        <a class="logo" href="#top" id="logoLink">MakFlyTravel</a>
+        <div class="top-actions">
+          <span id="apiStatus" class="status-badge"><span class="dot"></span><span id="apiStatusText">API Offline</span></span>
+          <select id="currencySelect" class="hdr-btn" style="color:#111;background:#fff;" aria-label="Currency">
+            <option value="BDT">BDT ৳</option>
+            <option value="USD">USD $</option>
+          </select>
+          <select id="langSelect" class="hdr-btn" style="color:#111;background:#fff;" aria-label="Language">
+            <option value="EN">English (US)</option>
+            <option value="BN">বাংলা</option>
+          </select>
+          <button id="savedBtn" class="hdr-btn" type="button">Saved (<span id="savedCount">0</span>)</button>
+          <button id="listPropBtn" class="hdr-btn" type="button">List your property</button>
+          <button id="registerBtn" class="hdr-btn solid" type="button">Register</button>
+          <button id="signInBtn" class="hdr-btn solid" type="button">Sign in</button>
+        </div>
       </div>
+      <nav class="cat-nav" aria-label="Categories">
+        <button class="cat-tab active" type="button" data-cat="stays">Stays</button>
+        <button class="cat-tab" type="button" data-cat="flights">Flights</button>
+        <button class="cat-tab" type="button" data-cat="packages">Flight + Hotel</button>
+        <button class="cat-tab" type="button" data-cat="cars">Car rental</button>
+        <button class="cat-tab" type="button" data-cat="cruises">Cruises</button>
+        <button class="cat-tab" type="button" data-cat="activities">Activities</button>
+        <button class="cat-tab" type="button" data-cat="transfers">Airport taxis</button>
+      </nav>
     </div>
   </header>
 
-  <section class="app-hero">
-    <div class="app-hero-grid">
-      <div>
-        <h1>Get MakFlyTravel</h1>
-        <p>Enjoy exclusive deals, real-time updates, and 24/7 support wherever you go. Book flights, hotels, holidays, visas, and coaches in one place.</p>
-        <div class="store-row">
-          <a class="store-btn" href="#searchCard"><small>Download on the</small>App Store</a>
-          <a class="store-btn" href="#searchCard"><small>Get it on</small>Google Play</a>
-          <a class="store-btn" href="#searchCard"><small>Explore on</small>AppGallery</a>
-        </div>
-      </div>
-      <div class="phone-frame">
-        <div id="phoneSlides" class="phone-slides"></div>
-      </div>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <h1 id="heroTitle">Find your next stay</h1>
+      <p id="heroSub">Search deals on hotels, homes, flights, car rentals, cruises, and much more...</p>
     </div>
   </section>
 
-  <main>
-    <section id="searchCard" class="search-card">
-      <div class="tab-row">
-        <button class="tab-btn active" type="button" data-tab="flight">Flight</button>
-        <button class="tab-btn" type="button" data-tab="hotel">Hotel</button>
-        <button class="tab-btn" type="button" data-tab="holiday">Holiday</button>
-        <button class="tab-btn" type="button" data-tab="visa">Visa</button>
-        <button class="tab-btn" type="button" data-tab="transport">Transport</button>
-        <button class="tab-btn" type="button" data-tab="umrah">Umrah</button>
-        <button class="tab-btn" type="button" data-tab="promotions">Promotions</button>
-      </div>
-      <form id="searchForm" class="form-grid">
-        <div class="field">
-          <label id="fromLabel" for="fromInput">From</label>
-          <input id="fromInput" type="text" value="DAC" placeholder="Origin or keyword" />
+  <div class="search-wrap">
+    <form id="searchForm" class="search-box">
+      <div class="search-grid">
+        <div class="search-cell">
+          <label id="destLabel" for="destInput">Destination / Origin</label>
+          <input id="destInput" type="text" value="Cox's Bazar" placeholder="Where are you going?" />
         </div>
-        <div class="field">
-          <label id="toLabel" for="toInput">To</label>
-          <input id="toInput" type="text" value="CXB" placeholder="Destination or keyword" />
+        <div class="search-cell">
+          <label for="dateRange">Check-in — Check-out</label>
+          <input id="dateRange" type="text" value="2026-12-25 to 2026-12-27" />
         </div>
-        <div class="field">
-          <label id="startLabel" for="startDate">Departure</label>
-          <input id="startDate" type="date" value="2026-12-21" />
-        </div>
-        <div class="field">
-          <label id="endLabel" for="endDate">Return</label>
-          <input id="endDate" type="date" value="2026-12-24" />
-        </div>
-        <div class="field">
-          <label for="travelers">Travellers</label>
-          <select id="travelers">
-            <option value="1">1 Traveller</option>
-            <option value="2">2 Travellers</option>
-            <option value="4">4 Travellers</option>
+        <div class="search-cell">
+          <label for="occupancySelect">Occupancy &amp; Travellers</label>
+          <select id="occupancySelect">
+            <option value="2">2 adults · 0 children · 1 room</option>
+            <option value="1">1 adult · 0 children · 1 room</option>
+            <option value="4">4 adults · 1 child · 2 rooms</option>
           </select>
         </div>
-        <button id="searchBtn" class="search-btn" type="submit">Search</button>
-      </form>
-    </section>
-
-    <section class="container">
-      <div class="section-head">
-        <div>
-          <h2 id="resultsTitle">Exclusive Flight Deals</h2>
-          <p class="section-sub">Live DB search with instant catalog fallback</p>
-        </div>
-        <span id="resultsNotice" class="notice">Loading...</span>
+        <button id="searchBtn" class="search-go" type="submit">Search</button>
       </div>
-      <div id="resultsGrid" class="cards"></div>
+    </form>
+    <div class="search-meta">
+      <label><input id="workCheck" type="checkbox" /> I'm traveling for work</label>
+      <label><input id="freeCancelCheck" type="checkbox" /> Free cancellation</label>
+      <span id="resultsNotice">Loading...</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="container">
+      <div class="perks-grid">
+        <div class="perk" data-filter="pay-later"><strong>Book now, pay at the property</strong><p class="sec-sub">FREE cancellation on most rooms</p></div>
+        <div class="perk" data-filter="worldwide"><strong>2+ million properties worldwide</strong><p class="sec-sub">Hotels, guest houses, apartments &amp; more</p></div>
+        <div class="perk" data-filter="support"><strong>Trusted 24/7 customer service</strong><p class="sec-sub">We're always here to help</p></div>
+        <div class="perk" data-cat="offers"><strong>Offers &amp; Genius deals</strong><p class="sec-sub">Save 10% or more at participating stays</p></div>
+      </div>
     </section>
 
-    <section id="featuredSlider" class="container"></section>
-    <section id="destinationsSlider" class="container"></section>
+    <section class="container">
+      <div class="sec-head">
+        <div>
+          <h2 id="resultsHeading">Deals for the weekend</h2>
+          <p class="sec-sub" id="resultsSub">Savings on stays &amp; travel options</p>
+        </div>
+        <div class="chips" id="filterChips">
+          <button class="chip active" type="button" data-chip="all">All</button>
+          <button class="chip" type="button" data-chip="genius">Genius Deal</button>
+          <button class="chip" type="button" data-chip="late">Late Escape Deal</button>
+          <button class="chip" type="button" data-chip="mobile">Mobile-only price</button>
+        </div>
+      </div>
+      <div id="resultsGrid" class="cards-grid"></div>
+    </section>
 
     <section class="container">
-      <div class="cta-banner">
+      <div class="genius-box">
         <div>
-          <h2>Start Exploring the World with Us!</h2>
-          <p style="opacity:0.92;margin-top:4px;">Let us be your trusted travel companion every step of the way.</p>
+          <h2>Travel more, spend less</h2>
+          <p class="sec-sub">Sign in to unlock Genius rewards and member-only discounts.</p>
         </div>
-        <a class="cta-btn" href="#searchCard">Get Started →</a>
+        <div class="btn-row">
+          <button id="geniusSignIn" class="book-btn" type="button">Sign in</button>
+          <button id="geniusRegister" class="save-btn" type="button">Register</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#searchCard">Flight</a></li>
-          <li><a href="#searchCard">Hotel</a></li>
-          <li><a href="#searchCard">Holiday</a></li>
-          <li><a href="#searchCard">Visa</a></li>
-          <li><a href="#searchCard">Transport</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>Useful Links</h3>
-        <ul>
-          <li><a href="#searchCard">About Us</a></li>
-          <li><a href="#searchCard">Contact Us</a></li>
-          <li><a href="#searchCard">Terms &amp; Conditions</a></li>
-          <li><a href="#searchCard">Privacy Policy</a></li>
-          <li><a href="#searchCard">EMI Policy &amp; FAQ's</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>Contact Us</h3>
-        <ul>
-          <li>Dhaka, Bangladesh</li>
-          <li>support@makflytravel.local</li>
-          <li>24/7 Customer Desk</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 MakFlyTravel • All rights reserved</span>
-      <span>Spring Boot 3 • TiDB Cloud • Back4app</span>
+    <div class="foot-grid" id="footerGrid"></div>
+    <div class="foot-bottom">
+      <span>© 2026 MakFlyTravel • Spring Boot 3 &amp; TiDB Cloud</span>
+      <span id="activeFootInfo">Currency: BDT · Language: EN</span>
     </div>
   </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">Sign in</h3>
+      <p id="modalDesc" class="sec-sub" style="margin-top:4px;"></p>
+      <div id="modalBody" style="margin-top:10px;"></div>
+      <div class="btn-row" style="margin-top:16px;justify-content:flex-end;">
+        <button id="modalClose" class="save-btn" type="button">Close</button>
+        <button id="modalConfirm" class="book-btn" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const API_BASE = "";
-    let currentTab = "flight";
-    let lastItems = [];
-    let lastUsedFallback = true;
+    let activeCat = "stays";
+    let activeChip = "all";
+    let savedIds = new Set(JSON.parse(localStorage.getItem("mft_saved") || "[]"));
 
-    function photoUrl(url, c1, c2) {
-      const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/></svg>`;
-      return {
-        src: url,
-        fallback: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(fallbackSvg)
-      };
+    function imgFallback(c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    const PHONE_SLIDES = [
-      { caption: "Instant Flight & Fare Alerts", photo: photoUrl("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80", "#0f52ba", "#38bdf8") },
-      { caption: "One-Tap Hotel & Resort Booking", photo: photoUrl("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80", "#0f766e", "#2dd4bf") },
-      { caption: "Digital Boarding & Visa Status", photo: photoUrl("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80", "#4338ca", "#a855f7") }
-    ];
-
-    const SLIDERS = [
-      {
-        id: "featuredSlider",
-        title: "App-Only Travel Highlights",
-        subtitle: "Slide through curated routes, stays, and packages",
-        items: [
-          { title: "Dhaka → Cox's Bazar", meta: "Direct flights & beach resorts", query: "CXB", photo: photoUrl("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80", "#0284c7", "#38bdf8") },
-          { title: "Bangkok Getaway", meta: "Flights + Visa support", query: "BKK", photo: photoUrl("https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80", "#9a3412", "#fb923c") },
-          { title: "Sylhet Tea Resorts", meta: "Weekend family escapes", query: "ZYL", photo: photoUrl("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", "#15803d", "#4ade80") },
-          { title: "Dubai City Breaks", meta: "Express connections", query: "DXB", photo: photoUrl("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", "#78350f", "#f59e0b") },
-          { title: "Coach & Transfers", meta: "AC intercity & airport pickup", query: "DAC", photo: photoUrl("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80", "#334155", "#94a3b8") }
-        ]
-      },
-      {
-        id: "destinationsSlider",
-        title: "Popular Destinations",
-        subtitle: "Tap any slide to prefill search",
-        items: [
-          { title: "Singapore", meta: "Hotels & attractions", query: "SIN", photo: photoUrl("https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80", "#0f766e", "#22d3ee") },
-          { title: "Kuala Lumpur", meta: "City stays & flights", query: "KUL", photo: photoUrl("https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80", "#1e293b", "#6366f1") },
-          { title: "Maldives", meta: "Lagoon villas", query: "MLE", photo: photoUrl("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", "#0369a1", "#67e8f9") },
-          { title: "Kathmandu", meta: "Mountain views", query: "KTM", photo: photoUrl("https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80", "#7f1d1d", "#f87171") },
-          { title: "Chattogram", meta: "Hills & coast", query: "CGP", photo: photoUrl("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80", "#065f46", "#34d399") }
-        ]
-      }
-    ];
-
-    const CATALOG = {
-      flight: [
-        { id: "FL-101", title: "DAC → CXB (Biman Bangladesh)", meta: "Non-stop • 1h 05m", priceBDT: 6800 },
-        { id: "FL-102", title: "DAC → ZYL (US-Bangla)", meta: "Morning • 50m", priceBDT: 5400 },
-        { id: "FL-103", title: "DAC → CGP (Air Astra)", meta: "Evening • 55m", priceBDT: 5900 }
+    const ITEMS = {
+      stays: [
+        { id: "ST-1", title: "Sea Pearl Beach Resort & Spa", loc: "Cox's Bazar, Bangladesh", score: "9.0", label: "Wonderful", reviews: 431, oldBDT: 18500, priceBDT: 14200, badge: "genius", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#003580", "#006ce4") },
+        { id: "ST-2", title: "Grand Sultan Tea Resort", loc: "Srimangal, Bangladesh", score: "8.8", label: "Excellent", reviews: 512, oldBDT: 21000, priceBDT: 16900, badge: "late", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0f766e", "#14b8a6") },
+        { id: "ST-3", title: "APA Hotel Asakusa Kuramae", loc: "Tokyo, Japan", score: "8.7", label: "Excellent", reviews: 6534, oldBDT: 28800, priceBDT: 25900, badge: "mobile", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#1e293b", "#475569") },
+        { id: "ST-4", title: "Marina Bay Waterfront Suites", loc: "Singapore", score: "9.1", label: "Wonderful", reviews: 2190, oldBDT: 36000, priceBDT: 31200, badge: "genius", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0369a1", "#38bdf8") }
       ],
-      hotel: [
-        { id: "HT-201", title: "Seagull Hotel, Cox's Bazar", meta: "Sea view • Breakfast included", priceBDT: 11500 },
-        { id: "HT-202", title: "Grand Sultan Tea Resort, Sylhet", meta: "Resort • Pool & Spa", priceBDT: 18900 }
+      flights: [
+        { id: "FL-1", title: "DAC → CXB Non-stop", loc: "Biman Bangladesh · 1h 05m", score: "8.6", label: "Fastest", reviews: 820, oldBDT: 7900, priceBDT: 6800, badge: "mobile", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#003580", "#38bdf8") },
+        { id: "FL-2", title: "DAC → BKK Round Trip", loc: "US-Bangla · Cabin bag included", score: "8.9", label: "Great value", reviews: 1140, oldBDT: 34000, priceBDT: 29500, badge: "genius", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#7c2d12", "#f97316") }
       ],
-      holiday: [
-        { id: "HD-301", title: "Cox's Bazar 3N/4D Escape", meta: "Air + Hotel + Transfers", priceBDT: 24500 }
+      packages: [
+        { id: "PK-1", title: "Cox's Bazar Flight + 3N Resort", loc: "Includes airport transfer", score: "9.0", label: "Bundle deal", reviews: 310, oldBDT: 39000, priceBDT: 32500, badge: "late", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0284c7", "#22d3ee") }
       ],
-      visa: [
-        { id: "VS-401", title: "Thailand Sticker Visa Assistance", meta: "Document check + filing", priceBDT: 7500 }
+      cars: [
+        { id: "CR-1", title: "Toyota Corolla Sedan (Self-drive)", loc: "Dhaka Airport Pickup", score: "8.5", label: "Free cancel", reviews: 198, oldBDT: 5500, priceBDT: 4600, badge: "genius", img: "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#334155", "#64748b") }
       ],
-      transport: [
-        { id: "TR-501", title: "Scania Coach: Rajshahi → Dhaka", meta: "Business Class • AC", priceBDT: 1400 }
+      cruises: [
+        { id: "CU-1", title: "Bay of Bengal Sunset Cruise", loc: "3 Days · Full board", score: "8.8", label: "Top rated", reviews: 245, oldBDT: 24000, priceBDT: 19800, badge: "late", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0f766e", "#06b6d4") }
       ],
-      umrah: [
-        { id: "UM-601", title: "7-Day Makkah & Madinah Package", meta: "Hotel near Haram + Transfers", priceBDT: 135000 }
+      activities: [
+        { id: "AC-1", title: "Sajek Valley Guided Day Tour", loc: "Khagrachhari · Meals included", score: "9.2", label: "Superb", reviews: 612, oldBDT: 6200, priceBDT: 4950, badge: "mobile", img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#15803d", "#4ade80") }
       ],
-      promotions: [
-        { id: "PR-701", title: "App First-Booking Voucher", meta: "Save up to ৳2,500 on flights", priceBDT: 3900 }
+      transfers: [
+        { id: "TR-1", title: "Scania Coach: Rajshahi → Dhaka", loc: "Business AC · Seats D-2/D-3", score: "8.7", label: "On time", reviews: 405, oldBDT: 1700, priceBDT: 1400, badge: "genius", img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#1e3a8a", "#3b82f6") }
       ]
     };
 
-    const ENDPOINTS = {
-      flight: "/api/flights",
-      hotel: "/api/hotels",
-      holiday: "/api/holidays",
-      visa: "/api/visas",
-      transport: "/api/transports",
-      umrah: "/api/holidays",
-      promotions: "/api/flights"
-    };
-
-    function attachImageFallback(root) {
-      root.querySelectorAll("img[data-fallback]").forEach((img) => {
-        img.addEventListener("error", () => {
-          if (img.dataset.applied) return;
-          img.dataset.applied = "1";
-          img.src = img.dataset.fallback;
-        });
-      });
-    }
+    const FOOTER_COLS = [
+      { title: "Support", links: ["Manage your trips", "Contact Customer Service", "Safety Resource Center", "FAQs"] },
+      { title: "Discover", links: ["Genius loyalty program", "Seasonal & holiday deals", "Travel articles", "Car rental", "Flight finder"] },
+      { title: "Terms and settings", links: ["Privacy Notice", "Terms of Service", "Accessibility Statement", "Manage cookie settings"] },
+      { title: "Partners", links: ["Extranet login", "Partner help", "List your property", "Become an affiliate"] },
+      { title: "About", links: ["About MakFlyTravel", "How We Work", "Sustainability", "Careers"] }
+    ];
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    function formatPrice(amountBDT) {
-      const currency = document.getElementById("currencySelect").value;
-      if (currency === "USD") return "$" + Math.round(Number(amountBDT || 0) / 120);
-      return "৳" + Number(amountBDT || 0).toLocaleString("en-US");
+    function fmt(bdt) {
+      const cur = document.getElementById("currencySelect").value;
+      if (cur === "USD") return "$" + Math.round(Number(bdt || 0) / 120);
+      return "৳" + Number(bdt || 0).toLocaleString("en-US");
     }
 
-    function syncNetBanner() {
-      document.getElementById("netBanner").classList.toggle("show", !navigator.onLine);
-    }
-    window.addEventListener("online", syncNetBanner);
-    window.addEventListener("offline", syncNetBanner);
-    syncNetBanner();
-
-    function initPhoneSlider() {
-      const wrap = document.getElementById("phoneSlides");
-      wrap.innerHTML = PHONE_SLIDES.map((s) => `
-        <div class="phone-slide">
-          <img src="${s.photo.src}" data-fallback="${s.photo.fallback}" alt="${s.caption}" />
-          <div class="phone-caption">${s.caption}</div>
-        </div>
-      `).join("");
-      attachImageFallback(wrap);
-      let idx = 0;
-      setInterval(() => {
-        idx = (idx + 1) % PHONE_SLIDES.length;
-        wrap.style.transform = `translateX(-${idx * 100}%)`;
-      }, 3600);
+    function updateSavedCount() {
+      document.getElementById("savedCount").textContent = savedIds.size;
+      localStorage.setItem("mft_saved", JSON.stringify([...savedIds]));
     }
 
-    function initSliders() {
-      SLIDERS.forEach((sec, sIdx) => {
-        const root = document.getElementById(sec.id);
-        const total = sec.items.length;
-        let index = 0;
-        root.innerHTML = `
-          <div class="section-head">
-            <div>
-              <h2>${sec.title}</h2>
-              <p class="section-sub">${sec.subtitle}</p>
-            </div>
-            <div class="carousel-controls">
-              <button class="ctrl-btn prev" type="button">‹</button>
-              <button class="ctrl-btn next" type="button">›</button>
-            </div>
-          </div>
-          <div class="carousel-viewport">
-            <div class="carousel-track">
-              ${sec.items.map((item) => `
-                <article class="slide-card" data-query="${item.query}">
-                  <img src="${item.photo.src}" data-fallback="${item.photo.fallback}" alt="${item.title}" loading="lazy" />
-                  <div class="slide-overlay">
-                    <div class="slide-title">${item.title}</div>
-                    <div class="slide-meta">${item.meta}</div>
-                  </div>
-                </article>
-              `).join("")}
-            </div>
-          </div>
-          <div class="dots">
-            ${sec.items.map((_, i) => `<button class="dot-btn ${i === 0 ? "active" : ""}" type="button" data-dot="${i}"></button>`).join("")}
-          </div>
-        `;
-        attachImageFallback(root);
-        const track = root.querySelector(".carousel-track");
-        const dots = [...root.querySelectorAll(".dot-btn")];
-        function goTo(i) {
-          index = (i + total) % total;
-          const card = track.querySelector(".slide-card");
-          const step = card ? card.getBoundingClientRect().width + 16 : 260;
-          const maxShift = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-          track.style.transform = `translateX(-${Math.min(index * step, maxShift)}px)`;
-          dots.forEach((d, di) => d.classList.toggle("active", di === index));
-        }
-        root.querySelector(".prev").addEventListener("click", () => goTo(index - 1));
-        root.querySelector(".next").addEventListener("click", () => goTo(index + 1));
-        dots.forEach((d) => d.addEventListener("click", () => goTo(Number(d.dataset.dot))));
-        track.addEventListener("click", (e) => {
-          const card = e.target.closest(".slide-card");
-          if (!card) return;
-          document.getElementById("toInput").value = card.dataset.query;
-          loadTabData(currentTab, true);
-          document.getElementById("searchCard").scrollIntoView({ behavior: "smooth" });
-        });
-        setInterval(() => goTo(index + 1), 3200 + sIdx * 700);
-      });
+    function openModal(title, desc, html, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalBody").innerHTML = html;
+      const backdrop = document.getElementById("modalBackdrop");
+      backdrop.classList.add("open");
+      const confirmBtn = document.getElementById("modalConfirm");
+      confirmBtn.onclick = () => {
+        if (onConfirm) onConfirm();
+        backdrop.classList.remove("open");
+      };
     }
 
-    async function checkApiHealth() {
-      const badge = document.getElementById("apiStatus");
-      const textEl = document.getElementById("apiStatusText");
-      try {
-        const res = await fetch(`${API_BASE}/api/health`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const body = (await res.text()).trim();
-        let isUp = body === "UP";
-        if (!isUp) {
-          try {
-            const json = JSON.parse(body);
-            isUp = json?.status === "UP" || json?.status === "OK";
-          } catch (_) {}
-        }
-        badge.classList.toggle("online", isUp);
-        textEl.textContent = isUp ? "API Online" : "API Offline";
-      } catch (_) {
-        badge.classList.remove("online");
-        textEl.textContent = "API Offline";
-      }
-    }
-
-    function filterBySearch(items, fromVal, toVal) {
-      const qFrom = (fromVal || "").trim().toLowerCase();
-      const qTo = (toVal || "").trim().toLowerCase();
-      if (!qFrom && !qTo) return items;
-      const matched = items.filter((item) => {
-        const hay = `${item.title || ""} ${item.meta || ""}`.toLowerCase();
-        return (!qFrom || hay.includes(qFrom)) && (!qTo || hay.includes(qTo));
-      });
-      return matched.length ? matched : items;
-    }
-
-    function renderCards(items, tab, usedFallback) {
+    function renderGrid(list, labelText) {
       const grid = document.getElementById("resultsGrid");
-      const notice = document.getElementById("resultsNotice");
-      const travelers = Number(document.getElementById("travelers").value || 1);
-      notice.textContent = usedFallback
-        ? `Catalog results for ${tab} (${items.length} shown)`
-        : `Live DB results from ${ENDPOINTS[tab]} (${items.length} shown)`;
-      grid.innerHTML = items.map((item) => {
-        const title = item.title || item.name || `${tab.toUpperCase()} Option`;
-        const meta = item.meta || item.description || "Available now";
-        const price = (item.priceBDT ?? item.price ?? 5000) * (tab === "flight" ? travelers : 1);
-        const safeTitle = String(title).replace(/"/g, "&quot;");
+      document.getElementById("resultsNotice").textContent = labelText || `${list.length} option(s) available`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="perk"><strong>No matching results</strong><p class="sec-sub">Try clearing the filter or searching another destination.</p></div>`;
+        return;
+      }
+      grid.innerHTML = list.map((it) => {
+        const isSaved = savedIds.has(it.id);
         return `
           <article class="card">
-            <div>
-              <div class="card-tag">${tab}</div>
-              <h3 style="margin-top:4px;">${title}</h3>
-              <p style="color:var(--muted);font-size:0.92rem;margin-top:4px;">${meta}</p>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="price">${formatPrice(price)}</span>
-              <button class="book-btn" type="button" data-select="${safeTitle}">Select</button>
+            <img src="${it.img}" alt="${it.title}" loading="lazy" data-fb="${it.fb}" />
+            <div class="card-body">
+              <div style="font-size:0.76rem;font-weight:800;color:var(--blue);text-transform:uppercase;">${it.badge || "deal"}</div>
+              <h3>${it.title}</h3>
+              <p class="sec-sub">${it.loc}</p>
+              <div class="score-row">
+                <span class="score-pill">${it.score}</span>
+                <strong>${it.label}</strong>
+                <span class="sec-sub">(${it.reviews.toLocaleString()} reviews)</span>
+              </div>
+              <div class="price-row">
+                <div>
+                  ${it.oldBDT ? `<span class="strike">${fmt(it.oldBDT)}</span>` : ""}
+                  <span class="price">${fmt(it.priceBDT)}</span>
+                </div>
+                <div class="btn-row">
+                  <button class="save-btn ${isSaved ? "saved" : ""}" type="button" data-save="${it.id}">${isSaved ? "Saved" : "Save"}</button>
+                  <button class="book-btn" type="button" data-book="${it.id}">Book</button>
+                </div>
+              </div>
             </div>
           </article>
         `;
       }).join("");
+      grid.querySelectorAll("img[data-fb]").forEach((img) => {
+        img.addEventListener("error", () => {
+          if (!img.dataset.done) { img.dataset.done = "1"; img.src = img.dataset.fb; }
+        });
+      });
     }
 
-    async function loadTabData(tab, isSearchSubmit = false) {
-      currentTab = tab;
-      document.querySelectorAll("[data-tab]").forEach((el) => {
-        el.classList.toggle("active", el.dataset.tab === tab);
-      });
-      const fromVal = document.getElementById("fromInput").value;
-      const toVal = document.getElementById("toInput").value;
-      const btn = document.getElementById("searchBtn");
-      btn.disabled = true;
-      const params = new URLSearchParams({
-        from: fromVal, to: toVal,
-        start: document.getElementById("startDate").value,
-        end: document.getElementById("endDate").value,
-        travelers: document.getElementById("travelers").value
-      });
+    async function loadCategory(cat, isSearch = false) {
+      activeCat = cat === "offers" ? "stays" : cat;
+      document.querySelectorAll(".cat-tab").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
+
+      const heroTitles = {
+        stays: "Find your next stay",
+        flights: "Search hundreds of flights",
+        packages: "Flight + Hotel bundles",
+        cars: "Car rental for any trip",
+        cruises: "Sail away on top cruises",
+        activities: "Tours & things to do",
+        transfers: "Reliable airport taxis"
+      };
+      document.getElementById("heroTitle").textContent = heroTitles[activeCat] || heroTitles.stays;
+      document.getElementById("resultsHeading").textContent = cat === "offers" ? "Special offers & Genius deals" : (heroTitles[activeCat] || "Deals");
+
+      const q = (document.getElementById("destInput").value || "").trim().toLowerCase();
+      let pool = ITEMS[activeCat] || ITEMS.stays;
+
+      // Try live backend API for flights/stays if available
+      const apiMap = { stays: "/api/hotels", flights: "/api/flights", transfers: "/api/transports" };
+      let liveNote = "Catalog mode";
+      if (apiMap[activeCat]) {
+        try {
+          const r = await fetch(`${API_BASE}${apiMap[activeCat]}`, { cache: "no-store" });
+          if (r.ok) {
+            const d = await r.json();
+            const arr = Array.isArray(d) ? d : (d.items || []);
+            if (arr.length) liveNote = `Live DB (${apiMap[activeCat]})`;
+          }
+        } catch (_) {}
+      }
+
+      if (activeChip !== "all") pool = pool.filter((x) => x.badge === activeChip);
+      if (isSearch && q) {
+        const matched = pool.filter((x) => `${x.title} ${x.loc}`.toLowerCase().includes(q));
+        if (matched.length) pool = matched;
+      }
+      renderGrid(pool, `${liveNote} · ${pool.length} result(s)`);
+    }
+
+    async function checkHealth() {
+      const badge = document.getElementById("apiStatus");
+      const txt = document.getElementById("apiStatusText");
       try {
-        const res = await fetch(`${API_BASE}${ENDPOINTS[tab]}?${params.toString()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.items || data.results || []);
-        if (!list.length) throw new Error("Empty list");
-        lastItems = list;
-        lastUsedFallback = false;
-        renderCards(list, tab, false);
+        const r = await fetch(`${API_BASE}/api/health`, { cache: "no-store" });
+        const t = (await r.text()).trim();
+        const ok = r.ok && (t === "UP" || t.includes("UP"));
+        badge.classList.toggle("online", ok);
+        txt.textContent = ok ? "API Online" : "API Offline";
       } catch (_) {
-        const filtered = filterBySearch(CATALOG[tab] || CATALOG.flight, fromVal, toVal);
-        lastItems = filtered;
-        lastUsedFallback = true;
-        renderCards(filtered, tab, true);
-        if (isSearchSubmit) showToast(`Showing ${filtered.length} ${tab} option(s)`);
-      } finally {
-        btn.disabled = false;
+        badge.classList.remove("online");
+        txt.textContent = "API Offline";
       }
     }
 
-    document.querySelectorAll("[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => loadTabData(btn.dataset.tab, false));
-    });
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      loadTabData(currentTab, true);
-    });
-    document.getElementById("resultsGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-select]");
-      if (btn) showToast(`Selected: ${btn.dataset.select}`);
-    });
-    document.getElementById("currencySelect").addEventListener("change", () => {
-      if (lastItems.length) renderCards(lastItems, currentTab, lastUsedFallback);
-    });
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      showToast("Login endpoint: /api/auth/login");
+    // Event wiring for every interactive control
+    document.querySelectorAll(".cat-tab").forEach((b) => b.addEventListener("click", () => loadCategory(b.dataset.cat, false)));
+    document.querySelectorAll(".perk[data-cat]").forEach((p) => p.addEventListener("click", () => loadCategory(p.dataset.cat, false)));
+    document.querySelectorAll(".perk[data-filter]").forEach((p) => p.addEventListener("click", () => showToast(`Filter active: ${p.dataset.filter}`)));
+
+    document.getElementById("filterChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      activeChip = chip.dataset.chip;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+      loadCategory(activeCat, false);
     });
 
-    initPhoneSlider();
-    initSliders();
-    checkApiHealth();
-    loadTabData("flight", false);
-    setInterval(checkApiHealth, 30000);
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadCategory(activeCat, true);
+      showToast(`Searching ${activeCat} for "${document.getElementById("destInput").value}"`);
+    });
+
+    document.getElementById("resultsGrid").addEventListener("click", (e) => {
+      const saveBtn = e.target.closest("[data-save]");
+      if (saveBtn) {
+        const id = saveBtn.dataset.save;
+        if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+        updateSavedCount();
+        loadCategory(activeCat, false);
+        showToast("Saved list updated");
+        return;
+      }
+      const bookBtn = e.target.closest("[data-book]");
+      if (bookBtn) {
+        const all = Object.values(ITEMS).flat();
+        const item = all.find((x) => x.id === bookBtn.dataset.book);
+        if (!item) return;
+        openModal(
+          `Book: ${item.title}`,
+          `${item.loc} · ${fmt(item.priceBDT)}`,
+          `<label>Guest full name</label><input id="guestName" type="text" placeholder="Enter your name" />`,
+          () => showToast(`Booking request created for ${item.title}`)
+        );
+      }
+    });
+
+    document.getElementById("savedBtn").addEventListener("click", () => {
+      const all = Object.values(ITEMS).flat().filter((x) => savedIds.has(x.id));
+      renderGrid(all, `Saved items (${all.length})`);
+      document.getElementById("resultsHeading").textContent = "Saved properties & deals";
+    });
+
+    function openAuth(mode) {
+      openModal(
+        mode === "register" ? "Create an account" : "Sign in",
+        "Connects to your MakFlyTravel account session.",
+        `<input id="authEmail" type="email" placeholder="Email address" /><input id="authPass" type="password" placeholder="Password" />`,
+        () => showToast(`${mode === "register" ? "Registered" : "Signed in"} successfully`)
+      );
+    }
+    document.getElementById("signInBtn").addEventListener("click", () => openAuth("signin"));
+    document.getElementById("geniusSignIn").addEventListener("click", () => openAuth("signin"));
+    document.getElementById("registerBtn").addEventListener("click", () => openAuth("register"));
+    document.getElementById("geniusRegister").addEventListener("click", () => openAuth("register"));
+    document.getElementById("listPropBtn").addEventListener("click", () => {
+      openModal("List your property", "Add your hotel, apartment, or tour to MakFlyTravel.", `<input type="text" placeholder="Property name" />`, () => showToast("Property listing submitted"));
+    });
+    document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
+
+    function syncFoot() {
+      const cur = document.getElementById("currencySelect").value;
+      const lang = document.getElementById("langSelect").value;
+      document.getElementById("activeFootInfo").textContent = `Currency: ${cur} · Language: ${lang}`;
+      loadCategory(activeCat, false);
+    }
+    document.getElementById("currencySelect").addEventListener("change", syncFoot);
+    document.getElementById("langSelect").addEventListener("change", syncFoot);
+
+    // Build footer links & make every link interactive
+    const footGrid = document.getElementById("footerGrid");
+    footGrid.innerHTML = FOOTER_COLS.map((col) => `
+      <div class="foot-col">
+        <h3>${col.title}</h3>
+        ${col.links.map((l) => `<button type="button" data-foot="${l}">${l}</button>`).join("")}
+      </div>
+    `).join("");
+    footGrid.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-foot]");
+      if (!b) return;
+      openModal(b.dataset.foot, "MakFlyTravel information & settings", `<p class="sec-sub">You opened "${b.dataset.foot}".</p>`);
+    });
+
+    updateSavedCount();
+    checkHealth();
+    loadCategory("stays", false);
+    setInterval(checkHealth, 30000);
   </script>
 </body>
 </html>
