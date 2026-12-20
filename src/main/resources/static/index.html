@@ -413,7 +413,6 @@
       <nav class="desk-nav" aria-label="Primary">
         <button class="active" type="button" data-cat="flights">Flights</button>
         <button type="button" data-cat="packages">Packages</button>
-        <button type="button" data-cat="umrah">Umrah</button>
         <button type="button" data-cat="cars">Cars</button>
         <button type="button" data-cat="tours">Tours</button>
         <button type="button" data-cat="stays">Stays</button>
@@ -442,7 +441,7 @@
   <section class="desk-hero" id="top">
     <div class="hero-banner">
       <span class="pin-tag pin-1" data-quick="Bangkok">📍 Dhaka → Bangkok</span>
-      <span class="pin-tag pin-2" data-quick="Makkah">📍 Makkah &amp; Madinah</span>
+      <span class="pin-tag pin-2" data-quick="Bali">📍 Bali, Indonesia</span>
       <span class="pin-tag pin-3" data-quick="Dubai">📍 Dubai, UAE</span>
       <h1>Where will you<br /><em>fly next?</em></h1>
       <p>Unique sliding galleries for Flights, Packages, Umrah, Cars, Tours &amp; Stays.</p>
@@ -486,7 +485,7 @@
     <form class="search-bar" id="searchForm">
       <div class="s-field">
         <label for="destInput">Destination / Route / Package</label>
-        <input id="destInput" type="text" placeholder="DAC-BKK, Umrah, Dubai, Sedan, Cox's Bazar..." />
+        <input id="destInput" type="text" placeholder="DAC-BKK, Dubai, Bali, Cox's Bazar..." />
       </div>
       <div class="s-field">
         <label for="dateInput">Dates</label>
@@ -538,8 +537,8 @@
     <div class="quick-icons">
       <button class="q-icon-btn active" type="button" data-cat="flights"><span class="q-box">✈</span><span>Flights</span></button>
       <button class="q-icon-btn" type="button" data-cat="packages"><span class="q-box">🧳</span><span>Packages</span></button>
-      <button class="q-icon-btn" type="button" data-cat="umrah"><span class="q-box">🕋</span><span>Umrah</span></button>
       <button class="q-icon-btn" type="button" data-cat="cars"><span class="q-box">🚗</span><span>Cars</span></button>
+      <button class="q-icon-btn" type="button" data-cat="stays"><span class="q-box">🏨</span><span>Stays</span></button>
     </div>
   </div>
 
@@ -1134,7 +1133,7 @@
         document.querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.vibe === "all"));
         const labels = {
           flights: "Featured Flights",
-          packages: "Flight + Hotel Packages",
+          packages: "Flight, Hotel & Umrah Packages",
           umrah: "Umrah Packages",
           cars: "Cars & Coaches",
           tours: "Guided Tours",
