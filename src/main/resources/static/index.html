@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MakFlyTravel | Stays, Flights, Car Rentals, Cruises, Activities &amp; Transfers</title>
+  <title>MakFlyTravel | Luxury Stays, Flights, Car Rentals &amp; Curated Experiences</title>
   <style>
     :root {
-      --navy: #003580;
-      --navy-dark: #00224f;
-      --blue: #006ce4;
-      --blue-hover: #0057b8;
-      --gold: #febb02;
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --text: #1a1a1a;
-      --muted: #595959;
-      --border: #d9e0e8;
+      /* Qatar Airways Luxury Palette */
+      --burgundy: #5c0632;
+      --burgundy-dark: #3f0321;
+      --burgundy-soft: #7a1447;
+      --gold: #aa8a5b;
+      --gold-light: #f6efe4;
+      --gold-border: #d8c3a0;
+
+      /* Clean Airbnb-inspired Surfaces */
+      --canvas: #ffffff;
+      --bg: #f8f7f5;
+      --text: #1c1917;
+      --muted: #6b6560;
+      --border: #e7e2dc;
       --ok-bg: #e7f8ef;
       --ok-text: #0f7642;
       --err-bg: #fdecec;
       --err-text: #b42318;
-      --radius: 12px;
-      --shadow: 0 10px 28px rgba(0, 34, 79, 0.12);
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(92, 6, 50, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,18 +36,19 @@
       line-height: 1.5;
     }
 
-    /* Booking.com Top Header */
+    /* Premium Header (Qatar Airways Burgundy) */
     .top-bar {
-      background: var(--navy);
+      background: var(--burgundy);
       color: #fff;
       position: sticky;
       top: 0;
       z-index: 60;
+      border-bottom: 1px solid rgba(170, 138, 91, 0.35);
     }
     .top-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 20px 6px;
+      padding: 12px 20px 8px;
     }
     .top-row {
       display: flex;
@@ -55,10 +60,14 @@
     .logo {
       color: #fff;
       text-decoration: none;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
+    .logo span.accent { color: var(--gold); }
     .top-actions {
       display: flex;
       align-items: center;
@@ -70,73 +79,88 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 999px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
-    .hdr-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--gold); }
     .hdr-btn.solid {
-      background: #fff;
-      color: var(--blue);
-      border-color: #fff;
+      background: var(--gold);
+      color: #1c1208;
+      border-color: var(--gold);
       font-weight: 700;
     }
+    .hdr-btn.solid:hover { background: #c2a271; }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: var(--err-bg);
       color: var(--err-text);
     }
     .status-badge.online { background: var(--ok-bg); color: var(--ok-text); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-    /* Category Nav Tabs */
+    /* Booking.com Category Tabs */
     .cat-nav {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 10px 0 4px;
+      padding: 12px 0 4px;
       scrollbar-width: thin;
     }
     .cat-tab {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
       background: transparent;
-      color: #fff;
+      color: rgba(255, 255, 255, 0.9);
       border: 1px solid transparent;
-      padding: 9px 15px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
     .cat-tab:hover { background: rgba(255, 255, 255, 0.12); }
     .cat-tab.active {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #fff;
-    }
-
-    /* Hero + Search Box */
-    .hero {
-      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      background: rgba(170, 138, 91, 0.22);
+      border-color: var(--gold);
       color: #fff;
-      padding: 36px 20px 76px;
     }
-    .hero-inner { max-width: 1220px; margin: 0 auto; }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; }
-    .hero p { margin-top: 6px; font-size: 1.08rem; opacity: 0.94; }
 
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(120deg, rgba(63, 3, 33, 0.92) 0%, rgba(92, 6, 50, 0.8) 55%, rgba(28, 25, 23, 0.65) 100%),
+        url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: #fff;
+      padding: 46px 20px 88px;
+    }
+    .hero-inner { max-width: 1240px; margin: 0 auto; }
+    .hero-kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; letter-spacing: -0.5px; }
+    .hero p { margin-top: 8px; font-size: 1.06rem; opacity: 0.92; max-width: 640px; }
+
+    /* Booking.com Search Bar with Qatar Gold Accent */
     .search-wrap {
-      max-width: 1220px;
-      margin: -48px auto 26px;
+      max-width: 1240px;
+      margin: -50px auto 30px;
       padding: 0 20px;
       position: relative;
       z-index: 10;
@@ -144,182 +168,237 @@
     .search-box {
       background: var(--gold);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 14px;
       box-shadow: var(--shadow);
     }
     .search-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1.1fr 1.1fr auto;
+      grid-template-columns: 1.4fr 1.15fr 1.15fr auto;
       gap: 4px;
       background: var(--gold);
     }
     .search-cell {
-      background: #fff;
-      border-radius: 7px;
-      padding: 8px 12px;
+      background: var(--canvas);
+      border-radius: 10px;
+      padding: 10px 14px;
     }
     .search-cell label {
       display: block;
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--burgundy);
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     .search-cell input, .search-cell select {
       width: 100%;
       border: none;
       outline: none;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text);
       background: transparent;
-      padding-top: 2px;
+      padding-top: 3px;
     }
     .search-go {
-      background: var(--blue);
+      background: var(--burgundy);
       color: #fff;
       border: none;
-      border-radius: 7px;
-      padding: 0 26px;
-      font-size: 1.05rem;
-      font-weight: 800;
+      border-radius: 10px;
+      padding: 0 28px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      min-height: 56px;
+      min-height: 58px;
+      transition: background 0.2s ease;
     }
-    .search-go:hover { background: var(--blue-hover); }
+    .search-go:hover { background: var(--burgundy-dark); }
     .search-meta {
-      margin-top: 10px;
+      margin-top: 12px;
       display: flex;
       gap: 18px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
+      align-items: center;
     }
-    .search-meta label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .search-meta label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
 
-    .container { max-width: 1220px; margin: 0 auto 38px; padding: 0 20px; }
+    .container { max-width: 1240px; margin: 0 auto 42px; padding: 0 20px; }
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .sec-head h2 { font-size: 1.4rem; font-weight: 800; }
-    .sec-sub { color: var(--muted); font-size: 0.94rem; }
+    .sec-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--text); }
+    .sec-sub { color: var(--muted); font-size: 0.92rem; }
 
-    .perks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .perk {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      cursor: pointer;
-    }
-    .perk:hover { border-color: var(--blue); }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-    .card img { width: 100%; height: 185px; object-fit: cover; display: block; }
-    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .score-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
-    .score-pill {
-      background: var(--navy);
-      color: #fff;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 6px 6px 6px 0;
-    }
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid #eef2f6;
-    }
-    .strike { color: var(--muted); text-decoration: line-through; font-size: 0.85rem; margin-right: 6px; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
-    .btn-row { display: flex; gap: 6px; }
-    .save-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .save-btn.saved { border-color: #d90429; color: #d90429; background: #fff5f6; }
-    .book-btn {
-      border: none;
-      background: var(--blue);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 7px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .book-btn:hover { background: var(--blue-hover); }
-
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
       border: 1px solid var(--border);
-      background: #fff;
-      padding: 7px 13px;
+      background: var(--canvas);
+      padding: 7px 14px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
+      color: var(--text);
     }
-    .chip.active { background: #e8f2ff; color: var(--blue); border-color: var(--blue); }
+    .chip.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
 
-    .genius-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--blue);
+    /* Airbnb-style Photo-First Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-media {
+      position: relative;
       border-radius: var(--radius);
-      padding: 24px;
+      overflow: hidden;
+      aspect-ratio: 1 / 0.92;
+      background: #e9e4de;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .guest-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(28, 25, 23, 0.48);
+      color: #fff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .heart-btn.saved {
+      background: var(--burgundy);
+      color: var(--gold);
+    }
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 2px;
+    }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .card-rating { font-size: 0.88rem; font-weight: 700; color: var(--burgundy); white-space: nowrap; }
+    .card-loc { font-size: 0.88rem; color: var(--muted); }
+    .card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      margin-top: 6px;
+    }
+    .strike { color: var(--muted); text-decoration: line-through; font-size: 0.84rem; margin-right: 5px; }
+    .price { font-size: 1.06rem; font-weight: 800; color: var(--text); }
+    .book-btn {
+      background: var(--burgundy);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .book-btn:hover { background: var(--burgundy-soft); }
+
+    /* Premium Loyalty Banner */
+    .privilege-box {
+      background: linear-gradient(125deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--gold);
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .privilege-box h2 { color: #fff; }
+    .privilege-box p { color: rgba(255, 255, 255, 0.85); }
+    .gold-btn {
+      background: var(--gold);
+      color: #1c1208;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .outline-light {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* Footer */
     footer {
-      background: #fff;
+      background: var(--canvas);
       border-top: 1px solid var(--border);
       padding: 36px 20px 24px;
       color: var(--muted);
       font-size: 0.9rem;
     }
     .foot-grid {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 20px;
     }
-    .foot-col h3 { color: var(--text); font-size: 0.98rem; margin-bottom: 8px; }
+    .foot-col h3 { color: var(--burgundy); font-size: 0.95rem; margin-bottom: 8px; }
     .foot-col button {
       display: block;
       background: none;
@@ -328,11 +407,11 @@
       padding: 3px 0;
       text-align: left;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
-    .foot-col button:hover { color: var(--blue); text-decoration: underline; }
+    .foot-col button:hover { color: var(--burgundy); text-decoration: underline; }
     .foot-bottom {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding-top: 16px;
       border-top: 1px solid var(--border);
@@ -342,12 +421,12 @@
       gap: 10px;
     }
 
-    /* Modal */
+    /* Modal & Toast */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(28, 12, 20, 0.62);
       z-index: 120;
       align-items: center;
       justify-content: center;
@@ -357,9 +436,10 @@
     .modal {
       background: #fff;
       border-radius: var(--radius);
-      max-width: 480px;
+      max-width: 460px;
       width: 100%;
-      padding: 22px;
+      padding: 24px;
+      border-top: 4px solid var(--burgundy);
       box-shadow: var(--shadow);
     }
     .modal input {
@@ -369,15 +449,15 @@
       border-radius: 8px;
       margin-top: 8px;
     }
-
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: var(--navy-dark);
+      background: var(--burgundy-dark);
       color: #fff;
+      border: 1px solid var(--gold);
       padding: 12px 16px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-weight: 600;
       z-index: 150;
       opacity: 0;
@@ -396,20 +476,15 @@
   <header class="top-bar">
     <div class="top-inner">
       <div class="top-row">
-        <a class="logo" href="#top" id="logoLink">MakFlyTravel</a>
+        <a class="logo" href="#top" id="logoLink">MakFly<span class="accent">Travel</span></a>
         <div class="top-actions">
           <span id="apiStatus" class="status-badge"><span class="dot"></span><span id="apiStatusText">API Offline</span></span>
-          <select id="currencySelect" class="hdr-btn" style="color:#111;background:#fff;" aria-label="Currency">
+          <select id="currencySelect" class="hdr-btn" style="color:#1c1917;background:#fff;" aria-label="Currency">
             <option value="BDT">BDT ৳</option>
             <option value="USD">USD $</option>
           </select>
-          <select id="langSelect" class="hdr-btn" style="color:#111;background:#fff;" aria-label="Language">
-            <option value="EN">English (US)</option>
-            <option value="BN">বাংলা</option>
-          </select>
           <button id="savedBtn" class="hdr-btn" type="button">Saved (<span id="savedCount">0</span>)</button>
-          <button id="listPropBtn" class="hdr-btn" type="button">List your property</button>
-          <button id="registerBtn" class="hdr-btn solid" type="button">Register</button>
+          <button id="registerBtn" class="hdr-btn" type="button">Register</button>
           <button id="signInBtn" class="hdr-btn solid" type="button">Sign in</button>
         </div>
       </div>
@@ -427,8 +502,9 @@
 
   <section class="hero" id="top">
     <div class="hero-inner">
-      <h1 id="heroTitle">Find your next stay</h1>
-      <p id="heroSub">Search deals on hotels, homes, flights, car rentals, cruises, and much more...</p>
+      <span class="hero-kicker">Signature Luxury Collection</span>
+      <h1 id="heroTitle">Elevated stays &amp; global journeys</h1>
+      <p id="heroSub">Curated photography, seamless Booking-style search, and a refined burgundy-and-gold experience.</p>
     </div>
   </section>
 
@@ -437,25 +513,25 @@
       <div class="search-grid">
         <div class="search-cell">
           <label id="destLabel" for="destInput">Destination / Origin</label>
-          <input id="destInput" type="text" value="Cox's Bazar" placeholder="Where are you going?" />
+          <input id="destInput" type="text" value="" placeholder="Search Doha, Maldives, Cox's Bazar, Tokyo..." />
         </div>
         <div class="search-cell">
           <label for="dateRange">Check-in — Check-out</label>
-          <input id="dateRange" type="text" value="2026-12-25 to 2026-12-27" />
+          <input id="dateRange" type="text" value="2026-12-25 to 2026-12-28" />
         </div>
         <div class="search-cell">
-          <label for="occupancySelect">Occupancy &amp; Travellers</label>
+          <label for="occupancySelect">Occupancy &amp; Cabin</label>
           <select id="occupancySelect">
-            <option value="2">2 adults · 0 children · 1 room</option>
-            <option value="1">1 adult · 0 children · 1 room</option>
-            <option value="4">4 adults · 1 child · 2 rooms</option>
+            <option value="2">2 adults · 1 room</option>
+            <option value="1">1 adult · Business / Suite</option>
+            <option value="4">4 adults · 2 rooms</option>
           </select>
         </div>
         <button id="searchBtn" class="search-go" type="submit">Search</button>
       </div>
     </form>
     <div class="search-meta">
-      <label><input id="workCheck" type="checkbox" /> I'm traveling for work</label>
+      <label><input id="workCheck" type="checkbox" /> Traveling for business</label>
       <label><input id="freeCancelCheck" type="checkbox" /> Free cancellation</label>
       <span id="resultsNotice">Loading...</span>
     </div>
@@ -463,39 +539,30 @@
 
   <main>
     <section class="container">
-      <div class="perks-grid">
-        <div class="perk" data-filter="pay-later"><strong>Book now, pay at the property</strong><p class="sec-sub">FREE cancellation on most rooms</p></div>
-        <div class="perk" data-filter="worldwide"><strong>2+ million properties worldwide</strong><p class="sec-sub">Hotels, guest houses, apartments &amp; more</p></div>
-        <div class="perk" data-filter="support"><strong>Trusted 24/7 customer service</strong><p class="sec-sub">We're always here to help</p></div>
-        <div class="perk" data-cat="offers"><strong>Offers &amp; Genius deals</strong><p class="sec-sub">Save 10% or more at participating stays</p></div>
-      </div>
-    </section>
-
-    <section class="container">
       <div class="sec-head">
         <div>
-          <h2 id="resultsHeading">Deals for the weekend</h2>
-          <p class="sec-sub" id="resultsSub">Savings on stays &amp; travel options</p>
+          <h2 id="resultsHeading">Handpicked luxury stays</h2>
+          <p class="sec-sub">Airbnb-style visual cards with saved favorites &amp; instant booking</p>
         </div>
         <div class="chips" id="filterChips">
           <button class="chip active" type="button" data-chip="all">All</button>
-          <button class="chip" type="button" data-chip="genius">Genius Deal</button>
-          <button class="chip" type="button" data-chip="late">Late Escape Deal</button>
-          <button class="chip" type="button" data-chip="mobile">Mobile-only price</button>
+          <button class="chip" type="button" data-chip="Guest favorite">Guest favorite</button>
+          <button class="chip" type="button" data-chip="Privilege Deal">Privilege Deal</button>
+          <button class="chip" type="button" data-chip="Late Escape">Late Escape</button>
         </div>
       </div>
       <div id="resultsGrid" class="cards-grid"></div>
     </section>
 
     <section class="container">
-      <div class="genius-box">
+      <div class="privilege-box">
         <div>
-          <h2>Travel more, spend less</h2>
-          <p class="sec-sub">Sign in to unlock Genius rewards and member-only discounts.</p>
+          <h2>Join MakFly Privilege Club</h2>
+          <p>Unlock member-only fares, complimentary upgrades, and flexible cancellations worldwide.</p>
         </div>
-        <div class="btn-row">
-          <button id="geniusSignIn" class="book-btn" type="button">Sign in</button>
-          <button id="geniusRegister" class="save-btn" type="button">Register</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="privSignIn" class="gold-btn" type="button">Sign in</button>
+          <button id="privRegister" class="outline-light" type="button">Create Account</button>
         </div>
       </div>
     </section>
@@ -504,8 +571,8 @@
   <footer>
     <div class="foot-grid" id="footerGrid"></div>
     <div class="foot-bottom">
-      <span>© 2026 MakFlyTravel • Spring Boot 3 &amp; TiDB Cloud</span>
-      <span id="activeFootInfo">Currency: BDT · Language: EN</span>
+      <span>© 2026 MakFlyTravel · Spring Boot 3 &amp; TiDB Cloud</span>
+      <span id="activeFootInfo">Currency: BDT</span>
     </div>
   </footer>
 
@@ -514,8 +581,8 @@
       <h3 id="modalTitle">Sign in</h3>
       <p id="modalDesc" class="sec-sub" style="margin-top:4px;"></p>
       <div id="modalBody" style="margin-top:10px;"></div>
-      <div class="btn-row" style="margin-top:16px;justify-content:flex-end;">
-        <button id="modalClose" class="save-btn" type="button">Close</button>
+      <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end;">
+        <button id="modalClose" class="chip" type="button">Close</button>
         <button id="modalConfirm" class="book-btn" type="button">Continue</button>
       </div>
     </div>
@@ -530,44 +597,45 @@
     let savedIds = new Set(JSON.parse(localStorage.getItem("mft_saved") || "[]"));
 
     function imgFallback(c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="720" fill="url(#g)"/></svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     const ITEMS = {
       stays: [
-        { id: "ST-1", title: "Sea Pearl Beach Resort & Spa", loc: "Cox's Bazar, Bangladesh", score: "9.0", label: "Wonderful", reviews: 431, oldBDT: 18500, priceBDT: 14200, badge: "genius", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#003580", "#006ce4") },
-        { id: "ST-2", title: "Grand Sultan Tea Resort", loc: "Srimangal, Bangladesh", score: "8.8", label: "Excellent", reviews: 512, oldBDT: 21000, priceBDT: 16900, badge: "late", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0f766e", "#14b8a6") },
-        { id: "ST-3", title: "APA Hotel Asakusa Kuramae", loc: "Tokyo, Japan", score: "8.7", label: "Excellent", reviews: 6534, oldBDT: 28800, priceBDT: 25900, badge: "mobile", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#1e293b", "#475569") },
-        { id: "ST-4", title: "Marina Bay Waterfront Suites", loc: "Singapore", score: "9.1", label: "Wonderful", reviews: 2190, oldBDT: 36000, priceBDT: 31200, badge: "genius", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0369a1", "#38bdf8") }
+        { id: "ST-1", title: "Al Maha Desert Pavilion", loc: "Doha, Qatar · Private pool", rating: "4.96", badge: "Guest favorite", oldBDT: 48000, priceBDT: 39500, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") },
+        { id: "ST-2", title: "Overwater Lagoon Villa", loc: "Baa Atoll, Maldives", rating: "4.98", badge: "Privilege Deal", oldBDT: 64000, priceBDT: 54000, img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#7a1447") },
+        { id: "ST-3", title: "Sea Pearl Oceanfront Suite", loc: "Cox's Bazar, Bangladesh", rating: "4.89", badge: "Guest favorite", oldBDT: 19500, priceBDT: 15200, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#3f0321") },
+        { id: "ST-4", title: "Grand Sultan Forest Villa", loc: "Srimangal, Sylhet", rating: "4.92", badge: "Late Escape", oldBDT: 22000, priceBDT: 17400, img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#aa8a5b", "#5c0632") },
+        { id: "ST-5", title: "Skyline Penthouse Residence", loc: "Singapore", rating: "4.91", badge: "Privilege Deal", oldBDT: 39000, priceBDT: 33200, img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#1c1917") },
+        { id: "ST-6", title: "Boutique Ryokan Retreat", loc: "Tokyo, Japan", rating: "4.94", badge: "Guest favorite", oldBDT: 34000, priceBDT: 28900, img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#aa8a5b") }
       ],
       flights: [
-        { id: "FL-1", title: "DAC → CXB Non-stop", loc: "Biman Bangladesh · 1h 05m", score: "8.6", label: "Fastest", reviews: 820, oldBDT: 7900, priceBDT: 6800, badge: "mobile", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#003580", "#38bdf8") },
-        { id: "FL-2", title: "DAC → BKK Round Trip", loc: "US-Bangla · Cabin bag included", score: "8.9", label: "Great value", reviews: 1140, oldBDT: 34000, priceBDT: 29500, badge: "genius", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#7c2d12", "#f97316") }
+        { id: "FL-1", title: "DAC → DOH (Business Class)", loc: "Dhaka to Doha · Non-stop", rating: "4.95", badge: "Privilege Deal", oldBDT: 145000, priceBDT: 122000, img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") },
+        { id: "FL-2", title: "DAC → CXB (Direct Morning)", loc: "Dhaka to Cox's Bazar · 1h 05m", rating: "4.82", badge: "Guest favorite", oldBDT: 7900, priceBDT: 6800, img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#7a1447") }
       ],
       packages: [
-        { id: "PK-1", title: "Cox's Bazar Flight + 3N Resort", loc: "Includes airport transfer", score: "9.0", label: "Bundle deal", reviews: 310, oldBDT: 39000, priceBDT: 32500, badge: "late", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0284c7", "#22d3ee") }
+        { id: "PK-1", title: "Doha Stopover + 3N Resort", loc: "Flight + 5-star stay + lounge", rating: "4.97", badge: "Privilege Deal", oldBDT: 88000, priceBDT: 74500, img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") }
       ],
       cars: [
-        { id: "CR-1", title: "Toyota Corolla Sedan (Self-drive)", loc: "Dhaka Airport Pickup", score: "8.5", label: "Free cancel", reviews: 198, oldBDT: 5500, priceBDT: 4600, badge: "genius", img: "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#334155", "#64748b") }
+        { id: "CR-1", title: "Executive Chauffeur Sedan", loc: "Dhaka / Doha Airport Pickup", rating: "4.88", badge: "Guest favorite", oldBDT: 8500, priceBDT: 6900, img: "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#1c1917", "#5c0632") }
       ],
       cruises: [
-        { id: "CU-1", title: "Bay of Bengal Sunset Cruise", loc: "3 Days · Full board", score: "8.8", label: "Top rated", reviews: 245, oldBDT: 24000, priceBDT: 19800, badge: "late", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#0f766e", "#06b6d4") }
+        { id: "CU-1", title: "Sunset Private Yacht Charter", loc: "3 Days · Full board & dining", rating: "4.93", badge: "Late Escape", oldBDT: 42000, priceBDT: 34900, img: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#aa8a5b") }
       ],
       activities: [
-        { id: "AC-1", title: "Sajek Valley Guided Day Tour", loc: "Khagrachhari · Meals included", score: "9.2", label: "Superb", reviews: 612, oldBDT: 6200, priceBDT: 4950, badge: "mobile", img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#15803d", "#4ade80") }
+        { id: "AC-1", title: "Sajek Valley Private Retreat", loc: "Guided tour · Meals included", rating: "4.91", badge: "Guest favorite", oldBDT: 7200, priceBDT: 5800, img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") }
       ],
       transfers: [
-        { id: "TR-1", title: "Scania Coach: Rajshahi → Dhaka", loc: "Business AC · Seats D-2/D-3", score: "8.7", label: "On time", reviews: 405, oldBDT: 1700, priceBDT: 1400, badge: "genius", img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#1e3a8a", "#3b82f6") }
+        { id: "TR-1", title: "Scania Business Coach: Rajshahi → Dhaka", loc: "AC Executive · Seats D-2 / D-3", rating: "4.86", badge: "Privilege Deal", oldBDT: 1700, priceBDT: 1400, img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#3f0321") }
       ]
     };
 
     const FOOTER_COLS = [
-      { title: "Support", links: ["Manage your trips", "Contact Customer Service", "Safety Resource Center", "FAQs"] },
-      { title: "Discover", links: ["Genius loyalty program", "Seasonal & holiday deals", "Travel articles", "Car rental", "Flight finder"] },
-      { title: "Terms and settings", links: ["Privacy Notice", "Terms of Service", "Accessibility Statement", "Manage cookie settings"] },
-      { title: "Partners", links: ["Extranet login", "Partner help", "List your property", "Become an affiliate"] },
-      { title: "About", links: ["About MakFlyTravel", "How We Work", "Sustainability", "Careers"] }
+      { title: "Explore", links: ["Stays", "Flights", "Flight + Hotel", "Car rental", "Cruises"] },
+      { title: "Privilege Club", links: ["Member benefits", "Lounge access", "Upgrade offers", "Partner hotels"] },
+      { title: "Support", links: ["Manage trips", "24/7 Concierge", "Cancellation policy", "FAQs"] },
+      { title: "Company", links: ["About MakFlyTravel", "Terms & Conditions", "Privacy Notice", "Careers"] }
     ];
 
     function showToast(msg) {
@@ -595,43 +663,40 @@
       document.getElementById("modalBody").innerHTML = html;
       const backdrop = document.getElementById("modalBackdrop");
       backdrop.classList.add("open");
-      const confirmBtn = document.getElementById("modalConfirm");
-      confirmBtn.onclick = () => {
+      document.getElementById("modalConfirm").onclick = () => {
         if (onConfirm) onConfirm();
         backdrop.classList.remove("open");
       };
     }
 
-    function renderGrid(list, labelText) {
+    function renderGrid(list, noticeText) {
       const grid = document.getElementById("resultsGrid");
-      document.getElementById("resultsNotice").textContent = labelText || `${list.length} option(s) available`;
+      document.getElementById("resultsNotice").textContent = noticeText || `${list.length} option(s)`;
       if (!list.length) {
-        grid.innerHTML = `<div class="perk"><strong>No matching results</strong><p class="sec-sub">Try clearing the filter or searching another destination.</p></div>`;
+        grid.innerHTML = `<div style="padding:24px;background:#fff;border-radius:14px;border:1px solid var(--border);"><strong>No matching results</strong><p class="sec-sub">Try clearing the filter or searching another destination.</p></div>`;
         return;
       }
       grid.innerHTML = list.map((it) => {
         const isSaved = savedIds.has(it.id);
         return `
           <article class="card">
-            <img src="${it.img}" alt="${it.title}" loading="lazy" data-fb="${it.fb}" />
-            <div class="card-body">
-              <div style="font-size:0.76rem;font-weight:800;color:var(--blue);text-transform:uppercase;">${it.badge || "deal"}</div>
-              <h3>${it.title}</h3>
-              <p class="sec-sub">${it.loc}</p>
-              <div class="score-row">
-                <span class="score-pill">${it.score}</span>
-                <strong>${it.label}</strong>
-                <span class="sec-sub">(${it.reviews.toLocaleString()} reviews)</span>
+            <div class="card-media">
+              <img src="${it.img}" alt="${it.title}" loading="lazy" data-fb="${it.fb}" />
+              <span class="guest-badge">${it.badge}</span>
+              <button class="heart-btn ${isSaved ? "saved" : ""}" type="button" data-save="${it.id}" aria-label="Save">${isSaved ? "♥" : "♡"}</button>
+            </div>
+            <div class="card-info">
+              <div class="card-title-row">
+                <span class="card-title">${it.title}</span>
+                <span class="card-rating">★ ${it.rating}</span>
               </div>
-              <div class="price-row">
+              <span class="card-loc">${it.loc}</span>
+              <div class="card-bottom">
                 <div>
                   ${it.oldBDT ? `<span class="strike">${fmt(it.oldBDT)}</span>` : ""}
                   <span class="price">${fmt(it.priceBDT)}</span>
                 </div>
-                <div class="btn-row">
-                  <button class="save-btn ${isSaved ? "saved" : ""}" type="button" data-save="${it.id}">${isSaved ? "Saved" : "Save"}</button>
-                  <button class="book-btn" type="button" data-book="${it.id}">Book</button>
-                </div>
+                <button class="book-btn" type="button" data-book="${it.id}">Reserve</button>
               </div>
             </div>
           </article>
@@ -645,27 +710,25 @@
     }
 
     async function loadCategory(cat, isSearch = false) {
-      activeCat = cat === "offers" ? "stays" : cat;
+      activeCat = cat;
       document.querySelectorAll(".cat-tab").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
 
-      const heroTitles = {
-        stays: "Find your next stay",
-        flights: "Search hundreds of flights",
-        packages: "Flight + Hotel bundles",
-        cars: "Car rental for any trip",
-        cruises: "Sail away on top cruises",
-        activities: "Tours & things to do",
-        transfers: "Reliable airport taxis"
+      const titles = {
+        stays: "Handpicked luxury stays",
+        flights: "Signature flight deals",
+        packages: "Curated Flight + Hotel bundles",
+        cars: "Executive car rentals",
+        cruises: "Private yacht & cruise escapes",
+        activities: "Bespoke tours & experiences",
+        transfers: "Reliable coaches & airport transfers"
       };
-      document.getElementById("heroTitle").textContent = heroTitles[activeCat] || heroTitles.stays;
-      document.getElementById("resultsHeading").textContent = cat === "offers" ? "Special offers & Genius deals" : (heroTitles[activeCat] || "Deals");
+      document.getElementById("resultsHeading").textContent = titles[activeCat] || titles.stays;
 
       const q = (document.getElementById("destInput").value || "").trim().toLowerCase();
       let pool = ITEMS[activeCat] || ITEMS.stays;
 
-      // Try live backend API for flights/stays if available
       const apiMap = { stays: "/api/hotels", flights: "/api/flights", transfers: "/api/transports" };
-      let liveNote = "Catalog mode";
+      let liveNote = "Curated catalog";
       if (apiMap[activeCat]) {
         try {
           const r = await fetch(`${API_BASE}${apiMap[activeCat]}`, { cache: "no-store" });
@@ -700,10 +763,7 @@
       }
     }
 
-    // Event wiring for every interactive control
     document.querySelectorAll(".cat-tab").forEach((b) => b.addEventListener("click", () => loadCategory(b.dataset.cat, false)));
-    document.querySelectorAll(".perk[data-cat]").forEach((p) => p.addEventListener("click", () => loadCategory(p.dataset.cat, false)));
-    document.querySelectorAll(".perk[data-filter]").forEach((p) => p.addEventListener("click", () => showToast(`Filter active: ${p.dataset.filter}`)));
 
     document.getElementById("filterChips").addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
@@ -716,7 +776,7 @@
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
       loadCategory(activeCat, true);
-      showToast(`Searching ${activeCat} for "${document.getElementById("destInput").value}"`);
+      showToast(`Searching ${activeCat}...`);
     });
 
     document.getElementById("resultsGrid").addEventListener("click", (e) => {
@@ -726,56 +786,47 @@
         if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
         updateSavedCount();
         loadCategory(activeCat, false);
-        showToast("Saved list updated");
+        showToast(savedIds.has(id) ? "Added to Saved" : "Removed from Saved");
         return;
       }
       const bookBtn = e.target.closest("[data-book]");
       if (bookBtn) {
-        const all = Object.values(ITEMS).flat();
-        const item = all.find((x) => x.id === bookBtn.dataset.book);
+        const item = Object.values(ITEMS).flat().find((x) => x.id === bookBtn.dataset.book);
         if (!item) return;
         openModal(
-          `Book: ${item.title}`,
+          `Reserve: ${item.title}`,
           `${item.loc} · ${fmt(item.priceBDT)}`,
-          `<label>Guest full name</label><input id="guestName" type="text" placeholder="Enter your name" />`,
-          () => showToast(`Booking request created for ${item.title}`)
+          `<label style="font-size:0.85rem;font-weight:600;">Guest name</label><input type="text" placeholder="Full name" />`,
+          () => showToast(`Reservation request sent for ${item.title}`)
         );
       }
     });
 
     document.getElementById("savedBtn").addEventListener("click", () => {
       const all = Object.values(ITEMS).flat().filter((x) => savedIds.has(x.id));
-      renderGrid(all, `Saved items (${all.length})`);
-      document.getElementById("resultsHeading").textContent = "Saved properties & deals";
+      renderGrid(all, `Saved favorites (${all.length})`);
+      document.getElementById("resultsHeading").textContent = "Your saved favorites";
     });
 
     function openAuth(mode) {
       openModal(
-        mode === "register" ? "Create an account" : "Sign in",
-        "Connects to your MakFlyTravel account session.",
-        `<input id="authEmail" type="email" placeholder="Email address" /><input id="authPass" type="password" placeholder="Password" />`,
-        () => showToast(`${mode === "register" ? "Registered" : "Signed in"} successfully`)
+        mode === "register" ? "Join MakFly Privilege Club" : "Sign in",
+        "Access exclusive burgundy-tier fares and saved stays.",
+        `<input type="email" placeholder="Email address" /><input type="password" placeholder="Password" />`,
+        () => showToast(`${mode === "register" ? "Account created" : "Signed in"} successfully`)
       );
     }
     document.getElementById("signInBtn").addEventListener("click", () => openAuth("signin"));
-    document.getElementById("geniusSignIn").addEventListener("click", () => openAuth("signin"));
+    document.getElementById("privSignIn").addEventListener("click", () => openAuth("signin"));
     document.getElementById("registerBtn").addEventListener("click", () => openAuth("register"));
-    document.getElementById("geniusRegister").addEventListener("click", () => openAuth("register"));
-    document.getElementById("listPropBtn").addEventListener("click", () => {
-      openModal("List your property", "Add your hotel, apartment, or tour to MakFlyTravel.", `<input type="text" placeholder="Property name" />`, () => showToast("Property listing submitted"));
-    });
+    document.getElementById("privRegister").addEventListener("click", () => openAuth("register"));
     document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
 
-    function syncFoot() {
-      const cur = document.getElementById("currencySelect").value;
-      const lang = document.getElementById("langSelect").value;
-      document.getElementById("activeFootInfo").textContent = `Currency: ${cur} · Language: ${lang}`;
+    document.getElementById("currencySelect").addEventListener("change", () => {
+      document.getElementById("activeFootInfo").textContent = `Currency: ${document.getElementById("currencySelect").value}`;
       loadCategory(activeCat, false);
-    }
-    document.getElementById("currencySelect").addEventListener("change", syncFoot);
-    document.getElementById("langSelect").addEventListener("change", syncFoot);
+    });
 
-    // Build footer links & make every link interactive
     const footGrid = document.getElementById("footerGrid");
     footGrid.innerHTML = FOOTER_COLS.map((col) => `
       <div class="foot-col">
@@ -785,8 +836,7 @@
     `).join("");
     footGrid.addEventListener("click", (e) => {
       const b = e.target.closest("[data-foot]");
-      if (!b) return;
-      openModal(b.dataset.foot, "MakFlyTravel information & settings", `<p class="sec-sub">You opened "${b.dataset.foot}".</p>`);
+      if (b) openModal(b.dataset.foot, "MakFlyTravel Concierge", `<p class="sec-sub">You selected "${b.dataset.foot}".</p>`);
     });
 
     updateSavedCount();
