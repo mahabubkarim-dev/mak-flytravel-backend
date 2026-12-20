@@ -184,7 +184,7 @@
       cursor: pointer;
     }
 
-    /* Desktop Panoramic Hero */
+    /* Desktop Panoramic Hero with Family Picture */
     .desk-hero {
       position: relative;
       max-width: 1280px;
@@ -193,12 +193,12 @@
     }
     .hero-banner {
       position: relative;
-      min-height: 340px;
+      min-height: 350px;
       border-radius: 22px;
       overflow: hidden;
       background:
-        linear-gradient(95deg, rgba(44, 4, 24, 0.88) 0%, rgba(92, 6, 50, 0.55) 48%, rgba(20, 15, 20, 0.2) 100%),
-        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+        linear-gradient(95deg, rgba(44, 4, 24, 0.9) 0%, rgba(92, 6, 50, 0.62) 48%, rgba(20, 15, 20, 0.25) 100%),
+        url("https://images.unsplash.com/photo-1511895466321-4708ff177a03?auto=format&fit=crop&w=1600&q=80") center 28%/cover no-repeat;
       color: #fff;
       padding: 44px;
       display: flex;
@@ -216,7 +216,7 @@
       color: var(--gold);
       font-weight: 400;
     }
-    .hero-banner p { margin-top: 12px; max-width: 490px; opacity: 0.94; font-size: 1.02rem; }
+    .hero-banner p { margin-top: 12px; max-width: 500px; opacity: 0.95; font-size: 1.02rem; }
     .hero-trust {
       display: flex;
       gap: 18px;
@@ -258,7 +258,7 @@
     .mob-hero-side { max-width: 128px; text-align: right; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
     .collage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .collage-tile { position: relative; border-radius: 14px; overflow: hidden; height: 126px; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
-    .collage-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .collage-tile img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
     .collage-label { position: absolute; left: 8px; bottom: 8px; background: rgba(255, 255, 255, 0.94); color: var(--text); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .collage-label.dark { background: var(--burgundy); color: #fff; }
 
@@ -324,8 +324,38 @@
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
     .panel h3 { color: var(--burgundy); margin-bottom: 8px; }
-    .pay-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .pay-tag { background: var(--gold-soft); color: var(--burgundy-dark); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
+    .contact-phones { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+    .phone-link:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .pay-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .pay-btn {
+      background: var(--gold-soft);
+      color: var(--burgundy-dark);
+      border: 1.5px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pay-btn:hover, .pay-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
     .panel input, .panel textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; font-family: inherit; }
 
     footer { background: var(--burgundy-dark); color: rgba(255, 255, 255, 0.84); padding: 24px; font-size: 0.86rem; }
@@ -341,6 +371,14 @@
     .modal { background: #fff; border-radius: 18px; max-width: 460px; width: 100%; padding: 22px; border-top: 4px solid var(--burgundy); }
     .modal label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--burgundy); margin-top: 10px; }
     .modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 4px; }
+    .pay-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px); background: var(--burgundy-dark); color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; z-index: 150; opacity: 0; transition: all 0.2s ease; pointer-events: none; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -408,7 +446,7 @@
       <span class="pin-tag pin-2" data-quick="Switzerland">📍 Swiss Alps, Switzerland</span>
       <span class="pin-tag pin-3" data-quick="Dubai">📍 Dubai, UAE</span>
       <h1>Where will you<br /><em>fly next?</em></h1>
-      <p>Discover beaches, mountains, cities, cars, and Umrah journeys — 6–7 curated options in every category.</p>
+      <p>Family holidays, flights, luxury stays, cars, and Umrah journeys — curated for every traveller.</p>
       <div class="hero-trust">
         <span>✓ Best Price Guarantee</span>
         <span>✓ Secure Booking</span>
@@ -438,9 +476,9 @@
         <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Dubai City" />
         <span class="collage-label">📍 Dubai City</span>
       </div>
-      <div class="collage-tile" data-quick="Umrah">
-        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" alt="Umrah Packages" />
-        <span class="collage-label dark">♥ Umrah &amp; Family</span>
+      <div class="collage-tile" data-quick="Family">
+        <img src="https://images.unsplash.com/photo-1511895466321-4708ff177a03?auto=format&fit=crop&w=800&q=80" alt="Happy Family Travel" />
+        <span class="collage-label dark">♥ For Everyone</span>
       </div>
     </div>
   </section>
@@ -510,13 +548,18 @@
     <div class="info-grid">
       <div class="panel">
         <h3>Contact MakFlyTravel</h3>
-        <p class="sec-sub">Mirpur, Dhaka, Bangladesh · +880 1700-000000 · support@makflytravel.com</p>
-        <div class="pay-row">
-          <span class="pay-tag">bKash</span>
-          <span class="pay-tag">Nagad</span>
-          <span class="pay-tag">Rocket</span>
-          <span class="pay-tag">Visa / Mastercard</span>
-          <span class="pay-tag">Bank Transfer</span>
+        <p class="sec-sub">Mirpur, Dhaka, Bangladesh · support@makflytravel.com</p>
+        <div class="contact-phones">
+          <a class="phone-link" href="tel:+8801612614311">📞 +8801612614311</a>
+          <a class="phone-link" href="tel:+8801816957608">📞 +8801816957608</a>
+        </div>
+        <h3 style="margin-top:12px;">Click a Payment Method</h3>
+        <div class="pay-row" id="paymentButtons">
+          <button class="pay-btn" type="button" data-pay="bKash">bKash</button>
+          <button class="pay-btn" type="button" data-pay="Nagad">Nagad</button>
+          <button class="pay-btn" type="button" data-pay="Rocket">Rocket</button>
+          <button class="pay-btn" type="button" data-pay="Visa / Mastercard">Visa / Mastercard</button>
+          <button class="pay-btn" type="button" data-pay="Bank Transfer">Bank Transfer</button>
         </div>
       </div>
       <form class="panel" id="contactForm">
@@ -531,7 +574,7 @@
 
   <footer>
     <div class="foot-inner">
-      <span>© 2026 MakFlyTravel — Travel that welcomes everyone.</span>
+      <span>© 2026 MakFlyTravel · +8801612614311 · +8801816957608</span>
       <span>Spring Boot 3 · TiDB Cloud · About · Careers · Help Centre · Terms</span>
     </div>
   </footer>
@@ -561,34 +604,39 @@
     const API_BASE = "";
     let activeCat = "stays";
     let activeVibe = "all";
+    let selectedPayment = "bKash";
     let savedIds = new Set(JSON.parse(localStorage.getItem("mft_saved") || "[]"));
 
+    const PAYMENT_INFO = {
+      "bKash": { channel: "Merchant / Send Money", account: "01612614311", note: "Select Payment/Send Money, enter amount, and paste TrxID." },
+      "Nagad": { channel: "Personal / Merchant", account: "01816957608", note: "Complete Nagad transfer and enter your Transaction ID." },
+      "Rocket": { channel: "DBBL Rocket", account: "01612614311-9", note: "Pay via Rocket app or agent and confirm reference." },
+      "Visa / Mastercard": { channel: "Online Card Checkout", account: "SSL Secured Gateway", note: "Enter cardholder details or request a payment link." },
+      "Bank Transfer": { channel: "EFT / RTGS / NPSB", account: "MakFlyTravel · Mirpur Branch, Dhaka", note: "Attach bank slip or reference with your booking." }
+    };
+
     const CATALOG = [
-      /* STAYS (6) */
       { id: "ST-1", cat: "stays", vibe: "Beach", title: "Beach Resort", loc: "Cox's Bazar", rating: "4.9", badge: "Guest Favourite", oldBDT: 11000, priceBDT: 8499, meta: "Free Wi-Fi · Pool · Breakfast", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
       { id: "ST-2", cat: "stays", vibe: "City", title: "City Hotel", loc: "Bangkok", rating: "4.8", badge: "City Deal", oldBDT: 8200, priceBDT: 6299, meta: "Free Wi-Fi · Gym · Breakfast", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" },
       { id: "ST-3", cat: "stays", vibe: "Mountains", title: "Mountain Resort", loc: "Switzerland", rating: "5.0", badge: "Alpine View", oldBDT: 145000, priceBDT: 129999, meta: "Free Wi-Fi · Spa · Fireplace", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" },
-      { id: "ST-4", cat: "stays", vibe: "Family", title: "Luxury Resort Bali", loc: "Ubud, Bali", rating: "4.8", badge: "Luxury Pick", oldBDT: 16500, priceBDT: 12499, meta: "Private Pool · Spa · Family", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" },
+      { id: "ST-4", cat: "stays", vibe: "Family", title: "Family Beach Villa", loc: "Cox's Bazar & Bali", rating: "4.9", badge: "Family Pick", oldBDT: 18500, priceBDT: 14499, meta: "Kids Pool · Connecting Suites", img: "https://images.unsplash.com/photo-1511895466321-4708ff177a03?auto=format&fit=crop&w=900&q=80" },
       { id: "ST-5", cat: "stays", vibe: "City", title: "Al Maha Desert Pavilion", loc: "Doha, Qatar", rating: "4.9", badge: "Privilege", oldBDT: 48000, priceBDT: 39500, meta: "Private Pool · Lounge", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" },
       { id: "ST-6", cat: "stays", vibe: "Mountains", title: "Grand Sultan Forest Villa", loc: "Sylhet", rating: "4.9", badge: "Nature Stay", oldBDT: 22000, priceBDT: 17400, meta: "Tea Garden · Pool · Spa", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" },
 
-      /* FLIGHTS (6) */
       { id: "FL-1", cat: "flights", vibe: "City", title: "DAC → BKK Direct Flight", loc: "Dhaka to Bangkok", rating: "4.9", badge: "Best Fare", oldBDT: 32000, priceBDT: 26499, meta: "20kg Baggage · Meal Included", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" },
       { id: "FL-2", cat: "flights", vibe: "City", title: "DAC → DOH Business Class", loc: "Dhaka to Doha", rating: "5.0", badge: "Qsuite", oldBDT: 145000, priceBDT: 122000, meta: "Lounge Access · Lie-Flat Seat", img: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=900&q=80" },
       { id: "FL-3", cat: "flights", vibe: "Beach", title: "DAC → CXB Morning Jet", loc: "Dhaka to Cox's Bazar", rating: "4.8", badge: "Fast", oldBDT: 7900, priceBDT: 6800, meta: "1h 05m · Direct", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
       { id: "FL-4", cat: "flights", vibe: "City", title: "DAC → DXB Express", loc: "Dhaka to Dubai", rating: "4.9", badge: "Popular", oldBDT: 54000, priceBDT: 46500, meta: "30kg Baggage · Non-stop", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" },
-      { id: "FL-5", cat: "flights", vibe: "City", title: "DAC → SIN Economy Plus", loc: "Dhaka to Singapore", rating: "4.8", badge: "Saver", oldBDT: 44000, priceBDT: 37900, meta: "Extra Legroom · Meals", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80" },
+      { id: "FL-5", cat: "flights", vibe: "Family", title: "Family Group Fare DAC → KUL", loc: "Dhaka to Kuala Lumpur", rating: "4.8", badge: "Family Fare", oldBDT: 44000, priceBDT: 37900, meta: "4+ Seats Discount · Meals", img: "https://images.unsplash.com/photo-1511895466321-4708ff177a03?auto=format&fit=crop&w=900&q=80" },
       { id: "FL-6", cat: "flights", vibe: "Umrah", title: "DAC → JED Umrah Charter", loc: "Dhaka to Jeddah", rating: "4.9", badge: "Umrah Fare", oldBDT: 76000, priceBDT: 64900, meta: "Zamzam Allowance · Direct", img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=80" },
 
-      /* PACKAGES (6) */
       { id: "PK-1", cat: "packages", vibe: "City", title: "Dubai Stopover + 3N Stay", loc: "Dubai, UAE", rating: "4.9", badge: "Bundle", oldBDT: 84000, priceBDT: 69900, meta: "Flight + Lounge + Resort", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" },
       { id: "PK-2", cat: "packages", vibe: "Beach", title: "Maldives Water Villa + Air", loc: "Male, Maldives", rating: "5.0", badge: "Honeymoon", oldBDT: 168000, priceBDT: 142000, meta: "Seaplane + Breakfast + Flight", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" },
       { id: "PK-3", cat: "packages", vibe: "City", title: "Bangkok Shopping 4D3N", loc: "Bangkok, Thailand", rating: "4.8", badge: "Best Value", oldBDT: 46000, priceBDT: 38900, meta: "Flight + 4-Star Hotel + Transfer", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" },
-      { id: "PK-4", cat: "packages", vibe: "Family", title: "Singapore Family 5D4N", loc: "Singapore", rating: "4.9", badge: "Family", oldBDT: 98000, priceBDT: 83500, meta: "Flight + Hotel + City Pass", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80" },
+      { id: "PK-4", cat: "packages", vibe: "Family", title: "Singapore Family 5D4N", loc: "Singapore", rating: "4.9", badge: "Family", oldBDT: 98000, priceBDT: 83500, meta: "Flight + Hotel + City Pass", img: "https://images.unsplash.com/photo-1511895466321-4708ff177a03?auto=format&fit=crop&w=900&q=80" },
       { id: "PK-5", cat: "packages", vibe: "Mountains", title: "Zurich & Alps 6D5N", loc: "Switzerland", rating: "4.9", badge: "Luxury", oldBDT: 240000, priceBDT: 205000, meta: "Airfare + Rail Pass + Hotel", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" },
       { id: "PK-6", cat: "packages", vibe: "Beach", title: "Cox's Bazar Couple Escape", loc: "Cox's Bazar", rating: "4.8", badge: "Weekend", oldBDT: 24000, priceBDT: 19500, meta: "Flight + Sea View + Dinner", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
 
-      /* UMRAH (6) */
       { id: "UM-1", cat: "umrah", vibe: "Umrah", title: "14-Day Economy Umrah", loc: "Makkah & Madinah", rating: "4.9", badge: "Umrah Special", oldBDT: 155000, priceBDT: 138000, meta: "Hotel + Visa + Airfare", img: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80" },
       { id: "UM-2", cat: "umrah", vibe: "Umrah", title: "10-Day 5-Star Haram View", loc: "Clock Tower, Makkah", rating: "5.0", badge: "Luxury Umrah", oldBDT: 260000, priceBDT: 229000, meta: "Haramain Train + Ziyarah", img: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80" },
       { id: "UM-3", cat: "umrah", vibe: "Family", title: "Family Umrah Suite 12D", loc: "Makkah & Madinah", rating: "4.9", badge: "Family", oldBDT: 195000, priceBDT: 175000, meta: "Connecting Rooms + Guide", img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80" },
@@ -596,7 +644,6 @@
       { id: "UM-5", cat: "umrah", vibe: "Umrah", title: "Ramadan Last 10 Nights", loc: "Makkah & Madinah", rating: "5.0", badge: "Seasonal", oldBDT: 310000, priceBDT: 279000, meta: "Suhoor & Iftar Included", img: "https://images.unsplash.com/photo-1580418827493-f2b2d1643844?auto=format&fit=crop&w=900&q=80" },
       { id: "UM-6", cat: "umrah", vibe: "Family", title: "Senior Citizen Comfort Umrah", loc: "Madinah & Makkah", rating: "4.9", badge: "Comfort", oldBDT: 185000, priceBDT: 164000, meta: "Wheelchair Support + AC Bus", img: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80" },
 
-      /* CARS (6) */
       { id: "CR-1", cat: "cars", vibe: "City", title: "Executive Chauffeur Sedan", loc: "Dhaka Airport Pickup", rating: "4.9", badge: "Chauffeur", oldBDT: 8500, priceBDT: 6900, meta: "AC · Fuel Included · 24/7", img: "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80" },
       { id: "CR-2", cat: "cars", vibe: "Family", title: "Toyota Noah / MPV 7-Seater", loc: "Dhaka ↔ Cox's Bazar", rating: "4.8", badge: "Family Van", oldBDT: 18500, priceBDT: 15200, meta: "Luggage Space · Driver", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80" },
       { id: "CR-3", cat: "cars", vibe: "City", title: "Scania Business Coach", loc: "Rajshahi → Dhaka", rating: "4.9", badge: "Coach", oldBDT: 1700, priceBDT: 1400, meta: "Reclining Seats · AC", img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80" },
@@ -604,7 +651,6 @@
       { id: "CR-5", cat: "cars", vibe: "Mountains", title: "4x4 SUV Hill Explorer", loc: "Sylhet / Bandarban", rating: "4.8", badge: "SUV", oldBDT: 14000, priceBDT: 11500, meta: "All-Terrain · Experienced Driver", img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" },
       { id: "CR-6", cat: "cars", vibe: "Umrah", title: "GMC Suburban Haram Transfer", loc: "Jeddah ↔ Makkah", rating: "4.9", badge: "Private", oldBDT: 22000, priceBDT: 18500, meta: "Door-to-Door · Group", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" },
 
-      /* TOURS (6) */
       { id: "TR-1", cat: "tours", vibe: "Family", title: "Sajek & Bandarban Escape", loc: "Chattogram Hills", rating: "4.8", badge: "Guided", oldBDT: 14500, priceBDT: 11200, meta: "Transport + Meals + Stay", img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" },
       { id: "TR-2", cat: "tours", vibe: "Beach", title: "Saint Martin Island Cruise", loc: "Bay of Bengal", rating: "4.8", badge: "Island", oldBDT: 9500, priceBDT: 7600, meta: "Ferry + Seafood Lunch", img: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" },
       { id: "TR-3", cat: "tours", vibe: "City", title: "Dubai Desert Safari & Dhow", loc: "Dubai, UAE", rating: "4.9", badge: "Top Rated", oldBDT: 12000, priceBDT: 9400, meta: "Dune Bash + BBQ Dinner", img: "https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?auto=format&fit=crop&w=900&q=80" },
@@ -618,7 +664,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function fmt(bdt) {
@@ -633,17 +679,60 @@
       localStorage.setItem("mft_saved", JSON.stringify([...savedIds]));
     }
 
-    function openModal(title, desc, html, onConfirm) {
+    function openModal(title, desc, html, onConfirm, confirmText = "Continue") {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalDesc").textContent = desc;
       document.getElementById("modalBody").innerHTML = html;
+      const confirmBtn = document.getElementById("modalConfirm");
+      confirmBtn.textContent = confirmText;
       const bd = document.getElementById("modalBackdrop");
       bd.classList.add("open");
-      document.getElementById("modalConfirm").onclick = () => {
+      confirmBtn.onclick = () => {
         if (onConfirm) onConfirm();
         bd.classList.remove("open");
       };
     }
+
+    function openPaymentModal(methodName, defaultAmount = "") {
+      selectedPayment = methodName;
+      document.querySelectorAll(".pay-btn").forEach((b) => b.classList.toggle("active", b.dataset.pay === methodName));
+      const info = PAYMENT_INFO[methodName] || PAYMENT_INFO["bKash"];
+      openModal(
+        `Pay with ${methodName}`,
+        `${info.channel} · ${info.account}`,
+        `
+          <div class="pay-box">
+            <div><strong>Account / Gateway:</strong> <span id="payAccText">${info.account}</span></div>
+            <div style="margin-top:4px;color:var(--muted);">${info.note}</div>
+            <button type="button" class="pay-btn" id="copyAccBtn" style="margin-top:8px;">Copy Account</button>
+          </div>
+          <label>Amount (BDT)</label>
+          <input id="payAmount" type="text" value="${defaultAmount}" placeholder="e.g. 8499" required />
+          <label>Sender Number / Card Last 4 / TrxID</label>
+          <input id="payRef" type="text" placeholder="Enter TrxID or Reference" required />
+        `,
+        () => {
+          const ref = (document.getElementById("payRef").value || "").trim() || "PENDING";
+          showToast(`${methodName} payment submitted (${ref})`);
+        },
+        "Confirm Payment"
+      );
+      setTimeout(() => {
+        const copyBtn = document.getElementById("copyAccBtn");
+        if (copyBtn) {
+          copyBtn.onclick = () => {
+            navigator.clipboard?.writeText(info.account).catch(() => {});
+            showToast(`Copied: ${info.account}`);
+          };
+        }
+      }, 0);
+    }
+
+    document.getElementById("paymentButtons").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pay]");
+      if (!btn) return;
+      openPaymentModal(btn.dataset.pay);
+    });
 
     function renderCards(list, label) {
       const grid = document.getElementById("resultsGrid");
@@ -686,8 +775,7 @@
       const q = (document.getElementById("destInput").value || "").trim().toLowerCase();
       let rows = CATALOG.slice();
       if (q) {
-        const matched = rows.filter((x) => `${x.title} ${x.loc} ${x.cat} ${x.vibe}`.toLowerCase().includes(q));
-        rows = matched;
+        rows = rows.filter((x) => `${x.title} ${x.loc} ${x.cat} ${x.vibe}`.toLowerCase().includes(q));
       } else if (!showAll) {
         rows = rows.filter((x) => x.cat === activeCat);
         if (activeVibe !== "all") {
@@ -790,7 +878,7 @@
             <label>Guest full name</label>
             <input type="text" placeholder="Full name" required />
             <label>Phone / WhatsApp</label>
-            <input type="text" placeholder="+880 17XX-XXXXXX" required />
+            <input type="text" placeholder="+8801612614311" required />
             <label>Payment method</label>
             <select id="paySel">
               <option value="bKash">bKash</option>
@@ -800,7 +888,11 @@
               <option value="Bank Transfer">Bank Transfer</option>
             </select>
           `,
-          () => showToast(`Reserved via ${document.getElementById("paySel").value}`)
+          () => {
+            const pm = document.getElementById("paySel").value;
+            setTimeout(() => openPaymentModal(pm, String(item.priceBDT)), 80);
+          },
+          "Proceed to Pay"
         );
       }
     });
@@ -835,7 +927,7 @@
 
     document.getElementById("contactForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      showToast("Inquiry received! Our team will reach out.");
+      showToast("Inquiry received! Call +8801612614311 or +8801816957608.");
       e.target.reset();
     });
 
