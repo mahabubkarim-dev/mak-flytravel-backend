@@ -132,7 +132,7 @@
     .status-badge.online { background: var(--ok-bg); color: var(--ok-text); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-    /* Mobile Top Bar (matches ref 1) */
+    /* Mobile Top Bar */
     .mob-header {
       display: none;
       position: sticky;
@@ -184,7 +184,7 @@
       cursor: pointer;
     }
 
-    /* Desktop Panoramic Hero (matches ref 2) */
+    /* Desktop Panoramic Hero */
     .desk-hero {
       position: relative;
       max-width: 1280px;
@@ -193,7 +193,7 @@
     }
     .hero-banner {
       position: relative;
-      min-height: 360px;
+      min-height: 340px;
       border-radius: 22px;
       overflow: hidden;
       background:
@@ -241,21 +241,10 @@
     .pin-2 { top: 96px; right: 24%; }
     .pin-3 { top: 34px; right: 6%; }
 
-    /* Mobile Editorial Hero + Collage (matches ref 1) */
+    /* Mobile Editorial Hero + Collage */
     .mob-hero { display: none; padding: 14px 16px 0; }
-    .mob-hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .mob-hero h1 {
-      font-size: 2.35rem;
-      line-height: 1.02;
-      color: var(--burgundy);
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
+    .mob-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .mob-hero h1 { font-size: 2.35rem; line-height: 1.02; color: var(--burgundy); font-weight: 800; letter-spacing: -0.6px; }
     .mob-script {
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
@@ -266,52 +255,15 @@
       gap: 8px;
       margin-top: 4px;
     }
-    .mob-hero-side {
-      max-width: 128px;
-      text-align: right;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .collage-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .collage-tile {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      height: 126px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-    }
+    .mob-hero-side { max-width: 128px; text-align: right; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .collage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .collage-tile { position: relative; border-radius: 14px; overflow: hidden; height: 126px; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
     .collage-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .collage-label {
-      position: absolute;
-      left: 8px;
-      bottom: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--text);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .collage-label.dark {
-      background: var(--burgundy);
-      color: #fff;
-    }
+    .collage-label { position: absolute; left: 8px; bottom: 8px; background: rgba(255, 255, 255, 0.94); color: var(--text); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .collage-label.dark { background: var(--burgundy); color: #fff; }
 
-    /* Search Bar (both Desktop & Mobile) */
-    .search-shell {
-      max-width: 1280px;
-      margin: -34px auto 18px;
-      padding: 0 24px;
-      position: relative;
-      z-index: 20;
-    }
+    /* Search Bar */
+    .search-shell { max-width: 1280px; margin: -34px auto 18px; padding: 0 24px; position: relative; z-index: 20; }
     .search-bar {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -325,338 +277,71 @@
     }
     .s-field { padding: 4px 10px; border-right: 1px solid var(--border); }
     .s-field:last-of-type { border-right: none; }
-    .s-field label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--burgundy);
-      text-transform: uppercase;
-    }
-    .s-field input, .s-field select {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .search-cta {
-      background: var(--burgundy);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 26px;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
+    .s-field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--burgundy); text-transform: uppercase; }
+    .s-field input, .s-field select { width: 100%; border: none; outline: none; background: transparent; font-size: 0.94rem; font-weight: 600; color: var(--text); }
+    .search-cta { background: var(--burgundy); color: #fff; border: none; border-radius: 14px; padding: 14px 26px; font-weight: 800; font-size: 0.98rem; cursor: pointer; }
     .search-cta:hover { background: var(--burgundy-soft); }
 
-    /* Quick Category Icons (Mobile style) & Vibe Chips */
+    /* Quick Icons & Vibe Chips */
     .container { max-width: 1280px; margin: 0 auto 36px; padding: 0 24px; }
-    .quick-icons {
-      display: none;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 14px 0 10px;
-    }
-    .q-icon-btn {
-      background: transparent;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .q-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: var(--burgundy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-    }
-    .q-icon-btn.active .q-box {
-      background: var(--burgundy);
-      color: var(--gold);
-      border-color: var(--burgundy);
-    }
+    .quick-icons { display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 10px; }
+    .q-icon-btn { background: transparent; border: none; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--text); cursor: pointer; }
+    .q-box { width: 56px; height: 56px; border-radius: 16px; background: var(--gold-soft); border: 1px solid var(--border); color: var(--burgundy); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+    .q-icon-btn.active .q-box { background: var(--burgundy); color: var(--gold); border-color: var(--burgundy); }
 
-    .vibe-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .vibe-chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
+    .vibe-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .vibe-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
     .vibe-chips::-webkit-scrollbar { display: none; }
-    .vibe-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex: 0 0 auto;
-    }
-    .vibe-chip.active {
-      background: var(--burgundy);
-      color: #fff;
-      border-color: var(--burgundy);
-    }
+    .vibe-chip { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 15px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+    .vibe-chip.active { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
 
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
     .sec-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--text); }
     .sec-sub { color: var(--muted); font-size: 0.9rem; }
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--burgundy);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
+    .link-btn { background: none; border: none; color: var(--burgundy); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
 
     /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-    }
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 11;
-      background: #e9e0d8;
-      overflow: hidden;
-    }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .loc-pill {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--text);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .badge-pill {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: var(--gold);
-      color: #241306;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-    .heart-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--burgundy);
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04); }
+    .card-media { position: relative; aspect-ratio: 16 / 11; background: #e9e0d8; overflow: hidden; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .loc-pill { position: absolute; left: 10px; bottom: 10px; background: rgba(255, 255, 255, 0.94); color: var(--text); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-pill { position: absolute; right: 10px; bottom: 10px; background: var(--gold); color: #241306; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .heart-btn { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.92); color: var(--burgundy); font-size: 1.05rem; cursor: pointer; }
     .heart-btn.saved { background: var(--burgundy); color: var(--gold); }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card-title { font-size: 1rem; font-weight: 800; color: var(--text); }
     .card-meta { font-size: 0.82rem; color: var(--muted); }
-    .card-tags { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    .card-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid #f0e8e2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid #f0e8e2; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .strike { color: var(--muted); text-decoration: line-through; font-size: 0.8rem; margin-left: 4px; }
     .price { font-size: 1.05rem; font-weight: 800; color: var(--burgundy); }
-    .deal-btn {
-      background: var(--burgundy);
-      color: #fff;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
+    .deal-btn { background: var(--burgundy); color: #fff; border: none; padding: 8px 13px; border-radius: 9px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
-    /* Trust Strip + Contact + Payment */
-    .trust-strip {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 24px;
-    }
-    .trust-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      font-size: 0.88rem;
-    }
+    /* Trust + Contact + Footer */
+    .trust-strip { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 24px; }
+    .trust-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; font-size: 0.88rem; }
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
     .panel h3 { color: var(--burgundy); margin-bottom: 8px; }
     .pay-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .pay-tag {
-      background: var(--gold-soft);
-      color: var(--burgundy-dark);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .panel input, .panel textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 8px;
-      font-family: inherit;
-    }
+    .pay-tag { background: var(--gold-soft); color: var(--burgundy-dark); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
+    .panel input, .panel textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; font-family: inherit; }
 
-    footer {
-      background: var(--burgundy-dark);
-      color: rgba(255, 255, 255, 0.84);
-      padding: 24px;
-      font-size: 0.86rem;
-    }
-    .foot-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    footer { background: var(--burgundy-dark); color: rgba(255, 255, 255, 0.84); padding: 24px; font-size: 0.86rem; }
+    .foot-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
-    /* Mobile Bottom Nav (matches ref 1) */
-    .mob-bottom-nav {
-      display: none;
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 85;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-      justify-content: space-around;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
-    }
-    .mb-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
+    .mob-bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; background: #fff; border-top: 1px solid var(--border); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); justify-content: space-around; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08); }
+    .mb-btn { background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .mb-btn .ico { font-size: 1.2rem; }
     .mb-btn.active { color: var(--burgundy); }
 
-    /* Modal & Toast */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 10, 20, 0.62);
-      z-index: 120;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(31, 10, 20, 0.62); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 460px;
-      width: 100%;
-      padding: 22px;
-      border-top: 4px solid var(--burgundy);
-    }
+    .modal { background: #fff; border-radius: 18px; max-width: 460px; width: 100%; padding: 22px; border-top: 4px solid var(--burgundy); }
     .modal label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--burgundy); margin-top: 10px; }
-    .modal input, .modal select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 4px;
-    }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(10px);
-      background: var(--burgundy-dark);
-      color: #fff;
-      border: 1px solid var(--gold);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      z-index: 150;
-      opacity: 0;
-      transition: all 0.2s ease;
-      pointer-events: none;
-      white-space: nowrap;
-    }
+    .modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 4px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px); background: var(--burgundy-dark); color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; z-index: 150; opacity: 0; transition: all 0.2s ease; pointer-events: none; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 980px) {
@@ -666,7 +351,7 @@
     @media (max-width: 768px) {
       body { padding-bottom: 76px; }
       .desk-header, .desk-hero { display: none; }
-      .mob-header, .mob-hero, .mob-bottom-nav { display: flex; }
+      .mob-header, .mob-bottom-nav { display: flex; }
       .mob-hero { display: block; }
       .quick-icons { display: grid; }
       .container, .search-shell { padding: 0 16px; }
@@ -682,7 +367,6 @@
   </style>
 </head>
 <body>
-  <!-- Desktop Header -->
   <header class="desk-header">
     <div class="desk-inner">
       <a class="brand-logo" href="#top">
@@ -710,7 +394,6 @@
     </div>
   </header>
 
-  <!-- Mobile Top Bar -->
   <header class="mob-header">
     <a class="mob-brand" href="#top">✈ MakFly <span class="script">Travel</span></a>
     <div class="mob-right">
@@ -719,14 +402,13 @@
     </div>
   </header>
 
-  <!-- Desktop Hero -->
   <section class="desk-hero" id="top">
     <div class="hero-banner">
       <span class="pin-tag pin-1" data-quick="Cox's Bazar">📍 Cox's Bazar, Bangladesh</span>
       <span class="pin-tag pin-2" data-quick="Switzerland">📍 Swiss Alps, Switzerland</span>
       <span class="pin-tag pin-3" data-quick="Dubai">📍 Dubai, UAE</span>
       <h1>Where will you<br /><em>fly next?</em></h1>
-      <p>Discover beaches, mountains, cities, and Umrah journeys — for every traveller, every journey.</p>
+      <p>Discover beaches, mountains, cities, cars, and Umrah journeys — 6–7 curated options in every category.</p>
       <div class="hero-trust">
         <span>✓ Best Price Guarantee</span>
         <span>✓ Secure Booking</span>
@@ -735,14 +417,13 @@
     </div>
   </section>
 
-  <!-- Mobile Editorial Hero + 2x2 Photo Collage -->
   <section class="mob-hero">
     <div class="mob-hero-top">
       <div>
         <h1>Where will<br />you fly next?</h1>
         <div class="mob-script">For everyone ✈</div>
       </div>
-      <p class="mob-hero-side">Flights, stays &amp; experiences for every journey, every traveller.</p>
+      <p class="mob-hero-side">Flights, stays, cars &amp; Umrah packages.</p>
     </div>
     <div class="collage-grid">
       <div class="collage-tile" data-quick="Cox's Bazar">
@@ -758,18 +439,17 @@
         <span class="collage-label">📍 Dubai City</span>
       </div>
       <div class="collage-tile" data-quick="Umrah">
-        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" alt="For Everyone & Umrah" />
-        <span class="collage-label dark">♥ For Everyone</span>
+        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" alt="Umrah Packages" />
+        <span class="collage-label dark">♥ Umrah &amp; Family</span>
       </div>
     </div>
   </section>
 
-  <!-- Search Bar -->
   <div class="search-shell" id="searchShell">
     <form class="search-bar" id="searchForm">
       <div class="s-field">
         <label for="destInput">Where do you want to go?</label>
-        <input id="destInput" type="text" placeholder="Dhaka to Bangkok, Cox's Bazar, Umrah..." />
+        <input id="destInput" type="text" placeholder="Dhaka to Bangkok, Cox's Bazar, Umrah, Sedan..." />
       </div>
       <div class="s-field">
         <label for="dateInput">Check-in / Dates</label>
@@ -786,20 +466,18 @@
       <button class="search-cta" type="submit">🔍 Search</button>
     </form>
 
-    <!-- Mobile Quick Icon Row -->
     <div class="quick-icons">
       <button class="q-icon-btn" type="button" data-cat="flights"><span class="q-box">✈</span><span>Flights</span></button>
       <button class="q-icon-btn active" type="button" data-cat="stays"><span class="q-box">🏨</span><span>Hotels</span></button>
       <button class="q-icon-btn" type="button" data-cat="umrah"><span class="q-box">🕋</span><span>Umrah</span></button>
-      <button class="q-icon-btn" type="button" data-cat="tours"><span class="q-box">🧭</span><span>Tours</span></button>
+      <button class="q-icon-btn" type="button" data-cat="cars"><span class="q-box">🚗</span><span>Cars</span></button>
     </div>
   </div>
 
-  <!-- Vibes + Results -->
   <main class="container">
     <div class="vibe-row">
       <div class="vibe-chips" id="vibeChips">
-        <button class="vibe-chip active" type="button" data-vibe="all">All Stays</button>
+        <button class="vibe-chip active" type="button" data-vibe="all">All</button>
         <button class="vibe-chip" type="button" data-vibe="Beach">🏖 Beach</button>
         <button class="vibe-chip" type="button" data-vibe="City">🏙 City</button>
         <button class="vibe-chip" type="button" data-vibe="Mountains">🏔 Mountains</button>
@@ -812,14 +490,13 @@
     <div class="sec-head">
       <div>
         <h2 id="resultsHeading">Popular for you</h2>
-        <p class="sec-sub" id="resultsSub">Handpicked stays, flights &amp; packages in BDT</p>
+        <p class="sec-sub" id="resultsSub">6–7 handpicked options per category in BDT</p>
       </div>
       <button class="link-btn" type="button" id="seeAllBtn">See all &gt;</button>
     </div>
     <div class="cards-grid" id="resultsGrid"></div>
   </main>
 
-  <!-- Trust Strip -->
   <section class="trust-strip">
     <div class="trust-inner">
       <div><strong>✈ Flights &amp; Stays in One Place</strong><br /><span class="sec-sub">Compare and book easily</span></div>
@@ -829,7 +506,6 @@
     </div>
   </section>
 
-  <!-- Contact & Payment Methods -->
   <section class="container" id="contactSection" style="margin-top:34px;">
     <div class="info-grid">
       <div class="panel">
@@ -847,7 +523,7 @@
         <h3>Quick Inquiry</h3>
         <input type="text" placeholder="Your name" required />
         <input type="text" placeholder="Phone or WhatsApp" required />
-        <textarea rows="2" placeholder="Flight, hotel, or Umrah package inquiry..." required></textarea>
+        <textarea rows="2" placeholder="Flight, hotel, car rental, or Umrah inquiry..." required></textarea>
         <button class="deal-btn" type="submit" style="margin-top:10px;width:100%;padding:10px;">Send Inquiry</button>
       </form>
     </div>
@@ -860,7 +536,6 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="mob-bottom-nav" aria-label="Mobile Navigation">
     <button class="mb-btn active" type="button" data-mnav="home"><span class="ico">🏠</span><span>Home</span></button>
     <button class="mb-btn" type="button" data-mnav="search"><span class="ico">🔍</span><span>Search</span></button>
@@ -868,7 +543,6 @@
     <button class="mb-btn" type="button" data-mnav="profile"><span class="ico">👤</span><span>Profile</span></button>
   </nav>
 
-  <!-- Reserve / Auth Modal -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <h3 id="modalTitle">Reserve</h3>
@@ -890,14 +564,53 @@
     let savedIds = new Set(JSON.parse(localStorage.getItem("mft_saved") || "[]"));
 
     const CATALOG = [
-      { id: "1", cat: "stays", vibe: "Beach", title: "Beach Resort", loc: "Cox's Bazar", rating: "4.9", badge: "Guest Favourite", oldBDT: 11000, priceBDT: 8499, meta: "Free Wi-Fi · Pool · Breakfast", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
-      { id: "2", cat: "stays", vibe: "City", title: "City Hotel", loc: "Bangkok", rating: "4.8", badge: "City Deal", oldBDT: 8200, priceBDT: 6299, meta: "Free Wi-Fi · Gym · Breakfast", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" },
-      { id: "3", cat: "stays", vibe: "Mountains", title: "Mountain Resort", loc: "Switzerland", rating: "5.0", badge: "Mountain View", oldBDT: 145000, priceBDT: 129999, meta: "Free Wi-Fi · Spa · Alpine View", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" },
-      { id: "4", cat: "stays", vibe: "Family", title: "Luxury Resort Bali", loc: "Ubud, Bali", rating: "4.8", badge: "Luxury Pick", oldBDT: 16500, priceBDT: 12499, meta: "Private Pool · Spa · Family", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" },
-      { id: "5", cat: "flights", vibe: "City", title: "DAC → BKK Direct Flight", loc: "Dhaka to Bangkok", rating: "4.9", badge: "Best Fare", oldBDT: 32000, priceBDT: 26499, meta: "20kg Baggage · Meal Included", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" },
-      { id: "6", cat: "umrah", vibe: "Umrah", title: "14-Day Makkah & Madinah Umrah", loc: "Saudi Arabia", rating: "4.9", badge: "Umrah Special", oldBDT: 155000, priceBDT: 138000, meta: "Hotel + Visa + Airfare", img: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80" },
-      { id: "7", cat: "packages", vibe: "Beach", title: "Dubai Stopover + 3N Stay", loc: "Dubai, UAE", rating: "4.9", badge: "Bundle", oldBDT: 84000, priceBDT: 69900, meta: "Flight + Lounge + Resort", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" },
-      { id: "8", cat: "tours", vibe: "Family", title: "Sajek & Bandarban Escape", loc: "Bangladesh", rating: "4.8", badge: "Guided", oldBDT: 14500, priceBDT: 11200, meta: "Transport + Meals + Stay", img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" }
+      /* STAYS (6) */
+      { id: "ST-1", cat: "stays", vibe: "Beach", title: "Beach Resort", loc: "Cox's Bazar", rating: "4.9", badge: "Guest Favourite", oldBDT: 11000, priceBDT: 8499, meta: "Free Wi-Fi · Pool · Breakfast", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
+      { id: "ST-2", cat: "stays", vibe: "City", title: "City Hotel", loc: "Bangkok", rating: "4.8", badge: "City Deal", oldBDT: 8200, priceBDT: 6299, meta: "Free Wi-Fi · Gym · Breakfast", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" },
+      { id: "ST-3", cat: "stays", vibe: "Mountains", title: "Mountain Resort", loc: "Switzerland", rating: "5.0", badge: "Alpine View", oldBDT: 145000, priceBDT: 129999, meta: "Free Wi-Fi · Spa · Fireplace", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" },
+      { id: "ST-4", cat: "stays", vibe: "Family", title: "Luxury Resort Bali", loc: "Ubud, Bali", rating: "4.8", badge: "Luxury Pick", oldBDT: 16500, priceBDT: 12499, meta: "Private Pool · Spa · Family", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" },
+      { id: "ST-5", cat: "stays", vibe: "City", title: "Al Maha Desert Pavilion", loc: "Doha, Qatar", rating: "4.9", badge: "Privilege", oldBDT: 48000, priceBDT: 39500, meta: "Private Pool · Lounge", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" },
+      { id: "ST-6", cat: "stays", vibe: "Mountains", title: "Grand Sultan Forest Villa", loc: "Sylhet", rating: "4.9", badge: "Nature Stay", oldBDT: 22000, priceBDT: 17400, meta: "Tea Garden · Pool · Spa", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" },
+
+      /* FLIGHTS (6) */
+      { id: "FL-1", cat: "flights", vibe: "City", title: "DAC → BKK Direct Flight", loc: "Dhaka to Bangkok", rating: "4.9", badge: "Best Fare", oldBDT: 32000, priceBDT: 26499, meta: "20kg Baggage · Meal Included", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" },
+      { id: "FL-2", cat: "flights", vibe: "City", title: "DAC → DOH Business Class", loc: "Dhaka to Doha", rating: "5.0", badge: "Qsuite", oldBDT: 145000, priceBDT: 122000, meta: "Lounge Access · Lie-Flat Seat", img: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=900&q=80" },
+      { id: "FL-3", cat: "flights", vibe: "Beach", title: "DAC → CXB Morning Jet", loc: "Dhaka to Cox's Bazar", rating: "4.8", badge: "Fast", oldBDT: 7900, priceBDT: 6800, meta: "1h 05m · Direct", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
+      { id: "FL-4", cat: "flights", vibe: "City", title: "DAC → DXB Express", loc: "Dhaka to Dubai", rating: "4.9", badge: "Popular", oldBDT: 54000, priceBDT: 46500, meta: "30kg Baggage · Non-stop", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" },
+      { id: "FL-5", cat: "flights", vibe: "City", title: "DAC → SIN Economy Plus", loc: "Dhaka to Singapore", rating: "4.8", badge: "Saver", oldBDT: 44000, priceBDT: 37900, meta: "Extra Legroom · Meals", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80" },
+      { id: "FL-6", cat: "flights", vibe: "Umrah", title: "DAC → JED Umrah Charter", loc: "Dhaka to Jeddah", rating: "4.9", badge: "Umrah Fare", oldBDT: 76000, priceBDT: 64900, meta: "Zamzam Allowance · Direct", img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=80" },
+
+      /* PACKAGES (6) */
+      { id: "PK-1", cat: "packages", vibe: "City", title: "Dubai Stopover + 3N Stay", loc: "Dubai, UAE", rating: "4.9", badge: "Bundle", oldBDT: 84000, priceBDT: 69900, meta: "Flight + Lounge + Resort", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" },
+      { id: "PK-2", cat: "packages", vibe: "Beach", title: "Maldives Water Villa + Air", loc: "Male, Maldives", rating: "5.0", badge: "Honeymoon", oldBDT: 168000, priceBDT: 142000, meta: "Seaplane + Breakfast + Flight", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" },
+      { id: "PK-3", cat: "packages", vibe: "City", title: "Bangkok Shopping 4D3N", loc: "Bangkok, Thailand", rating: "4.8", badge: "Best Value", oldBDT: 46000, priceBDT: 38900, meta: "Flight + 4-Star Hotel + Transfer", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" },
+      { id: "PK-4", cat: "packages", vibe: "Family", title: "Singapore Family 5D4N", loc: "Singapore", rating: "4.9", badge: "Family", oldBDT: 98000, priceBDT: 83500, meta: "Flight + Hotel + City Pass", img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80" },
+      { id: "PK-5", cat: "packages", vibe: "Mountains", title: "Zurich & Alps 6D5N", loc: "Switzerland", rating: "4.9", badge: "Luxury", oldBDT: 240000, priceBDT: 205000, meta: "Airfare + Rail Pass + Hotel", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" },
+      { id: "PK-6", cat: "packages", vibe: "Beach", title: "Cox's Bazar Couple Escape", loc: "Cox's Bazar", rating: "4.8", badge: "Weekend", oldBDT: 24000, priceBDT: 19500, meta: "Flight + Sea View + Dinner", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
+
+      /* UMRAH (6) */
+      { id: "UM-1", cat: "umrah", vibe: "Umrah", title: "14-Day Economy Umrah", loc: "Makkah & Madinah", rating: "4.9", badge: "Umrah Special", oldBDT: 155000, priceBDT: 138000, meta: "Hotel + Visa + Airfare", img: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80" },
+      { id: "UM-2", cat: "umrah", vibe: "Umrah", title: "10-Day 5-Star Haram View", loc: "Clock Tower, Makkah", rating: "5.0", badge: "Luxury Umrah", oldBDT: 260000, priceBDT: 229000, meta: "Haramain Train + Ziyarah", img: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80" },
+      { id: "UM-3", cat: "umrah", vibe: "Family", title: "Family Umrah Suite 12D", loc: "Makkah & Madinah", rating: "4.9", badge: "Family", oldBDT: 195000, priceBDT: 175000, meta: "Connecting Rooms + Guide", img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80" },
+      { id: "UM-4", cat: "umrah", vibe: "Umrah", title: "7-Day Express Umrah", loc: "Makkah Only", rating: "4.8", badge: "Fast Track", oldBDT: 132000, priceBDT: 118000, meta: "Visa + Hotel + Transfers", img: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80" },
+      { id: "UM-5", cat: "umrah", vibe: "Umrah", title: "Ramadan Last 10 Nights", loc: "Makkah & Madinah", rating: "5.0", badge: "Seasonal", oldBDT: 310000, priceBDT: 279000, meta: "Suhoor & Iftar Included", img: "https://images.unsplash.com/photo-1580418827493-f2b2d1643844?auto=format&fit=crop&w=900&q=80" },
+      { id: "UM-6", cat: "umrah", vibe: "Family", title: "Senior Citizen Comfort Umrah", loc: "Madinah & Makkah", rating: "4.9", badge: "Comfort", oldBDT: 185000, priceBDT: 164000, meta: "Wheelchair Support + AC Bus", img: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80" },
+
+      /* CARS (6) */
+      { id: "CR-1", cat: "cars", vibe: "City", title: "Executive Chauffeur Sedan", loc: "Dhaka Airport Pickup", rating: "4.9", badge: "Chauffeur", oldBDT: 8500, priceBDT: 6900, meta: "AC · Fuel Included · 24/7", img: "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80" },
+      { id: "CR-2", cat: "cars", vibe: "Family", title: "Toyota Noah / MPV 7-Seater", loc: "Dhaka ↔ Cox's Bazar", rating: "4.8", badge: "Family Van", oldBDT: 18500, priceBDT: 15200, meta: "Luggage Space · Driver", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80" },
+      { id: "CR-3", cat: "cars", vibe: "City", title: "Scania Business Coach", loc: "Rajshahi → Dhaka", rating: "4.9", badge: "Coach", oldBDT: 1700, priceBDT: 1400, meta: "Reclining Seats · AC", img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80" },
+      { id: "CR-4", cat: "cars", vibe: "City", title: "Mercedes S-Class Transfer", loc: "Dubai / Doha VIP", rating: "5.0", badge: "VIP", oldBDT: 29000, priceBDT: 24500, meta: "Meet & Greet · Luxury", img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=80" },
+      { id: "CR-5", cat: "cars", vibe: "Mountains", title: "4x4 SUV Hill Explorer", loc: "Sylhet / Bandarban", rating: "4.8", badge: "SUV", oldBDT: 14000, priceBDT: 11500, meta: "All-Terrain · Experienced Driver", img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" },
+      { id: "CR-6", cat: "cars", vibe: "Umrah", title: "GMC Suburban Haram Transfer", loc: "Jeddah ↔ Makkah", rating: "4.9", badge: "Private", oldBDT: 22000, priceBDT: 18500, meta: "Door-to-Door · Group", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" },
+
+      /* TOURS (6) */
+      { id: "TR-1", cat: "tours", vibe: "Family", title: "Sajek & Bandarban Escape", loc: "Chattogram Hills", rating: "4.8", badge: "Guided", oldBDT: 14500, priceBDT: 11200, meta: "Transport + Meals + Stay", img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" },
+      { id: "TR-2", cat: "tours", vibe: "Beach", title: "Saint Martin Island Cruise", loc: "Bay of Bengal", rating: "4.8", badge: "Island", oldBDT: 9500, priceBDT: 7600, meta: "Ferry + Seafood Lunch", img: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" },
+      { id: "TR-3", cat: "tours", vibe: "City", title: "Dubai Desert Safari & Dhow", loc: "Dubai, UAE", rating: "4.9", badge: "Top Rated", oldBDT: 12000, priceBDT: 9400, meta: "Dune Bash + BBQ Dinner", img: "https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?auto=format&fit=crop&w=900&q=80" },
+      { id: "TR-4", cat: "tours", vibe: "Mountains", title: "Jungfraujoch Alpine Rail Tour", loc: "Interlaken, Switzerland", rating: "5.0", badge: "Scenic", oldBDT: 48000, priceBDT: 41000, meta: "Panoramic Train + Guide", img: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80" },
+      { id: "TR-5", cat: "tours", vibe: "Umrah", title: "Makkah & Madinah Ziyarah", loc: "Saudi Arabia", rating: "4.9", badge: "Heritage", oldBDT: 8500, priceBDT: 6800, meta: "Historical Sites + AC Bus", img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80" },
+      { id: "TR-6", cat: "tours", vibe: "City", title: "Old Dhaka Heritage Walk", loc: "Dhaka, Bangladesh", rating: "4.7", badge: "Culture", oldBDT: 3200, priceBDT: 2400, meta: "River Boat + Local Tasting", img: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80" }
     ];
 
     function showToast(msg) {
@@ -974,12 +687,15 @@
       let rows = CATALOG.slice();
       if (q) {
         const matched = rows.filter((x) => `${x.title} ${x.loc} ${x.cat} ${x.vibe}`.toLowerCase().includes(q));
-        if (matched.length) rows = matched;
+        rows = matched;
       } else if (!showAll) {
-        if (activeVibe !== "all") rows = rows.filter((x) => x.vibe.toLowerCase() === activeVibe.toLowerCase());
-        else if (activeCat !== "stays") rows = rows.filter((x) => x.cat === activeCat);
+        rows = rows.filter((x) => x.cat === activeCat);
+        if (activeVibe !== "all") {
+          const vibeRows = rows.filter((x) => x.vibe.toLowerCase() === activeVibe.toLowerCase());
+          rows = vibeRows.length ? vibeRows : CATALOG.filter((x) => x.vibe.toLowerCase() === activeVibe.toLowerCase());
+        }
       }
-      renderCards(rows, `${rows.length} result(s)`);
+      renderCards(rows, `${rows.length} option(s)`);
     }
 
     async function checkHealth() {
@@ -1001,10 +717,19 @@
       btn.addEventListener("click", () => {
         activeCat = btn.dataset.cat;
         activeVibe = "all";
+        document.getElementById("destInput").value = "";
         document.querySelectorAll(".desk-nav button").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
         document.querySelectorAll(".q-icon-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
         document.querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.vibe === "all"));
-        document.getElementById("resultsHeading").textContent = activeCat === "stays" ? "Popular for you" : `Featured ${activeCat}`;
+        const labels = {
+          stays: "Popular for you",
+          flights: "Featured flights",
+          packages: "Flight + Hotel packages",
+          umrah: "Umrah packages",
+          cars: "Cars & coaches",
+          tours: "Guided tours"
+        };
+        document.getElementById("resultsHeading").textContent = labels[activeCat] || "Popular for you";
         applyFilter(false);
       });
     });
@@ -1019,7 +744,13 @@
 
     document.querySelectorAll("[data-quick]").forEach((el) => {
       el.addEventListener("click", () => {
-        document.getElementById("destInput").value = el.dataset.quick;
+        const val = el.dataset.quick;
+        if (val.toLowerCase() === "umrah") {
+          activeCat = "umrah";
+          document.getElementById("destInput").value = "";
+        } else {
+          document.getElementById("destInput").value = val;
+        }
         applyFilter(false);
         document.getElementById("resultsGrid").scrollIntoView({ behavior: "smooth" });
       });
@@ -1034,6 +765,7 @@
     document.getElementById("seeAllBtn").addEventListener("click", () => {
       document.getElementById("destInput").value = "";
       activeVibe = "all";
+      document.getElementById("resultsHeading").textContent = "All destinations & packages";
       applyFilter(true);
     });
 
@@ -1094,7 +826,7 @@
         document.querySelectorAll(".mb-btn").forEach((x) => x.classList.remove("active"));
         btn.classList.add("active");
         const act = btn.dataset.mnav;
-        if (act === "home") { activeCat = "stays"; activeVibe = "all"; applyFilter(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        if (act === "home") { activeCat = "stays"; activeVibe = "all"; document.getElementById("destInput").value = ""; applyFilter(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
         if (act === "search") document.getElementById("searchShell").scrollIntoView({ behavior: "smooth" });
         if (act === "saved") openSaved();
         if (act === "profile") openAuth();
