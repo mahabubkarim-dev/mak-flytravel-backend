@@ -43,13 +43,13 @@
       border-bottom: 1px solid rgba(197, 155, 95, 0.35);
     }
     .desk-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 10px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand-logo {
       display: inline-flex;
@@ -58,60 +58,77 @@
       text-decoration: none;
       color: #fff;
       font-weight: 800;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-logo .script {
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
       color: var(--gold);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
     }
     .brand-sub {
       display: block;
-      font-size: 0.65rem;
-      letter-spacing: 2.2px;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.78);
-      margin-top: -6px;
+      margin-top: -5px;
       font-weight: 700;
     }
-    .desk-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .desk-nav button {
+    .desk-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .desk-nav button, .desk-nav a {
       background: transparent;
       border: 1px solid transparent;
       color: rgba(255, 255, 255, 0.92);
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
     }
-    .desk-nav button.active, .desk-nav button:hover {
+    .desk-nav button.active, .desk-nav button:hover, .desk-nav a:hover {
       background: rgba(255, 255, 255, 0.14);
       border-color: var(--gold);
     }
-    .desk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .desk-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
     .pill-btn {
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .pill-btn.gold { background: var(--gold); color: #241306; border-color: var(--gold); font-weight: 800; }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: var(--err-bg);
       color: var(--err-text);
+      white-space: nowrap;
     }
     .status-badge.online { background: var(--ok-bg); color: var(--ok-text); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -299,7 +316,7 @@
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px); background: var(--burgundy-dark); color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; z-index: 150; opacity: 0; transition: all 0.2s ease; pointer-events: none; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 1100px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1120px) { .desk-nav { flex-wrap: wrap; } .cards-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 820px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } .trust-inner, .info-grid { grid-template-columns: 1fr; } }
     @media (max-width: 768px) {
       body { padding-bottom: 76px; }
@@ -327,13 +344,13 @@
         <span>MakFly <span class="script">Travel</span><span class="brand-sub">Luxury &amp; Stays</span></span>
       </a>
       <nav class="desk-nav" aria-label="Primary">
-        <button class="active" type="button" data-cat="flights">Flights (16)</button>
-        <button type="button" data-cat="packages">Packages (16)</button>
-        <button type="button" data-cat="umrah">Umrah (16)</button>
-        <button type="button" data-cat="cars">Cars (16)</button>
-        <button type="button" data-cat="tours">Tours (16)</button>
-        <button type="button" data-cat="stays">Stays (16)</button>
-        <a href="#contactSection" class="pill-btn" style="text-decoration:none;">Contact</a>
+        <button class="active" type="button" data-cat="flights">Flights</button>
+        <button type="button" data-cat="packages">Packages</button>
+        <button type="button" data-cat="umrah">Umrah</button>
+        <button type="button" data-cat="cars">Cars</button>
+        <button type="button" data-cat="tours">Tours</button>
+        <button type="button" data-cat="stays">Stays</button>
+        <a href="#contactSection">Contact</a>
       </nav>
       <div class="desk-actions">
         <span id="apiStatus" class="status-badge"><span class="dot"></span><span id="apiStatusText">API Offline</span></span>
@@ -361,9 +378,9 @@
       <span class="pin-tag pin-2" data-quick="Makkah">📍 Makkah &amp; Madinah</span>
       <span class="pin-tag pin-3" data-quick="Dubai">📍 Dubai, UAE</span>
       <h1>Where will you<br /><em>fly next?</em></h1>
-      <p>16 sliding galleries per category — Flights, Packages, Umrah, Cars, Tours &amp; Stays with 120–150 word descriptions.</p>
+      <p>Sliding galleries for Flights, Packages, Umrah, Cars, Tours &amp; Stays with 120–150 word descriptions.</p>
       <div class="hero-trust">
-        <span>✓ 16 Items / Category</span>
+        <span>✓ Best Price Guarantee</span>
         <span>✓ Slide Gallery</span>
         <span>✓ 120–150 Word Guides</span>
       </div>
@@ -376,7 +393,7 @@
         <h1>Where will<br />you fly next?</h1>
         <div class="mob-script">For everyone ✈</div>
       </div>
-      <p class="mob-hero-side">16 sliding cards per category + Passport booking.</p>
+      <p class="mob-hero-side">Sliding galleries &amp; Passport booking.</p>
     </div>
     <div class="collage-grid">
       <div class="collage-tile" data-quick="Cox's Bazar">
@@ -430,7 +447,7 @@
   <main class="container">
     <div class="vibe-row">
       <div class="vibe-chips" id="vibeChips">
-        <button class="vibe-chip active" type="button" data-vibe="all">All 16</button>
+        <button class="vibe-chip active" type="button" data-vibe="all">All</button>
         <button class="vibe-chip" type="button" data-vibe="Beach">🏖 Beach</button>
         <button class="vibe-chip" type="button" data-vibe="City">🏙 City</button>
         <button class="vibe-chip" type="button" data-vibe="Mountains">🏔 Mountains</button>
@@ -442,8 +459,8 @@
 
     <div class="sec-head">
       <div>
-        <h2 id="resultsHeading">Featured Flights (16)</h2>
-        <p class="sec-sub">Use &lt; &gt; arrows on each picture to slide · Click Details for full 120–150 word guide</p>
+        <h2 id="resultsHeading">Featured Flights</h2>
+        <p class="sec-sub">Use &lt; &gt; arrows on each picture to slide · Click Details for full guide</p>
       </div>
       <button class="link-btn" type="button" id="seeAllBtn">See all categories &gt;</button>
     </div>
@@ -452,7 +469,7 @@
 
   <section class="trust-strip">
     <div class="trust-inner">
-      <div><strong>✈ 16 Options / Category</strong><br /><span class="sec-sub">Flights, Packages, Umrah, Cars, Tours</span></div>
+      <div><strong>✈ Flights &amp; Stays</strong><br /><span class="sec-sub">Packages, Umrah, Cars, Tours</span></div>
       <div><strong>☎ 24/7 Support</strong><br /><span class="sec-sub">+8801612614311 · +8801816957608</span></div>
       <div><strong>✓ Transparent BDT</strong><br /><span class="sec-sub">No hidden charges</span></div>
       <div><strong>♥ WhatsApp Booking</strong><br /><span class="sec-sub">Passport + TrxID instant dispatch</span></div>
@@ -581,8 +598,7 @@
         `Whether you are travelling solo, with family, or as part of a group, our Dhaka desk at Mirpur verifies passport details, schedule updates, and baggage or service rules in advance. ` +
         `Seasonal promotions, priority check-in guidance, and local emergency contacts are bundled so you can focus on a calm, memorable trip. ` +
         `Package reference #${idx + 1} balances value and reliability with zero hidden fees at checkout.`;
-      const words = base.trim().split(/\s+/);
-      return words.slice(0, 138).join(" ");
+      return base.trim().split(/\s+/).slice(0, 138).join(" ");
     }
 
     function buildCatalog() {
@@ -821,9 +837,9 @@
 
     function renderCards(list, label) {
       const grid = document.getElementById("resultsGrid");
-      document.getElementById("resultsNotice").textContent = label || `${list.length} item(s)`;
+      document.getElementById("resultsNotice").textContent = label || `${list.length} option(s)`;
       if (!list.length) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;"><strong>No matching results</strong><p class="sec-sub">Try another search or click All 16.</p></div>`;
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;"><strong>No matching results</strong><p class="sec-sub">Try another search or click All.</p></div>`;
         return;
       }
       grid.innerHTML = list.map((it) => {
@@ -902,12 +918,12 @@
         document.querySelectorAll(".q-icon-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCat));
         document.querySelectorAll(".vibe-chip").forEach((c) => c.classList.toggle("active", c.dataset.vibe === "all"));
         const labels = {
-          flights: "Featured Flights (16)",
-          packages: "Flight + Hotel Packages (16)",
-          umrah: "Umrah Packages (16)",
-          cars: "Cars & Coaches (16)",
-          tours: "Guided Tours (16)",
-          stays: "Luxury Stays (16)"
+          flights: "Featured Flights",
+          packages: "Flight + Hotel Packages",
+          umrah: "Umrah Packages",
+          cars: "Cars & Coaches",
+          tours: "Guided Tours",
+          stays: "Luxury Stays"
         };
         document.getElementById("resultsHeading").textContent = labels[activeCat] || "Popular for you";
         applyFilter(false);
@@ -941,7 +957,7 @@
     document.getElementById("seeAllBtn").addEventListener("click", () => {
       document.getElementById("destInput").value = "";
       activeVibe = "all";
-      document.getElementById("resultsHeading").textContent = "All Categories (96 items)";
+      document.getElementById("resultsHeading").textContent = "All Categories";
       applyFilter(true);
     });
 
