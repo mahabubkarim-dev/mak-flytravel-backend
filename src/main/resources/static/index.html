@@ -335,12 +335,14 @@
     .card-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card-title { font-size: 0.98rem; font-weight: 800; color: var(--text); }
     .desc-clamp {
-      font-size: 0.79rem;
+      font-size: 0.81rem;
       color: var(--muted);
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
     .card-foot { margin-top: auto; padding-top: 9px; border-top: 1px solid #f0e8e2; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .price { font-size: 1rem; font-weight: 800; color: var(--burgundy); }
@@ -361,7 +363,7 @@
     .panel input, .panel textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; font-family: inherit; }
 
     footer { background: var(--burgundy-dark); color: rgba(255, 255, 255, 0.84); padding: 24px; font-size: 0.86rem; }
-    .foot-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .foot-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: center; text-align: center; flex-wrap: wrap; gap: 12px; }
 
     .mob-bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; background: #fff; border-top: 1px solid var(--border); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); justify-content: space-around; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08); }
     .mb-btn { background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
@@ -443,11 +445,11 @@
       <span class="pin-tag pin-2" data-quick="Makkah">📍 Makkah &amp; Madinah</span>
       <span class="pin-tag pin-3" data-quick="Dubai">📍 Dubai, UAE</span>
       <h1>Where will you<br /><em>fly next?</em></h1>
-      <p>Unique sliding galleries for Flights, Packages, Umrah, Cars, Tours &amp; Stays with detailed guides.</p>
+      <p>Unique sliding galleries for Flights, Packages, Umrah, Cars, Tours &amp; Stays.</p>
       <div class="hero-trust">
         <span>✓ Best Price Guarantee</span>
         <span>✓ 16 Unique Slides</span>
-        <span>✓ Full Trip Guides</span>
+        <span>✓ Instant WhatsApp Booking</span>
       </div>
     </div>
   </section>
@@ -557,7 +559,7 @@
     <div class="sec-head">
       <div>
         <h2 id="resultsHeading">Featured Flights</h2>
-        <p class="sec-sub">Use &lt; &gt; arrows on each picture to slide · Click Details for full guide</p>
+        <p class="sec-sub">Use &lt; &gt; arrows on each picture to slide · Click Details for info</p>
       </div>
       <button class="link-btn" type="button" id="seeAllBtn">See all categories &gt;</button>
     </div>
@@ -601,7 +603,6 @@
   <footer>
     <div class="foot-inner">
       <span>© 2026 MakFlyTravel · +8801612614311 · +8801816957608</span>
-      <span>Spring Boot 3 · TiDB Cloud · Back4app</span>
     </div>
   </footer>
 
@@ -638,8 +639,8 @@
 
     const PAYMENT_INFO = {
       "bKash": { channel: "Send Money / Merchant", account: "01612614311", trxLabel: "bKash TrxID", trxPlaceholder: "e.g. 9ABC12XY34" },
-      "Nagad": { channel: "Send Money / Merchant", account: "01816957608", trxLabel: "Nagad TrxID", trxPlaceholder: "e.g. NGD789KL12" },
-      "Rocket": { channel: "DBBL Rocket", account: "01612614311-9", trxLabel: "Rocket TrxID", trxPlaceholder: "e.g. RKT456MN89" },
+      "Nagad": { channel: "Send Money / Merchant", account: "01612614311", trxLabel: "Nagad TrxID", trxPlaceholder: "e.g. NGD789KL12" },
+      "Rocket": { channel: "DBBL Rocket", account: "016126143117", trxLabel: "Rocket TrxID", trxPlaceholder: "e.g. RKT456MN89" },
       "Visa / Mastercard": { channel: "Card Checkout", account: "SSL Secured Gateway", trxLabel: "Card Last 4 / Auth Ref", trxPlaceholder: "e.g. 4242 or AUTH123" },
       "Bank Transfer": { channel: "EFT / RTGS / NPSB", account: "MakFlyTravel · Mirpur Branch, Dhaka", trxLabel: "Bank Reference / TrxID", trxPlaceholder: "e.g. EFT20261220" }
     };
@@ -757,15 +758,27 @@
 
     const VIBES = ["Beach", "City", "Mountains", "Family", "Umrah"];
 
-    function makeDescription(title, loc, cat, idx) {
-      const base =
-        `${title} is a signature ${cat} option curated by MakFlyTravel for travellers departing from Bangladesh or connecting through ${loc}. ` +
-        `Designed for comfort, punctuality, and transparent pricing, this itinerary includes dedicated pre-departure coordination, verified partner support, and flexible payment options via bKash, Nagad, Rocket, cards, or bank transfer. ` +
-        `Travellers receive clear seat, room, or vehicle confirmation along with WhatsApp assistance before and during the journey. ` +
-        `Whether you are travelling solo, with family, or as part of a group, our Dhaka desk at Mirpur verifies passport details, schedule updates, and baggage or service rules in advance. ` +
-        `Seasonal promotions, priority check-in guidance, and local emergency contacts are bundled so you can focus on a calm, memorable trip. ` +
-        `Package reference #${idx + 1} balances value and reliability with zero hidden fees at checkout.`;
-      return base.trim().split(/\s+/).slice(0, 138).join(" ");
+    const SHORT_FLIGHT_DESCS = {
+      "DAC → BKK Direct Flight": "Direct Flight • 2h 30m • Breakfast Included",
+      "DAC → KUL Family Fare": "Direct Flight • 3h 45m • Family Fare",
+      "DAC → DXB Express": "Direct Flight • 5h • Extra Baggage",
+      "DAC → LHR Premium": "Premium Flight • 1 Stop • London"
+    };
+
+    function makeDescription(title, loc, cat) {
+      if (SHORT_FLIGHT_DESCS[title]) return SHORT_FLIGHT_DESCS[title];
+      if (cat === "flights") {
+        if (title.includes("Business")) return `Business Class • Priority Boarding • ${loc}`;
+        if (title.includes("Umrah")) return `Umrah Charter • 30kg Baggage • ${loc}`;
+        if (title.includes("Morning")) return `Morning Flight • Quick Check-in • ${loc}`;
+        if (title.includes("Domestic")) return `Domestic Flight • 45m • ${loc}`;
+        return `Direct / Connecting • Meal Included • ${loc}`;
+      }
+      if (cat === "stays") return `Verified Stay • Breakfast & Wi-Fi • ${loc}`;
+      if (cat === "umrah") return `Umrah Package • Visa, Hotel & Transport • ${loc}`;
+      if (cat === "cars") return `AC Vehicle • Chauffeur Included • ${loc}`;
+      if (cat === "tours") return `Guided Tour • Pickup Included • ${loc}`;
+      return `All-Inclusive Package • Instant Support • ${loc}`;
     }
 
     function buildCatalog() {
@@ -821,14 +834,22 @@
           ["Tanguar Haor Monsoon", "Sunamganj", 8400], ["Family City Sightseeing", "Singapore", 12600]
         ],
         stays: [
-          ["Beach Resort", "Cox's Bazar", 8499], ["City Hotel", "Bangkok", 6299],
-          ["Mountain Resort", "Switzerland", 129999], ["Family Beach Villa", "Cox's Bazar & Bali", 14499],
-          ["Al Maha Desert Pavilion", "Doha", 39500], ["Grand Sultan Forest Villa", "Sylhet", 17400],
-          ["Marina Bay Sky Suite", "Singapore", 36500], ["Haram Clock Tower Room", "Makkah", 42000],
-          ["Madinah Front Deluxe", "Madinah", 28500], ["Atlantis Palm Resort", "Dubai", 49500],
-          ["Bandarban Hill Eco Lodge", "Bandarban", 9200], ["Saint Martin Coral Inn", "Saint Martin", 7400],
-          ["Sajek Cloud Cottage", "Sajek Valley", 8600], ["Kuakata Sunset Hotel", "Kuakata", 6900],
-          ["InterContinental Suites", "Dhaka", 23500], ["Phuket Cliff Pool Villa", "Phuket", 27800]
+          ["Sayeman Beach Resort", "Marine Drive Road, Kolatali, Cox's Bazar", 12500],
+          ["Sea Pearl Beach Resort & Spa", "Inani Beach, Jaliapalong, Cox's Bazar", 12587],
+          ["Ocean Paradise Hotel & Resort", "Kolatoli Road, Cox's Bazar", 12500],
+          ["Long Beach Hotel", "14, Kalatoli, Hotel-Motel Zone, Cox's Bazar", 6120],
+          ["Al Maha Desert Pavilion", "Doha, Qatar", 39500],
+          ["Grand Sultan Tea Resort", "Sreemangal, Sylhet", 17400],
+          ["Marina Bay Sky Suite", "10 Bayfront Ave, Singapore", 36500],
+          ["Haram Clock Tower Room", "King Abdulaziz Endowment, Makkah", 42000],
+          ["Madinah Front Deluxe", "Markaziyah, Madinah", 28500],
+          ["Atlantis The Palm", "Crescent Rd, The Palm Jumeirah, Dubai", 49500],
+          ["Bandarban Hill Eco Lodge", "Nilgiri Road, Bandarban", 9200],
+          ["Saint Martin Coral Inn", "West Beach, Saint Martin Island", 7400],
+          ["Sajek Cloud Cottage", "Ruilui Para, Sajek Valley", 8600],
+          ["Kuakata Sunset Hotel", "Zero Point, Kuakata", 6900],
+          ["InterContinental Dhaka", "1 Minto Road, Dhaka 1000", 23500],
+          ["Phuket Cliff Pool Villa", "Patong Beach, Phuket", 27800]
         ]
       };
 
@@ -842,7 +863,7 @@
             pool[(idx + 2) % pool.length],
             pool[(idx + 3) % pool.length]
           ];
-          const desc = makeDescription(title, loc, cat, idx);
+          const desc = makeDescription(title, loc, cat);
           all.push({
             id: `${cat.toUpperCase()}-${idx + 1}`,
             cat,
