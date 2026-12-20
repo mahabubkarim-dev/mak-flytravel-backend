@@ -368,17 +368,34 @@
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(31, 10, 20, 0.62); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 18px; max-width: 460px; width: 100%; padding: 22px; border-top: 4px solid var(--burgundy); }
+    .modal { background: #fff; border-radius: 18px; max-width: 480px; width: 100%; padding: 22px; border-top: 4px solid var(--burgundy); max-height: 92vh; overflow-y: auto; }
     .modal label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--burgundy); margin-top: 10px; }
-    .modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 4px; }
+    .modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 4px; font-size: 0.94rem; }
     .pay-box {
       margin-top: 10px;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 12px;
       background: var(--gold-soft);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
+    .wa-confirm-btn {
+      width: 100%;
+      margin-top: 16px;
+      background: #15803d;
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .wa-confirm-btn:hover { background: #166534; }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px); background: var(--burgundy-dark); color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; z-index: 150; opacity: 0; transition: all 0.2s ease; pointer-events: none; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -588,13 +605,13 @@
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h3 id="modalTitle">Reserve</h3>
-      <p class="sec-sub" id="modalDesc"></p>
-      <div id="modalBody"></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 id="modalTitle">Reserve</h3>
         <button class="vibe-chip" type="button" id="modalClose">Close</button>
-        <button class="deal-btn" type="button" id="modalConfirm">Continue</button>
       </div>
+      <p class="sec-sub" id="modalDesc" style="margin-top:4px;"></p>
+      <div id="modalBody"></div>
+      <div id="modalFooter"></div>
     </div>
   </div>
 
@@ -602,17 +619,18 @@
 
   <script>
     const API_BASE = "";
+    const WHATSAPP_NUMBER = "8801612614311";
     let activeCat = "stays";
     let activeVibe = "all";
     let selectedPayment = "bKash";
     let savedIds = new Set(JSON.parse(localStorage.getItem("mft_saved") || "[]"));
 
     const PAYMENT_INFO = {
-      "bKash": { channel: "Merchant / Send Money", account: "01612614311", note: "Select Payment/Send Money, enter amount, and paste TrxID." },
-      "Nagad": { channel: "Personal / Merchant", account: "01816957608", note: "Complete Nagad transfer and enter your Transaction ID." },
-      "Rocket": { channel: "DBBL Rocket", account: "01612614311-9", note: "Pay via Rocket app or agent and confirm reference." },
-      "Visa / Mastercard": { channel: "Online Card Checkout", account: "SSL Secured Gateway", note: "Enter cardholder details or request a payment link." },
-      "Bank Transfer": { channel: "EFT / RTGS / NPSB", account: "MakFlyTravel · Mirpur Branch, Dhaka", note: "Attach bank slip or reference with your booking." }
+      "bKash": { channel: "Send Money / Merchant", account: "01612614311", trxLabel: "bKash TrxID", trxPlaceholder: "e.g. 9ABC12XY34" },
+      "Nagad": { channel: "Send Money / Merchant", account: "01816957608", trxLabel: "Nagad TrxID", trxPlaceholder: "e.g. NGD789KL12" },
+      "Rocket": { channel: "DBBL Rocket", account: "01612614311-9", trxLabel: "Rocket TrxID", trxPlaceholder: "e.g. RKT456MN89" },
+      "Visa / Mastercard": { channel: "Card Checkout", account: "SSL Secured Gateway", trxLabel: "Card Last 4 / Auth Ref", trxPlaceholder: "e.g. 4242 or AUTH123" },
+      "Bank Transfer": { channel: "EFT / RTGS / NPSB", account: "MakFlyTravel · Mirpur Branch, Dhaka", trxLabel: "Bank Reference / TrxID", trxPlaceholder: "e.g. EFT20261220" }
     };
 
     const CATALOG = [
@@ -679,59 +697,107 @@
       localStorage.setItem("mft_saved", JSON.stringify([...savedIds]));
     }
 
-    function openModal(title, desc, html, onConfirm, confirmText = "Continue") {
+    function openModal(title, desc, bodyHtml, footerHtml) {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalDesc").textContent = desc;
-      document.getElementById("modalBody").innerHTML = html;
-      const confirmBtn = document.getElementById("modalConfirm");
-      confirmBtn.textContent = confirmText;
-      const bd = document.getElementById("modalBackdrop");
-      bd.classList.add("open");
-      confirmBtn.onclick = () => {
-        if (onConfirm) onConfirm();
-        bd.classList.remove("open");
-      };
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalFooter").innerHTML = footerHtml;
+      document.getElementById("modalBackdrop").classList.add("open");
     }
 
-    function openPaymentModal(methodName, defaultAmount = "") {
-      selectedPayment = methodName;
-      document.querySelectorAll(".pay-btn").forEach((b) => b.classList.toggle("active", b.dataset.pay === methodName));
-      const info = PAYMENT_INFO[methodName] || PAYMENT_INFO["bKash"];
+    function sendBookingToWhatsApp(item, guestName, passportName, phone, payMethod, trxId) {
+      const cleanItem = item.title.replace("→", "-");
+      const msg =
+        `Ami ${cleanItem} (${fmt(item.priceBDT)}) ta katte chai, amar nam ${guestName || "N/A"}.\n` +
+        `Passport Name: ${passportName || "N/A"}\n` +
+        `Phone/WhatsApp: ${phone || "N/A"}\n` +
+        `Payment: ${payMethod}\n` +
+        `TrxID: ${trxId || "N/A"}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      showToast("WhatsApp booking opened!");
+    }
+
+    function openBookingModal(item, preselectedMethod = "bKash") {
+      selectedPayment = preselectedMethod;
+      document.querySelectorAll(".pay-btn").forEach((b) => b.classList.toggle("active", b.dataset.pay === preselectedMethod));
+      const pInfo = PAYMENT_INFO[preselectedMethod] || PAYMENT_INFO["bKash"];
+
       openModal(
-        `Pay with ${methodName}`,
-        `${info.channel} · ${info.account}`,
+        `Reserve: ${item.title}`,
+        `${item.loc} · ${fmt(item.priceBDT)}`,
         `
-          <div class="pay-box">
-            <div><strong>Account / Gateway:</strong> <span id="payAccText">${info.account}</span></div>
-            <div style="margin-top:4px;color:var(--muted);">${info.note}</div>
-            <button type="button" class="pay-btn" id="copyAccBtn" style="margin-top:8px;">Copy Account</button>
+          <label>Guest full name</label>
+          <input id="bkGuestName" type="text" placeholder="e.g. MD Mahabub Karim" required />
+
+          <label>Passport name (as on Passport)</label>
+          <input id="bkPassportName" type="text" placeholder="e.g. MAHABUB KARIM" required />
+
+          <label>Phone / WhatsApp</label>
+          <input id="bkPhone" type="text" placeholder="+8801612614311" required />
+
+          <label>Payment method</label>
+          <select id="bkPayMethod">
+            <option value="bKash" ${preselectedMethod === "bKash" ? "selected" : ""}>bKash</option>
+            <option value="Nagad" ${preselectedMethod === "Nagad" ? "selected" : ""}>Nagad</option>
+            <option value="Rocket" ${preselectedMethod === "Rocket" ? "selected" : ""}>Rocket</option>
+            <option value="Visa / Mastercard" ${preselectedMethod === "Visa / Mastercard" ? "selected" : ""}>Visa / Mastercard</option>
+            <option value="Bank Transfer" ${preselectedMethod === "Bank Transfer" ? "selected" : ""}>Bank Transfer</option>
+          </select>
+
+          <div class="pay-box" id="bkPayBox">
+            <strong>${pInfo.channel}:</strong> <span id="bkPayAcc">${pInfo.account}</span>
+            <button type="button" class="pay-btn" id="bkCopyAcc" style="margin-left:8px;padding:3px 9px;font-size:0.76rem;">Copy</button>
           </div>
-          <label>Amount (BDT)</label>
-          <input id="payAmount" type="text" value="${defaultAmount}" placeholder="e.g. 8499" required />
-          <label>Sender Number / Card Last 4 / TrxID</label>
-          <input id="payRef" type="text" placeholder="Enter TrxID or Reference" required />
+
+          <label id="bkTrxLabel">${pInfo.trxLabel}</label>
+          <input id="bkTrxId" type="text" placeholder="${pInfo.trxPlaceholder}" required />
         `,
-        () => {
-          const ref = (document.getElementById("payRef").value || "").trim() || "PENDING";
-          showToast(`${methodName} payment submitted (${ref})`);
-        },
-        "Confirm Payment"
+        `
+          <button type="button" class="wa-confirm-btn" id="bkConfirmWa">
+            <span>✅ Confirm Booking - WhatsApp e Pathan</span>
+          </button>
+        `
       );
-      setTimeout(() => {
-        const copyBtn = document.getElementById("copyAccBtn");
-        if (copyBtn) {
-          copyBtn.onclick = () => {
-            navigator.clipboard?.writeText(info.account).catch(() => {});
-            showToast(`Copied: ${info.account}`);
-          };
+
+      const sel = document.getElementById("bkPayMethod");
+      const updatePayBox = () => {
+        const info = PAYMENT_INFO[sel.value] || PAYMENT_INFO["bKash"];
+        document.getElementById("bkPayBox").innerHTML = `
+          <strong>${info.channel}:</strong> <span id="bkPayAcc">${info.account}</span>
+          <button type="button" class="pay-btn" id="bkCopyAcc" style="margin-left:8px;padding:3px 9px;font-size:0.76rem;">Copy</button>
+        `;
+        document.getElementById("bkTrxLabel").textContent = info.trxLabel;
+        document.getElementById("bkTrxId").placeholder = info.trxPlaceholder;
+        document.getElementById("bkCopyAcc").onclick = () => {
+          navigator.clipboard?.writeText(info.account).catch(() => {});
+          showToast(`Copied: ${info.account}`);
+        };
+      };
+      sel.addEventListener("change", updatePayBox);
+      updatePayBox();
+
+      document.getElementById("bkConfirmWa").onclick = () => {
+        const guestName = document.getElementById("bkGuestName").value.trim();
+        const passportName = document.getElementById("bkPassportName").value.trim();
+        const phone = document.getElementById("bkPhone").value.trim();
+        const payMethod = sel.value;
+        const trxId = document.getElementById("bkTrxId").value.trim();
+
+        if (!guestName || !passportName || !phone || !trxId) {
+          showToast("Guest name, Passport name, Phone & TrxID din!");
+          return;
         }
-      }, 0);
+        sendBookingToWhatsApp(item, guestName, passportName, phone, payMethod, trxId);
+        document.getElementById("modalBackdrop").classList.remove("open");
+      };
     }
 
     document.getElementById("paymentButtons").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-pay]");
       if (!btn) return;
-      openPaymentModal(btn.dataset.pay);
+      const defaultFlight = CATALOG.find((x) => x.id === "FL-1") || CATALOG[0];
+      openBookingModal(defaultFlight, btn.dataset.pay);
     });
 
     function renderCards(list, label) {
@@ -871,29 +937,7 @@
       if (bookBtn) {
         const item = CATALOG.find((x) => x.id === bookBtn.dataset.book);
         if (!item) return;
-        openModal(
-          `Reserve: ${item.title}`,
-          `${item.loc} · ${fmt(item.priceBDT)}`,
-          `
-            <label>Guest full name</label>
-            <input type="text" placeholder="Full name" required />
-            <label>Phone / WhatsApp</label>
-            <input type="text" placeholder="+8801612614311" required />
-            <label>Payment method</label>
-            <select id="paySel">
-              <option value="bKash">bKash</option>
-              <option value="Nagad">Nagad</option>
-              <option value="Rocket">Rocket</option>
-              <option value="Visa / Mastercard">Visa / Mastercard</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-            </select>
-          `,
-          () => {
-            const pm = document.getElementById("paySel").value;
-            setTimeout(() => openPaymentModal(pm, String(item.priceBDT)), 80);
-          },
-          "Proceed to Pay"
-        );
+        openBookingModal(item, selectedPayment);
       }
     });
 
@@ -906,7 +950,16 @@
     document.getElementById("savedBtnDesk").addEventListener("click", openSaved);
 
     function openAuth() {
-      openModal("Sign in to MakFlyTravel", "Member fares & saved itineraries", `<input type="email" placeholder="Email" /><input type="password" placeholder="Password" />`, () => showToast("Signed in"));
+      openModal(
+        "Sign in to MakFlyTravel",
+        "Member fares & saved itineraries",
+        `<label>Email</label><input type="email" placeholder="Email" /><label>Password</label><input type="password" placeholder="Password" />`,
+        `<button type="button" class="deal-btn" id="authOk" style="width:100%;margin-top:14px;padding:11px;">Sign In</button>`
+      );
+      document.getElementById("authOk").onclick = () => {
+        showToast("Signed in");
+        document.getElementById("modalBackdrop").classList.remove("open");
+      };
     }
     document.getElementById("signInDesk").addEventListener("click", openAuth);
     document.getElementById("avatarBtn").addEventListener("click", openAuth);
