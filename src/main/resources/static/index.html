@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MakFlyTravel | Luxury Stays, Flights, Car Rentals &amp; Curated Experiences</title>
+  <title>MakFlyTravel | Luxury Stays, Flights, Umrah Packages &amp; Curated Experiences</title>
   <style>
     :root {
-      /* Qatar Airways Luxury Palette */
       --burgundy: #5c0632;
       --burgundy-dark: #3f0321;
       --burgundy-soft: #7a1447;
       --gold: #aa8a5b;
       --gold-light: #f6efe4;
-      --gold-border: #d8c3a0;
-
-      /* Clean Airbnb-inspired Surfaces */
       --canvas: #ffffff;
       --bg: #f8f7f5;
       --text: #1c1917;
@@ -36,7 +32,7 @@
       line-height: 1.5;
     }
 
-    /* Premium Header (Qatar Airways Burgundy) */
+    /* Header */
     .top-bar {
       background: var(--burgundy);
       color: #fff;
@@ -65,7 +61,7 @@
       letter-spacing: 0.4px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
     }
     .logo span.accent { color: var(--gold); }
     .top-actions {
@@ -106,7 +102,7 @@
     .status-badge.online { background: var(--ok-bg); color: var(--ok-text); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-    /* Booking.com Category Tabs */
+    /* Category Nav */
     .cat-nav {
       display: flex;
       gap: 6px;
@@ -157,7 +153,7 @@
     .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; letter-spacing: -0.5px; }
     .hero p { margin-top: 8px; font-size: 1.06rem; opacity: 0.92; max-width: 640px; }
 
-    /* Booking.com Search Bar with Qatar Gold Accent */
+    /* Search Box */
     .search-wrap {
       max-width: 1240px;
       margin: -50px auto 30px;
@@ -253,7 +249,7 @@
       border-color: var(--burgundy);
     }
 
-    /* Airbnb-style Photo-First Cards */
+    /* Airbnb-style Cards */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -314,27 +310,12 @@
       background: var(--burgundy);
       color: var(--gold);
     }
-    .card-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 0 2px;
-    }
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
+    .card-info { display: flex; flex-direction: column; gap: 3px; padding: 0 2px; }
+    .card-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
     .card-rating { font-size: 0.88rem; font-weight: 700; color: var(--burgundy); white-space: nowrap; }
     .card-loc { font-size: 0.88rem; color: var(--muted); }
-    .card-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
     .strike { color: var(--muted); text-decoration: line-through; font-size: 0.84rem; margin-right: 5px; }
     .price { font-size: 1.06rem; font-weight: 800; color: var(--text); }
     .book-btn {
@@ -349,7 +330,46 @@
     }
     .book-btn:hover { background: var(--burgundy-soft); }
 
-    /* Premium Loyalty Banner */
+    /* Payment & Contact Section */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .panel {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+    .panel h3 { color: var(--burgundy); font-size: 1.15rem; margin-bottom: 10px; }
+    .pay-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pay-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--gold-light);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    /* Loyalty Banner */
     .privilege-box {
       background: linear-gradient(125deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
       color: #fff;
@@ -436,18 +456,26 @@
     .modal {
       background: #fff;
       border-radius: var(--radius);
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
       padding: 24px;
       border-top: 4px solid var(--burgundy);
       box-shadow: var(--shadow);
     }
-    .modal input {
+    .modal label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-top: 10px;
+    }
+    .modal input, .modal select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      margin-top: 8px;
+      margin-top: 4px;
+      font-size: 0.94rem;
     }
     .toast {
       position: fixed;
@@ -483,6 +511,7 @@
             <option value="BDT">BDT ৳</option>
             <option value="USD">USD $</option>
           </select>
+          <a href="#contactSection" class="hdr-btn" style="text-decoration:none;">Contact</a>
           <button id="savedBtn" class="hdr-btn" type="button">Saved (<span id="savedCount">0</span>)</button>
           <button id="registerBtn" class="hdr-btn" type="button">Register</button>
           <button id="signInBtn" class="hdr-btn solid" type="button">Sign in</button>
@@ -491,6 +520,7 @@
       <nav class="cat-nav" aria-label="Categories">
         <button class="cat-tab active" type="button" data-cat="stays">Stays</button>
         <button class="cat-tab" type="button" data-cat="flights">Flights</button>
+        <button class="cat-tab" type="button" data-cat="umrah">Umrah Packages</button>
         <button class="cat-tab" type="button" data-cat="packages">Flight + Hotel</button>
         <button class="cat-tab" type="button" data-cat="cars">Car rental</button>
         <button class="cat-tab" type="button" data-cat="cruises">Cruises</button>
@@ -503,8 +533,8 @@
   <section class="hero" id="top">
     <div class="hero-inner">
       <span class="hero-kicker">Signature Luxury Collection</span>
-      <h1 id="heroTitle">Elevated stays &amp; global journeys</h1>
-      <p id="heroSub">Curated photography, seamless Booking-style search, and a refined burgundy-and-gold experience.</p>
+      <h1 id="heroTitle">Elevated stays, flights &amp; Umrah journeys</h1>
+      <p id="heroSub">Curated photography, seamless Booking-style search, flexible local &amp; international payment options, and 24/7 concierge support.</p>
     </div>
   </section>
 
@@ -512,8 +542,8 @@
     <form id="searchForm" class="search-box">
       <div class="search-grid">
         <div class="search-cell">
-          <label id="destLabel" for="destInput">Destination / Origin</label>
-          <input id="destInput" type="text" value="" placeholder="Search Doha, Maldives, Cox's Bazar, Tokyo..." />
+          <label id="destLabel" for="destInput">Destination / Package</label>
+          <input id="destInput" type="text" value="" placeholder="Search Makkah, Madinah, Umrah, Doha, Cox's Bazar..." />
         </div>
         <div class="search-cell">
           <label for="dateRange">Check-in — Check-out</label>
@@ -542,7 +572,7 @@
       <div class="sec-head">
         <div>
           <h2 id="resultsHeading">Handpicked luxury stays</h2>
-          <p class="sec-sub">Airbnb-style visual cards with saved favorites &amp; instant booking</p>
+          <p class="sec-sub">Airbnb-style visual cards with saved favorites &amp; instant reservation</p>
         </div>
         <div class="chips" id="filterChips">
           <button class="chip active" type="button" data-chip="all">All</button>
@@ -552,6 +582,41 @@
         </div>
       </div>
       <div id="resultsGrid" class="cards-grid"></div>
+    </section>
+
+    <section class="container" id="contactSection">
+      <div class="sec-head">
+        <div>
+          <h2>Contact Us &amp; Payment Methods</h2>
+          <p class="sec-sub">Reach our support team anytime or pay with your preferred local or international method</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="panel">
+          <h3>Contact MakFlyTravel</h3>
+          <p class="sec-sub" style="margin-bottom:10px;">Our 24/7 travel desk is here to help with flights, hotels, visas, and Umrah bookings.</p>
+          <p><strong>Office:</strong> Mirpur, Dhaka, Bangladesh</p>
+          <p><strong>Phone / WhatsApp:</strong> +880 1700-000000</p>
+          <p><strong>Email:</strong> support@makflytravel.com</p>
+          <p><strong>Hours:</strong> Open 24 hours · 7 days a week</p>
+          <h3 style="margin-top:18px;">Accepted Payment Methods</h3>
+          <div class="pay-badges">
+            <span class="pay-pill">bKash</span>
+            <span class="pay-pill">Nagad</span>
+            <span class="pay-pill">Rocket</span>
+            <span class="pay-pill">Visa / Mastercard</span>
+            <span class="pay-pill">Amex</span>
+            <span class="pay-pill">Bank Transfer</span>
+          </div>
+        </div>
+        <form class="panel contact-form" id="contactForm">
+          <h3>Send Us a Message</h3>
+          <input id="cName" type="text" placeholder="Your full name" required />
+          <input id="cPhone" type="text" placeholder="Phone / WhatsApp number" required />
+          <textarea id="cMsg" rows="3" placeholder="Tell us about your trip or Umrah package inquiry..." required></textarea>
+          <button class="book-btn" type="submit" style="margin-top:12px;width:100%;padding:11px;">Send Inquiry</button>
+        </form>
+      </div>
     </section>
 
     <section class="container">
@@ -572,15 +637,15 @@
     <div class="foot-grid" id="footerGrid"></div>
     <div class="foot-bottom">
       <span>© 2026 MakFlyTravel · Spring Boot 3 &amp; TiDB Cloud</span>
-      <span id="activeFootInfo">Currency: BDT</span>
+      <span id="activeFootInfo">Currency: BDT · Payments: bKash, Nagad, Cards</span>
     </div>
   </footer>
 
   <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h3 id="modalTitle">Sign in</h3>
+      <h3 id="modalTitle">Reserve</h3>
       <p id="modalDesc" class="sec-sub" style="margin-top:4px;"></p>
-      <div id="modalBody" style="margin-top:10px;"></div>
+      <div id="modalBody" style="margin-top:6px;"></div>
       <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end;">
         <button id="modalClose" class="chip" type="button">Close</button>
         <button id="modalConfirm" class="book-btn" type="button">Continue</button>
@@ -606,13 +671,16 @@
         { id: "ST-1", title: "Al Maha Desert Pavilion", loc: "Doha, Qatar · Private pool", rating: "4.96", badge: "Guest favorite", oldBDT: 48000, priceBDT: 39500, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") },
         { id: "ST-2", title: "Overwater Lagoon Villa", loc: "Baa Atoll, Maldives", rating: "4.98", badge: "Privilege Deal", oldBDT: 64000, priceBDT: 54000, img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#7a1447") },
         { id: "ST-3", title: "Sea Pearl Oceanfront Suite", loc: "Cox's Bazar, Bangladesh", rating: "4.89", badge: "Guest favorite", oldBDT: 19500, priceBDT: 15200, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#3f0321") },
-        { id: "ST-4", title: "Grand Sultan Forest Villa", loc: "Srimangal, Sylhet", rating: "4.92", badge: "Late Escape", oldBDT: 22000, priceBDT: 17400, img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#aa8a5b", "#5c0632") },
-        { id: "ST-5", title: "Skyline Penthouse Residence", loc: "Singapore", rating: "4.91", badge: "Privilege Deal", oldBDT: 39000, priceBDT: 33200, img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#1c1917") },
-        { id: "ST-6", title: "Boutique Ryokan Retreat", loc: "Tokyo, Japan", rating: "4.94", badge: "Guest favorite", oldBDT: 34000, priceBDT: 28900, img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#aa8a5b") }
+        { id: "ST-4", title: "Grand Sultan Forest Villa", loc: "Srimangal, Sylhet", rating: "4.92", badge: "Late Escape", oldBDT: 22000, priceBDT: 17400, img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#aa8a5b", "#5c0632") }
       ],
       flights: [
         { id: "FL-1", title: "DAC → DOH (Business Class)", loc: "Dhaka to Doha · Non-stop", rating: "4.95", badge: "Privilege Deal", oldBDT: 145000, priceBDT: 122000, img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") },
         { id: "FL-2", title: "DAC → CXB (Direct Morning)", loc: "Dhaka to Cox's Bazar · 1h 05m", rating: "4.82", badge: "Guest favorite", oldBDT: 7900, priceBDT: 6800, img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#7a1447") }
+      ],
+      umrah: [
+        { id: "UM-1", title: "14-Day Economy Umrah Package", loc: "Makkah & Madinah · Hotel + Visa + Flight", rating: "4.94", badge: "Guest favorite", oldBDT: 155000, priceBDT: 138000, img: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") },
+        { id: "UM-2", title: "10-Day 5-Star Luxury Umrah", loc: "Clock Tower View · Haramain Train + Ziyarah", rating: "4.98", badge: "Privilege Deal", oldBDT: 260000, priceBDT: 229000, img: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#3f0321", "#aa8a5b") },
+        { id: "UM-3", title: "7-Day Ramadan Special Umrah", loc: "Makkah & Madinah · Suhoor & Iftar included", rating: "4.96", badge: "Late Escape", oldBDT: 195000, priceBDT: 175000, img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#3f0321") }
       ],
       packages: [
         { id: "PK-1", title: "Doha Stopover + 3N Resort", loc: "Flight + 5-star stay + lounge", rating: "4.97", badge: "Privilege Deal", oldBDT: 88000, priceBDT: 74500, img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", fb: imgFallback("#5c0632", "#aa8a5b") }
@@ -632,9 +700,9 @@
     };
 
     const FOOTER_COLS = [
-      { title: "Explore", links: ["Stays", "Flights", "Flight + Hotel", "Car rental", "Cruises"] },
-      { title: "Privilege Club", links: ["Member benefits", "Lounge access", "Upgrade offers", "Partner hotels"] },
-      { title: "Support", links: ["Manage trips", "24/7 Concierge", "Cancellation policy", "FAQs"] },
+      { title: "Explore", links: ["Stays", "Flights", "Umrah Packages", "Flight + Hotel", "Car rental"] },
+      { title: "Payment Methods", links: ["bKash", "Nagad", "Rocket", "Visa / Mastercard", "Bank Transfer"] },
+      { title: "Support", links: ["Contact Us", "24/7 Concierge", "Cancellation policy", "FAQs"] },
       { title: "Company", links: ["About MakFlyTravel", "Terms & Conditions", "Privacy Notice", "Careers"] }
     ];
 
@@ -643,7 +711,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function fmt(bdt) {
@@ -716,6 +784,7 @@
       const titles = {
         stays: "Handpicked luxury stays",
         flights: "Signature flight deals",
+        umrah: "Umrah Packages (Makkah & Madinah)",
         packages: "Curated Flight + Hotel bundles",
         cars: "Executive car rentals",
         cruises: "Private yacht & cruise escapes",
@@ -725,27 +794,12 @@
       document.getElementById("resultsHeading").textContent = titles[activeCat] || titles.stays;
 
       const q = (document.getElementById("destInput").value || "").trim().toLowerCase();
-      let pool = ITEMS[activeCat] || ITEMS.stays;
-
-      const apiMap = { stays: "/api/hotels", flights: "/api/flights", transfers: "/api/transports" };
-      let liveNote = "Curated catalog";
-      if (apiMap[activeCat]) {
-        try {
-          const r = await fetch(`${API_BASE}${apiMap[activeCat]}`, { cache: "no-store" });
-          if (r.ok) {
-            const d = await r.json();
-            const arr = Array.isArray(d) ? d : (d.items || []);
-            if (arr.length) liveNote = `Live DB (${apiMap[activeCat]})`;
-          }
-        } catch (_) {}
-      }
+      let pool = isSearch && q
+        ? Object.values(ITEMS).flat().filter((x) => `${x.title} ${x.loc}`.toLowerCase().includes(q))
+        : (ITEMS[activeCat] || ITEMS.stays);
 
       if (activeChip !== "all") pool = pool.filter((x) => x.badge === activeChip);
-      if (isSearch && q) {
-        const matched = pool.filter((x) => `${x.title} ${x.loc}`.toLowerCase().includes(q));
-        if (matched.length) pool = matched;
-      }
-      renderGrid(pool, `${liveNote} · ${pool.length} result(s)`);
+      renderGrid(pool, `${pool.length} result(s)`);
     }
 
     async function checkHealth() {
@@ -775,8 +829,13 @@
 
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      loadCategory(activeCat, true);
-      showToast(`Searching ${activeCat}...`);
+      const q = (document.getElementById("destInput").value || "").trim().toLowerCase();
+      if (q.includes("umrah") || q.includes("omrah") || q.includes("makkah") || q.includes("madinah")) {
+        loadCategory("umrah", true);
+      } else {
+        loadCategory(activeCat, true);
+      }
+      showToast("Showing search results");
     });
 
     document.getElementById("resultsGrid").addEventListener("click", (e) => {
@@ -796,10 +855,32 @@
         openModal(
           `Reserve: ${item.title}`,
           `${item.loc} · ${fmt(item.priceBDT)}`,
-          `<label style="font-size:0.85rem;font-weight:600;">Guest name</label><input type="text" placeholder="Full name" />`,
-          () => showToast(`Reservation request sent for ${item.title}`)
+          `
+            <label>Guest full name</label>
+            <input id="guestName" type="text" placeholder="Full name" />
+            <label>Phone / WhatsApp</label>
+            <input id="guestPhone" type="text" placeholder="+880 17XX-XXXXXX" />
+            <label>Payment method</label>
+            <select id="payMethod">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Rocket">Rocket</option>
+              <option value="Card">Visa / Mastercard / Amex</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          `,
+          () => {
+            const pm = document.getElementById("payMethod").value;
+            showToast(`Reserved ${item.title} via ${pm}`);
+          }
         );
       }
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showToast("Thank you! Our team will contact you shortly.");
+      e.target.reset();
     });
 
     document.getElementById("savedBtn").addEventListener("click", () => {
@@ -823,7 +904,7 @@
     document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
 
     document.getElementById("currencySelect").addEventListener("change", () => {
-      document.getElementById("activeFootInfo").textContent = `Currency: ${document.getElementById("currencySelect").value}`;
+      document.getElementById("activeFootInfo").textContent = `Currency: ${document.getElementById("currencySelect").value} · Payments: bKash, Nagad, Cards`;
       loadCategory(activeCat, false);
     });
 
@@ -836,7 +917,15 @@
     `).join("");
     footGrid.addEventListener("click", (e) => {
       const b = e.target.closest("[data-foot]");
-      if (b) openModal(b.dataset.foot, "MakFlyTravel Concierge", `<p class="sec-sub">You selected "${b.dataset.foot}".</p>`);
+      if (!b) return;
+      if (b.dataset.foot === "Contact Us") {
+        document.getElementById("contactSection").scrollIntoView({ behavior: "smooth" });
+      } else if (b.dataset.foot === "Umrah Packages") {
+        loadCategory("umrah", false);
+        window.scrollTo({ top: 320, behavior: "smooth" });
+      } else {
+        openModal(b.dataset.foot, "MakFlyTravel Concierge", `<p class="sec-sub">You selected "${b.dataset.foot}".</p>`);
+      }
     });
 
     updateSavedCount();
