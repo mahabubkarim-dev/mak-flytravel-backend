@@ -798,9 +798,12 @@
           ["Zurich & Alps 6D5N", "Switzerland", 205000], ["Cox's Bazar Couple Escape", "Cox's Bazar", 19500],
           ["Kuala Lumpur Twin Towers", "Kuala Lumpur", 42500], ["Istanbul Bosphorus 5D4N", "Istanbul", 112000],
           ["Doha Desert & Pearl", "Doha", 78500], ["Bali Ubud Wellness 5D4N", "Bali", 74000],
-          ["Sylhet Tea Resort Bundle", "Sylhet", 21000], ["Phuket Island Holiday", "Phuket", 56000],
-          ["Langkawi Cable Car Escape", "Langkawi", 51000], ["Cairo Pyramids + Nile", "Cairo", 98000],
-          ["Tokyo Cherry Blossom", "Tokyo", 176000], ["Family Group Asia Pass", "Bangkok & KL", 64000]
+          ["14-Day Economy Umrah Package", "Makkah & Madinah", 138000],
+          ["10-Day 5-Star Haram View Umrah", "Clock Tower, Makkah", 229000],
+          ["12-Day Family Umrah Suite", "Makkah & Madinah", 175000],
+          ["7-Day Express Umrah Package", "Makkah", 118000],
+          ["Ramadan Last 10 Nights Umrah", "Makkah & Madinah", 279000],
+          ["VIP Haramain Train Umrah", "Jeddah-Makkah-Madinah", 245000]
         ],
         umrah: [
           ["14-Day Economy Umrah", "Makkah & Madinah", 138000], ["10-Day 5-Star Haram View", "Clock Tower, Makkah", 229000],
@@ -856,17 +859,26 @@
       Object.entries(seeds).forEach(([cat, rows]) => {
         const pool = PHOTO_POOLS[cat] || PHOTO_POOLS.stays;
         rows.forEach(([title, loc, priceBDT], idx) => {
-          const slides = [
-            pool[idx % pool.length],
-            pool[(idx + 1) % pool.length],
-            pool[(idx + 2) % pool.length],
-            pool[(idx + 3) % pool.length]
-          ];
-          const desc = makeDescription(title, loc, cat);
+          const isUmrahPkg = cat === "packages" && title.toLowerCase().includes("umrah");
+          const pkgPool = PHOTO_POOLS.umrah;
+          const slides = isUmrahPkg
+            ? [
+                pkgPool[idx % pkgPool.length],
+                pkgPool[(idx + 1) % pkgPool.length],
+                pkgPool[(idx + 2) % pkgPool.length],
+                pkgPool[(idx + 3) % pkgPool.length]
+              ]
+            : [
+                pool[idx % pool.length],
+                pool[(idx + 1) % pool.length],
+                pool[(idx + 2) % pool.length],
+                pool[(idx + 3) % pool.length]
+              ];
+          const desc = makeDescription(title, loc, isUmrahPkg ? "umrah" : cat);
           all.push({
             id: `${cat.toUpperCase()}-${idx + 1}`,
             cat,
-            vibe: VIBES[idx % VIBES.length],
+            vibe: isUmrahPkg ? "Umrah" : VIBES[idx % VIBES.length],
             title,
             loc,
             rating: (4.7 + (idx % 4) * 0.1).toFixed(1),
@@ -1134,7 +1146,6 @@
         const labels = {
           flights: "Featured Flights",
           packages: "Flight, Hotel & Umrah Packages",
-          umrah: "Umrah Packages",
           cars: "Cars & Coaches",
           tours: "Guided Tours",
           stays: "Luxury Stays"
@@ -1155,7 +1166,7 @@
     document.querySelectorAll("[data-quick]").forEach((el) => {
       el.addEventListener("click", () => {
         const val = el.dataset.quick;
-        if (val.toLowerCase() === "makkah") { activeCat = "umrah"; document.getElementById("destInput").value = ""; }
+        if (val.toLowerCase() === "makkah") { activeCat = "packages"; activeVibe = "Umrah"; document.getElementById("destInput").value = ""; }
         else { document.getElementById("destInput").value = val; }
         applyFilter(false);
         document.getElementById("resultsGrid").scrollIntoView({ behavior: "smooth" });
